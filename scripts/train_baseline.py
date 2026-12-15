@@ -1,7 +1,10 @@
 """Train one baseline (vision | kin | concat) on clean inputs (realism noise on), one seed.
 Data are preloaded once (small: frozen embeddings + 33-channel series). Early stopping on val AUROC; threshold
 chosen on val (max F1); test metrics overall and per failure type. Writes results/baselines/<kind>_s<seed>.json.
-Usage: python scripts/train_baseline.py --kind concat --seed 0"""
+--prefix f (0 < f < 1): early detection. Every episode (train, val, test) is cut to its first f of the control steps
+(kin rows and the camera frames stored before that step); the model is trained and tested on the prefixes only.
+Episode length is the plan length, equal for the nominal and failure replays of one demo, so it carries no label.
+Usage: python scripts/train_baseline.py --kind concat --seed 0 [--prefix 0.5]"""
 import argparse, json, os, sys, time
 import numpy as np, torch
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
@@ -12,6 +15,7 @@ from eval.metrics import pick_threshold, evaluate, per_type
 ap = argparse.ArgumentParser()
 ap.add_argument("--kind", default="concat"); ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--epochs", type=int, default=40); ap.add_argument("--bs", type=int, default=64); ap.add_argument("--lr", type=float, default=1e-3)
+ap.add_argument("--prefix", type=float, default=1.0)
 ap.add_argument("--dirs", nargs="+", default=["data/day2", "data/day2_obstructed"])
 a = ap.parse_args()
 torch.manual_seed(a.seed); np.random.seed(a.seed)
@@ -21,6 +25,12 @@ sets = {s: EpisodeDataset(a.dirs, s, df=df) for s in ("train", "val", "test")}
 st = kin_stats(sets["train"]); [setattr(d, "kin_stats", st) for d in sets.values()]
 t0 = time.time()
 data = {s: [d[i] for i in range(len(d))] for s, d in sets.items()}
+def cut(it, f):
+    n = max(1, int(np.ceil(f * len(it["kin"])))); keep = it["vis_t"] < n; keep[0] = True
+    it = dict(it); it["kin"], it["mask_kin"] = it["kin"][:n], it["mask_kin"][:n]
+    for k in ("vision", "vis_t", "mask_vis"): it[k] = it[k][keep]
+    return it
+if a.prefix < 1: data = {s: [cut(it, a.prefix) for it in v] for s, v in data.items()}
 print({s: len(v) for s, v in data.items()}, f"preload {time.time() - t0:.0f} s", flush=True)
 
 def batches(items, shuffle, rng=None):
@@ -55,9 +65,9 @@ m.load_state_dict(best[1])
 pv, yv, _ = predict(m, data["val"]); t = pick_threshold(pv, yv)
 pt, yt, tt = predict(m, data["test"])
 from data.dataset import TYPES
-res = dict(kind=a.kind, seed=a.seed, best_epoch=best[2], val_auroc=best[0], train_s=round(time.time() - t0, 1),
+res = dict(kind=a.kind, seed=a.seed, prefix=a.prefix, best_epoch=best[2], val_auroc=best[0], train_s=round(time.time() - t0, 1),
            params=sum(p.numel() for p in m.parameters() if p.requires_grad),
            test=evaluate(pt, yt, t), test_per_type=per_type(pt, yt, np.array(TYPES)[tt], t))
 os.makedirs("results/baselines", exist_ok=True)
-json.dump(res, open(f"results/baselines/{a.kind}_s{a.seed}.json", "w"), indent=1)
+json.dump(res, open(f"results/baselines/{a.kind}_s{a.seed}" + (f"_p{round(a.prefix * 100)}" if a.prefix < 1 else "") + ".json", "w"), indent=1)
 print(json.dumps(res, indent=1))
