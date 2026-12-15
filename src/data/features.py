@@ -43,7 +43,7 @@ def stroke_ratio(qpos, plan_actions):
     """Achieved stroke / commanded push length, both from the robot's own kinematics (src/data/kinematics.py):
     commanded = |FK(plan target at its last step) - FK(plan target at push_start)|,
     achieved  = |FK(joint reading at the end) - FK(joint reading at push_start)|.
-    Normalises away the peg-length dependence of the raw stroke. A joint-encoder bias corrupts it on purpose."""
+    Normalises away the peg-length dependence of the raw stroke. A calibration offset on the joint readings corrupts it on purpose."""
     from data.kinematics import tcp_position
     s = push_start(plan_actions)
     if s is None: return 0.0

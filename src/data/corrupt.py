@@ -126,20 +126,26 @@ def k_spikes(ep, mask, rng, onset_frac, severity, keys):
         ep[k][idx, :3] += rng.choice([-1, 1], (len(idx), 3)) * rng.uniform(50, 150, (len(idx), 3))
 
 
-def k_encoder_bias(ep, mask, rng, onset_frac, severity, keys):
-    """Constant offset on 1-3 arm joint readings from onset (a slipped / mis-zeroed encoder): 0.5-3 deg.
+CALIB_LEVELS_DEG = (0.5, 1.5, 3.0)
+
+
+def k_calibration_offset(ep, mask, rng, onset_frac, severity, keys):
+    """Calibration offset: a constant offset on 1-3 arm joint readings from onset. Modern absolute encoders are far
+    more precise; an offset of this size models a calibration shift, e.g. after a collision or a mis-zeroing.
+    Discrete levels, reported separately: severity in [0,1] picks CALIB_LEVELS_DEG[0/1/2] (thirds).
     Everything computed from qpos by kinematics (TCP, stroke ratio) shifts with it."""
     if "qpos" not in keys: return
     T = len(ep["qpos"]); t = _onset(T, onset_frac)
+    deg = CALIB_LEVELS_DEG[min(int(severity * 3), 2)]
     j = rng.choice(7, size=int(rng.integers(1, 4)), replace=False)
-    ep["qpos"][t:, j] += np.deg2rad(0.5 + 2.5 * severity) * rng.choice([-1, 1], len(j))
+    ep["qpos"][t:, j] += np.deg2rad(deg) * rng.choice([-1, 1], len(j))
 
 
 VISION_CORR = dict(blackout=v_blackout, occlusion=v_occlusion, freeze=v_freeze, blur=v_blur, noise=v_noise)
 KIN_CORR = dict(dropout=k_dropout, freeze=k_freeze, bias_drift=k_bias_drift, noise=k_noise, spikes=k_spikes,
-                encoder_bias=k_encoder_bias)
+                calibration_offset=k_calibration_offset)
 KIN_KEYS = dict(dropout=("ft", "qpos", "qvel", "tau"), freeze=("ft",), bias_drift=("ft",), noise=("ft", "qpos", "qvel", "tau"),
-                spikes=("ft",), encoder_bias=("qpos",))
+                spikes=("ft",), calibration_offset=("qpos",))
 
 
 def corrupt(ep, group, kind, rng, onset_frac=None, severity=None, cams=None):

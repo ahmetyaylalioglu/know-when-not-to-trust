@@ -22,12 +22,16 @@ from data.features import stroke_cm, stroke_ratio
 PLAN = h5py.File("data/demos/PegInsertionSide-v1/motionplanning/trajectory.h5", "r")
 
 dirs = sys.argv[1:] or ["data/day2", "data/day2_obstructed"]
-rows = []
+rows = []; seen_nominal = set()
 print("split check:", check_no_cross_split(pd.concat([pd.read_csv(os.path.join(d, "index.csv")) for d in dirs if os.path.exists(os.path.join(d, "index.csv"))])))
 for d in dirs:
     if not os.path.exists(os.path.join(d, "index.csv")): continue
     for r in csv.DictReader(open(os.path.join(d, "index.csv"))):
-        if split_of(int(r["seed"])) == "train": rows.append((d, r))
+        if split_of(int(r["seed"])) != "train": continue
+        if r["failure_type"] == "nominal":                 # identical replays of duplicate demos: keep one per seed
+            if r["seed"] in seen_nominal: continue
+            seen_nominal.add(r["seed"])
+        rows.append((d, r))
 print("train episodes", len(rows))
 
 from transformers import AutoImageProcessor, AutoModel
