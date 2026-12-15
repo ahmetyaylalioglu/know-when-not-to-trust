@@ -34,23 +34,21 @@ for d in dirs:
         rows.append((d, r))
 print("train episodes", len(rows))
 
-from transformers import AutoImageProcessor, AutoModel
-dev = "cuda" if torch.cuda.is_available() else "cpu"
-proc = AutoImageProcessor.from_pretrained("facebook/dinov2-small"); enc = AutoModel.from_pretrained("facebook/dinov2-small").to(dev).eval()
-
+from data.kinematics import tcp_positions
+from data.corrupt import realism_kin, episode_rng, SALT_KIN
+EMB = "data/emb/dinov2s"          # noisy-view cache (realism noise baked in), scripts/cache_embeddings.py
 feat = {"stroke_cm": [], "stroke_ratio": [], "peak_F": [], "emb": []}; types = []
-frames = []
 for d, r in rows:
     with h5py.File(os.path.join(d, r["file"])) as f:
-        p = f["tcp_pose"][:, :3]; F = np.linalg.norm(f["ft"][:, :3], axis=1)
-        plan = PLAN[f"traj_{int(r['demo_id'])}"]["actions"][:]
-        feat["stroke_cm"].append(stroke_cm(p, plan)); feat["stroke_ratio"].append(stroke_ratio(f["qpos"][:], plan))
-        feat["peak_F"].append(float(F.max())); frames.append(f["rgb_hand"][-1])
+        ep = {k: f[k][:].astype(np.float32) for k in ("ft", "qpos", "qvel", "tau")}
+    ep = realism_kin(ep, episode_rng(r["file"], SALT_KIN))          # same §4.4 noise the models see
+    plan = PLAN[f"traj_{int(r['demo_id'])}"]["actions"][:]
+    feat["stroke_cm"].append(stroke_cm(tcp_positions(ep["qpos"]), plan)); feat["stroke_ratio"].append(stroke_ratio(ep["qpos"], plan))
+    feat["peak_F"].append(float(np.linalg.norm(ep["ft"][:, :3], axis=1).max()))
+    with h5py.File(os.path.join(EMB, os.path.basename(os.path.normpath(d)), r["file"])) as g:
+        feat["emb"].append(g["hand_cls"][-1].astype(np.float32))
     types.append(r["failure_type"])
-with torch.no_grad():
-    for i in range(0, len(frames), 64):
-        x = proc(images=frames[i:i + 64], return_tensors="pt").to(dev)
-        feat["emb"].append(enc(**x).last_hidden_state[:, 0].float().cpu().numpy())
+feat["emb"] = [np.stack(feat["emb"])]
 X = {"a_stroke": np.array(feat["stroke_cm"])[:, None], "a2_stroke_ratio": np.array(feat["stroke_ratio"])[:, None], "b_peakF": np.array(feat["peak_F"])[:, None], "c_wristcam_dinov2": np.concatenate(feat["emb"])}
 types = np.array(types)
 out = []
