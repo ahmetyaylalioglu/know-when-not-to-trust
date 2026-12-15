@@ -1,9 +1,8 @@
 """Separability check (BRIEF §6.5), train split only, before any training.
 For each failure type: nominal vs that type, logistic regression on ONE cue, 5-fold stratified CV AUROC and
 balanced accuracy, on the train split:
-  (a) proprio stroke length: |TCP position at the end - TCP position at the start of the insert phase| (cm);
-      the insert-phase start comes from the recorded phase marker (privileged; Rule+Health will need a sensor-only one)
-      and is 0 when the episode never reaches it
+  (a) proprio stroke length: |TCP position at the end - TCP position at the push start| (cm); the push start is
+      taken from the robot's own plan (src/data/features.py), NOT from the head_x phase markers (privileged; plots only)
   (b) peak wrist |F| (N)
   (c) final wrist-camera frame -> frozen DINOv2-S/14 CLS embedding (384-d), standardised
 Usage: python scripts/separability.py data/day2 data/day2_obstructed -> results/separability.csv"""
@@ -16,6 +15,8 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 from data.splits import split_of
+from data.features import stroke_cm
+PLAN = h5py.File("data/demos/PegInsertionSide-v1/motionplanning/trajectory.h5", "r")
 
 dirs = sys.argv[1:] or ["data/day2", "data/day2_obstructed"]
 rows = []
@@ -33,9 +34,8 @@ feat = {"stroke_cm": [], "peak_F": [], "emb": []}; types = []
 frames = []
 for d, r in rows:
     with h5py.File(os.path.join(d, r["file"])) as f:
-        ph = f["phase"][:]; p = f["tcp_pose"][:, :3]; F = np.linalg.norm(f["ft"][:, :3], axis=1)
-        ins = np.flatnonzero(ph == 3)
-        feat["stroke_cm"].append(float(np.linalg.norm(p[-1] - p[ins[0]]) * 100) if len(ins) else 0.0)
+        p = f["tcp_pose"][:, :3]; F = np.linalg.norm(f["ft"][:, :3], axis=1)
+        feat["stroke_cm"].append(stroke_cm(p, PLAN[f"traj_{int(r['demo_id'])}"]["actions"][:]))
         feat["peak_F"].append(float(F.max())); frames.append(f["rgb_hand"][-1])
     types.append(r["failure_type"])
 with torch.no_grad():
