@@ -5,3 +5,4 @@ __pycache__/
 notes/pip_*.log
 notes/day1/pip_*.log
 results/baselines/*.pt
+notes/preview/*.mp4
