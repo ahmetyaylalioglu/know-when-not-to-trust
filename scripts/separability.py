@@ -1,0 +1,60 @@
+"""Separability check (BRIEF §6.5), train split only, before any training.
+For each failure type: nominal vs that type, logistic regression on ONE cue, 5-fold stratified CV AUROC and
+balanced accuracy, on the train split:
+  (a) proprio stroke length: |TCP position at the end - TCP position at the start of the insert phase| (cm);
+      the insert-phase start comes from the recorded phase marker (privileged; Rule+Health will need a sensor-only one)
+      and is 0 when the episode never reaches it
+  (b) peak wrist |F| (N)
+  (c) final wrist-camera frame -> frozen DINOv2-S/14 CLS embedding (384-d), standardised
+Usage: python scripts/separability.py data/day2 data/day2_obstructed -> results/separability.csv"""
+import csv, os, sys
+import h5py, numpy as np, torch
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import StratifiedKFold, cross_val_predict
+from sklearn.metrics import roc_auc_score, balanced_accuracy_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
+from data.splits import split_of
+
+dirs = sys.argv[1:] or ["data/day2", "data/day2_obstructed"]
+rows = []
+for d in dirs:
+    if not os.path.exists(os.path.join(d, "index.csv")): continue
+    for r in csv.DictReader(open(os.path.join(d, "index.csv"))):
+        if split_of(int(r["seed"])) == "train": rows.append((d, r))
+print("train episodes", len(rows))
+
+from transformers import AutoImageProcessor, AutoModel
+dev = "cuda" if torch.cuda.is_available() else "cpu"
+proc = AutoImageProcessor.from_pretrained("facebook/dinov2-small"); enc = AutoModel.from_pretrained("facebook/dinov2-small").to(dev).eval()
+
+feat = {"stroke_cm": [], "peak_F": [], "emb": []}; types = []
+frames = []
+for d, r in rows:
+    with h5py.File(os.path.join(d, r["file"])) as f:
+        ph = f["phase"][:]; p = f["tcp_pose"][:, :3]; F = np.linalg.norm(f["ft"][:, :3], axis=1)
+        ins = np.flatnonzero(ph == 3)
+        feat["stroke_cm"].append(float(np.linalg.norm(p[-1] - p[ins[0]]) * 100) if len(ins) else 0.0)
+        feat["peak_F"].append(float(F.max())); frames.append(f["rgb_hand"][-1])
+    types.append(r["failure_type"])
+with torch.no_grad():
+    for i in range(0, len(frames), 64):
+        x = proc(images=frames[i:i + 64], return_tensors="pt").to(dev)
+        feat["emb"].append(enc(**x).last_hidden_state[:, 0].float().cpu().numpy())
+X = {"a_stroke": np.array(feat["stroke_cm"])[:, None], "b_peakF": np.array(feat["peak_F"])[:, None], "c_wristcam_dinov2": np.concatenate(feat["emb"])}
+types = np.array(types)
+out = []
+for t in sorted(set(types) - {"nominal"}):
+    m = (types == "nominal") | (types == t); y = (types[m] == t).astype(int)
+    for name, x in X.items():
+        clf = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000, C=1.0))
+        cv = StratifiedKFold(5, shuffle=True, random_state=0)
+        p = cross_val_predict(clf, x[m], y, cv=cv, method="predict_proba")[:, 1]
+        out.append(dict(failure_type=t, cue=name, n_nominal=int((y == 0).sum()), n_failure=int(y.sum()),
+                        cv_auroc=round(roc_auc_score(y, p), 3), cv_bal_acc=round(balanced_accuracy_score(y, p > 0.5), 3)))
+        print(out[-1], flush=True)
+os.makedirs("results", exist_ok=True)
+with open("results/separability.csv", "w", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
+print("saved results/separability.csv")
