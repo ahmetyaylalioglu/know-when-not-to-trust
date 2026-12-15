@@ -1,0 +1,46 @@
+{
+ "kind": "vision",
+ "seed": 0,
+ "best_epoch": 2,
+ "val_auroc": 1.0,
+ "train_s": 7.5,
+ "params": 215681,
+ "test": {
+  "n": 412,
+  "auroc": 0.999973050906837,
+  "auprc": 0.9999871991807474,
+  "f1": 0.9964285714285714,
+  "threshold": 0.313997358083725,
+  "silent_failure_rate": 0.0,
+  "false_alarm_rate": 0.015037593984962405,
+  "abstain_rate": 0.0,
+  "aurc": 2.9513527599379946e-05
+ },
+ "test_per_type": {
+  "drop": {
+   "auroc": 1.0,
+   "silent": 0.0,
+   "n": 57
+  },
+  "jam": {
+   "auroc": 1.0,
+   "silent": 0.0,
+   "n": 29
+  },
+  "obstructed": {
+   "auroc": 1.0,
+   "silent": 0.0,
+   "n": 90
+  },
+  "partial": {
+   "auroc": 0.9998465551634187,
+   "silent": 0.0,
+   "n": 49
+  },
+  "slip": {
+   "auroc": 1.0,
+   "silent": 0.0,
+   "n": 54
+  }
+ }
+}
