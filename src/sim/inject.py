@@ -25,7 +25,7 @@ class Jam(Injector):
     name = "jam"
     def __init__(self, rng):
         mode = rng.choice(["lateral", "yaw", "both"], p=[0.6, 0.2, 0.2])
-        self.r = float(rng.uniform(0.003, 0.008)) if mode != "yaw" else 0.0
+        self.r = float(rng.uniform(0.0035, 0.008)) if mode != "yaw" else 0.0
         self.phi = float(rng.uniform(0, 2 * math.pi))
         self.yaw = float(np.deg2rad(rng.uniform(1.5, 4.0)) * rng.choice([-1, 1])) if mode != "lateral" else 0.0
         self.magnitude = self.r * 1000 + abs(np.rad2deg(self.yaw))  # mm + deg, for sorting only
