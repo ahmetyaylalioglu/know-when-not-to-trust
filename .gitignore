@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 notes/pip_*.log
 notes/day1/pip_*.log
+results/baselines/*.pt
