@@ -1,0 +1,11 @@
+failure_type,camera,first_frame_cv_auroc
+drop,base,0.378
+drop,hand,0.337
+jam,base,0.367
+jam,hand,0.393
+obstructed,base,0.703
+obstructed,hand,0.368
+partial,base,0.385
+partial,hand,0.41
+slip,base,0.333
+slip,hand,0.425

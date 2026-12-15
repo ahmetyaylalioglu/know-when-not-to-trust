@@ -30,8 +30,8 @@ class PegInsertionSideObstructedEnv(PegInsertionSideEnv):
         r = float(self.box_hole_radii[0]) - 0.0005
         b = self.scene.create_actor_builder()
         b.add_box_collision(half_size=[HALF_T, r, r])
-        b.add_box_visual(half_size=[HALF_T, r, r], material=sapien.render.RenderMaterial(
-            base_color=sapien_utils.hex2rgba("#B8A27A"), roughness=0.6, specular=0.3))
+        # collision only, no visual: a visual block is seen through the hole from frame 0 (first-frame shortcut,
+        # scene-cam AUROC 0.70, notes/day2/frames/obstruction_first_frame_diff.png); a real burr is not visible either
         b.initial_pose = sapien.Pose(PARK)
         self.obstruction = b.build_kinematic("obstruction")
 
