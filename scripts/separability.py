@@ -3,6 +3,8 @@ For each failure type: nominal vs that type, logistic regression on ONE cue, 5-f
 balanced accuracy, on the train split:
   (a) proprio stroke length: |TCP position at the end - TCP position at the push start| (cm); the push start is
       taken from the robot's own plan (src/data/features.py), NOT from the head_x phase markers (privileged; plots only)
+  (a2) plan-based stroke ratio: achieved / commanded push length, both from the robot's kinematics (joint readings
+      and the plan's joint targets); removes the peg-length dependence of (a)
   (b) peak wrist |F| (N)
   (c) final wrist-camera frame -> frozen DINOv2-S/14 CLS embedding (384-d), standardised
 Usage: python scripts/separability.py data/day2 data/day2_obstructed -> results/separability.csv"""
@@ -14,12 +16,14 @@ from sklearn.metrics import roc_auc_score, balanced_accuracy_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
-from data.splits import split_of
-from data.features import stroke_cm
+from data.splits import split_of, check_no_cross_split
+import pandas as pd
+from data.features import stroke_cm, stroke_ratio
 PLAN = h5py.File("data/demos/PegInsertionSide-v1/motionplanning/trajectory.h5", "r")
 
 dirs = sys.argv[1:] or ["data/day2", "data/day2_obstructed"]
 rows = []
+print("split check:", check_no_cross_split(pd.concat([pd.read_csv(os.path.join(d, "index.csv")) for d in dirs if os.path.exists(os.path.join(d, "index.csv"))])))
 for d in dirs:
     if not os.path.exists(os.path.join(d, "index.csv")): continue
     for r in csv.DictReader(open(os.path.join(d, "index.csv"))):
@@ -30,19 +34,20 @@ from transformers import AutoImageProcessor, AutoModel
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 proc = AutoImageProcessor.from_pretrained("facebook/dinov2-small"); enc = AutoModel.from_pretrained("facebook/dinov2-small").to(dev).eval()
 
-feat = {"stroke_cm": [], "peak_F": [], "emb": []}; types = []
+feat = {"stroke_cm": [], "stroke_ratio": [], "peak_F": [], "emb": []}; types = []
 frames = []
 for d, r in rows:
     with h5py.File(os.path.join(d, r["file"])) as f:
         p = f["tcp_pose"][:, :3]; F = np.linalg.norm(f["ft"][:, :3], axis=1)
-        feat["stroke_cm"].append(stroke_cm(p, PLAN[f"traj_{int(r['demo_id'])}"]["actions"][:]))
+        plan = PLAN[f"traj_{int(r['demo_id'])}"]["actions"][:]
+        feat["stroke_cm"].append(stroke_cm(p, plan)); feat["stroke_ratio"].append(stroke_ratio(f["qpos"][:], plan))
         feat["peak_F"].append(float(F.max())); frames.append(f["rgb_hand"][-1])
     types.append(r["failure_type"])
 with torch.no_grad():
     for i in range(0, len(frames), 64):
         x = proc(images=frames[i:i + 64], return_tensors="pt").to(dev)
         feat["emb"].append(enc(**x).last_hidden_state[:, 0].float().cpu().numpy())
-X = {"a_stroke": np.array(feat["stroke_cm"])[:, None], "b_peakF": np.array(feat["peak_F"])[:, None], "c_wristcam_dinov2": np.concatenate(feat["emb"])}
+X = {"a_stroke": np.array(feat["stroke_cm"])[:, None], "a2_stroke_ratio": np.array(feat["stroke_ratio"])[:, None], "b_peakF": np.array(feat["peak_F"])[:, None], "c_wristcam_dinov2": np.concatenate(feat["emb"])}
 types = np.array(types)
 out = []
 for t in sorted(set(types) - {"nominal"}):

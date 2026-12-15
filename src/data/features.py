@@ -37,3 +37,17 @@ def stroke_cm(tcp_pos, plan_actions):
     s = push_start(plan_actions)
     if s is None: return 0.0
     return float(np.linalg.norm(tcp_pos[-1] - tcp_pos[min(s, len(tcp_pos) - 1)]) * 100)
+
+
+def stroke_ratio(qpos, plan_actions):
+    """Achieved stroke / commanded push length, both from the robot's own kinematics (src/data/kinematics.py):
+    commanded = |FK(plan target at its last step) - FK(plan target at push_start)|,
+    achieved  = |FK(joint reading at the end) - FK(joint reading at push_start)|.
+    Normalises away the peg-length dependence of the raw stroke. A joint-encoder bias corrupts it on purpose."""
+    from data.kinematics import tcp_position
+    s = push_start(plan_actions)
+    if s is None: return 0.0
+    plan = np.asarray(plan_actions); q = np.asarray(qpos)
+    cmd = np.linalg.norm(tcp_position(plan[-1, :7]) - tcp_position(plan[s, :7]))
+    ach = np.linalg.norm(tcp_position(q[-1, :7]) - tcp_position(q[min(s, len(q) - 1), :7]))
+    return float(ach / max(cmd, 1e-6))
