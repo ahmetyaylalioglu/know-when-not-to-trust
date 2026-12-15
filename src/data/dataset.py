@@ -12,16 +12,20 @@ Targets: label_fail (0/1), type_idx (TYPES), and for corrupted samples the corru
 
 Realism noise (§4.4) is on by default: kinesthetic noise here (seeded per episode file), vision noise baked into the
 embedding cache (scripts/cache_embeddings.py). realism=False with emb_root=..._clean gives the noise-free view.
-Corruptions: `kin_corrupt(ep, rng) -> (ep, mask, info)` is applied on the fly to the raw kinesthetic arrays;
-vision corruptions change pixels, so they come from a corrupted-variant embedding cache (`vis_variant_root`,
-made by scripts/cache_embeddings.py --corrupt <kind>)."""
+Corruptions are requested BY NAME (src/data/corruption_split.py), never as a callable:
+  kin_types   e.g. ["dropout", "noise"]  -> applied on the fly to the raw kinesthetic arrays (src/data/corrupt.py)
+  vis_types   e.g. ["blackout"]          -> read from the corrupted-variant cache <emb_root>_<kind>
+              (scripts/cache_embeddings.py --corrupt <kind>)
+Hard check: a held-out type requested for split 'train' or 'val' raises HeldOutLeak, in __init__ and again per
+sample (defence in depth)."""
 import os, sys
 import h5py, numpy as np, pandas as pd, torch
 from torch.utils.data import Dataset
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from data.splits import split_of, dedupe_nominal, check_no_cross_split
 from data.features import push_start, stroke_ratio
-from data.corrupt import realism_kin, episode_rng, SALT_KIN
+from data.corrupt import realism_kin, episode_rng, SALT_KIN, corrupt
+from data.corruption_split import check_allowed
 
 TYPES = ["nominal", "jam", "obstructed", "drop", "slip", "partial"]
 KIN_KEYS = ("ft", "qpos", "qvel", "tau")
@@ -48,8 +52,11 @@ def class_weights(df):
 
 
 class EpisodeDataset(Dataset):
-    def __init__(self, dirs, split, emb_root="data/emb/dinov2s", feat="cls", kin_stats=None, kin_corrupt=None,
-                 vis_variant_root=None, p_corrupt=0.0, seed=0, df=None, require_emb=True, realism=True):
+    def __init__(self, dirs, split, emb_root="data/emb/dinov2s", feat="cls", kin_stats=None, kin_types=(),
+                 vis_types=(), p_corrupt=0.0, seed=0, df=None, require_emb=True, realism=True):
+        self.split = split
+        self.kin_types, self.vis_types = tuple(kin_types), tuple(vis_types)
+        check_allowed([f"kin:{k}" for k in self.kin_types] + [f"vision:{k}" for k in self.vis_types], split)
         self.realism = realism
         df = load_index(dirs) if df is None else df
         self.df = df[df["split"] == split].reset_index(drop=True) if split else df.reset_index(drop=True)
@@ -57,7 +64,7 @@ class EpisodeDataset(Dataset):
         if require_emb:
             ok = self.df.apply(lambda r: os.path.exists(self._emb_path(r, emb_root)), axis=1)
             self.missing_emb = int((~ok).sum()); self.df = self.df[ok].reset_index(drop=True)
-        self.kin_corrupt, self.vis_variant_root, self.p_corrupt = kin_corrupt, vis_variant_root, p_corrupt
+        self.p_corrupt = p_corrupt
         self.rng = np.random.default_rng(seed)
         self._plan = None
         self.kin_stats = kin_stats
@@ -83,13 +90,16 @@ class EpisodeDataset(Dataset):
         r, ep = self.raw(i)
         if self.realism: ep = realism_kin(ep, episode_rng(r["file"], SALT_KIN))     # §4.4, same noise every load
         mask_kin = np.zeros(len(ep["ft"]), bool); info = {}
-        corrupt_now = self.p_corrupt > 0 and self.rng.random() < self.p_corrupt
-        if corrupt_now and self.kin_corrupt is not None:
-            ep, m, info = self.kin_corrupt(ep, self.rng)
-            mask_kin = np.any([m[k] for k in m if k in KIN_KEYS], axis=0) if m else mask_kin
         root = self.emb_root
-        if corrupt_now and self.vis_variant_root is not None and not info:
-            root = self.vis_variant_root; info = dict(group="vision", root=root)
+        choices = [("kin", k) for k in self.kin_types] + [("vision", k) for k in self.vis_types]
+        if choices and self.p_corrupt > 0 and self.rng.random() < self.p_corrupt:
+            group, kind = choices[int(self.rng.integers(len(choices)))]
+            check_allowed([f"{group}:{kind}"], self.split)
+            if group == "kin":
+                ep, m, info = corrupt(ep, "kin", kind, self.rng)
+                mask_kin = np.any([m[k] for k in KIN_KEYS if k in m], axis=0)
+            else:
+                root = f"{self.emb_root}_{kind}"; info = dict(group="vision", kind=kind)
         with h5py.File(self._emb_path(r, root), "r") as g:
             if self.feat == "cls": vis = np.stack([g["base_cls"][:], g["hand_cls"][:]], 1)
             else: vis = np.stack([np.concatenate([g["base_cls"][:], g["base_mean"][:]], 1),
