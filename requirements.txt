@@ -86,3 +86,9 @@ tyro==1.0.17
 tzdata==2026.6
 urllib3==2.8.0
 wcwidth==0.9.6
+pydantic==2.14.4
+pydantic_core==2.50.5
+regex==2026.9.29
+safetensors==0.8.0
+tokenizers==0.23.3
+transformers==5.20.2
