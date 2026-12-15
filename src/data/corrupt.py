@@ -32,13 +32,31 @@ def empty_mask(ep):
     return {k: np.zeros(len(ep[k]), bool) for k in VISION + KIN if k in ep}
 
 
+def episode_rng(name, salt):
+    """Deterministic rng per episode file and purpose (same noise every time the episode is loaded)."""
+    import zlib
+    return np.random.default_rng([zlib.crc32(str(name).encode()), int(salt)])
+
+
+SALT_VIS, SALT_KIN = 4401, 4402      # realism noise: vision (baked into the embedding cache) / kinesthetic (dataset)
+
+
 def realism(ep, rng, n=NOISE):
+    return realism_vis(realism_kin(ep, rng, n), rng, n)
+
+
+def realism_kin(ep, rng, n=NOISE):
     e = _copy(ep)
     T = len(e["ft"])
     e["ft"] = e["ft"] + rng.normal(0, n["ft_sigma"], (T, 6)) + rng.uniform(-1, 1, 6) * np.array(n["ft_bias"])
     e["qpos"] = e["qpos"] + rng.normal(0, n["qpos_sigma"], e["qpos"].shape)
     e["qvel"] = e["qvel"] + rng.normal(0, n["qvel_sigma"], e["qvel"].shape)
     if "tau" in e: e["tau"] = e["tau"] + rng.normal(0, n["tau_sigma"], e["tau"].shape)
+    return e
+
+
+def realism_vis(ep, rng, n=NOISE):
+    e = _copy(ep)
     for k in VISION:
         if k not in e: continue
         x = e[k].astype(np.float32)
