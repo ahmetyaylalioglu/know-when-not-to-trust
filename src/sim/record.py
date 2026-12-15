@@ -55,31 +55,59 @@ def phases(grip_cmd, peg_z, head_x):
     return ph
 
 
-def record_episode(env, actions, seed, img_every=2):
+class Injector:
+    """Failure injection hooks. after_reset may move the scene; action may change the demo action at step t.
+    ctx: dict with the online phase flags closed / lifted / inserting and head_x, x0 (head x when insertion began)."""
+    name = "nominal"; magnitude = 0.0; info = {}
+    def after_reset(self, u): pass
+    def action(self, t, a, ctx): return a
+
+
+def record_episode(env, actions, seed, img_every=2, injector=None, guard_n=30.0):
+    """Replay the demo actions from the demo seed. Guarded insertion (all episodes): once the wrist |F| exceeds
+    guard_n newtons, the joint target of that step is held for the rest of the episode, as a force-limited
+    insertion on a real robot would stop."""
+    inj = injector or Injector()
     u = env.unwrapped
     obs, _ = env.reset(seed=seed)
+    inj.after_reset(u)
+    if inj.name != "nominal": obs = u.get_obs()            # the images must show the moved scene from step 0
     px = u.agent.robot._objs[0]; ih = hand_index(px)   # after reset: a reset can rebuild the scene and its objects
     keys = ["ft", "peg_box_f", "qpos", "qvel", "tau", "tau_passive", "gripper_width", "tcp_pose", "success",
             "peg_z", "head_x"]
-    rec = {k: [] for k in keys}; rgb_b, rgb_h, img_steps = [], [], []
+    rec = {k: [] for k in keys}; rgb_b, rgb_h, img_steps, applied = [], [], [], []
+    peg_z0 = float(u.peg.pose.p.numpy()[0, 2]); hold = None; guard_step = -1
+    ctx = dict(closed=False, lifted=False, inserting=False, head_x=None, x0=None, t_lift=None, t_insert=None)
     for t, a in enumerate(actions):
+        a = np.array(a, np.float32)
+        if hold is not None: a = hold
+        else: a = np.asarray(inj.action(t, a, ctx), np.float32)
+        applied.append(a)
         obs, _, _, _, info = env.step(a)
-        rec["ft"].append(np.asarray(px.get_link_incoming_joint_forces())[ih])
+        ft = np.asarray(px.get_link_incoming_joint_forces())[ih]
+        rec["ft"].append(ft)
+        if hold is None and guard_n and np.linalg.norm(ft[:3]) > guard_n: hold = a.copy(); guard_step = t
         rec["peg_box_f"].append(u.scene.get_pairwise_contact_forces(u.peg, u.box).numpy()[0])
         q = np.asarray(px.qpos); rec["qpos"].append(q); rec["qvel"].append(np.asarray(px.qvel))
         rec["tau"].append(drive_torque(px)); rec["tau_passive"].append(px.compute_passive_force(True, True))
         rec["gripper_width"].append(q[7] + q[8])
         tp = u.agent.tcp.pose; rec["tcp_pose"].append(np.r_[tp.p.numpy()[0], tp.q.numpy()[0]])
         rec["success"].append(bool(info["success"][0]))
-        rec["peg_z"].append(float(u.peg.pose.p.numpy()[0, 2]))
-        rec["head_x"].append(float((u.box_hole_pose.inv() * u.peg_head_pose).p.numpy()[0, 0]))
+        pz = float(u.peg.pose.p.numpy()[0, 2]); hx = float((u.box_hole_pose.inv() * u.peg_head_pose).p.numpy()[0, 0])
+        rec["peg_z"].append(pz); rec["head_x"].append(hx)
+        # online phase flags for the injectors (same rules as phases())
+        if a[-1] < 0: ctx["closed"] = True
+        if ctx["closed"] and not ctx["lifted"] and pz > peg_z0 + 0.01: ctx["lifted"] = True; ctx["t_lift"] = t
+        if ctx["lifted"] and not ctx["inserting"] and hx > -0.08: ctx["inserting"] = True; ctx["t_insert"] = t; ctx["x0"] = hx
+        ctx["head_x"] = hx
         if t % img_every == 0:
             sd = obs["sensor_data"]
             rgb_b.append(sd["base_camera"]["rgb"][0].numpy()); rgb_h.append(sd["hand_camera"]["rgb"][0].numpy()); img_steps.append(t)
     out = {k: np.asarray(v) for k, v in rec.items()}
-    out["phase"] = phases(np.asarray(actions)[:, -1], out["peg_z"], out["head_x"])
+    out["actions"] = np.asarray(applied, np.float32)
+    out["phase"] = phases(out["actions"][:, -1], out["peg_z"], out["head_x"])
     out["rgb_base"] = np.stack(rgb_b).astype(np.uint8); out["rgb_hand"] = np.stack(rgb_h).astype(np.uint8)
-    out["img_steps"] = np.asarray(img_steps); out["actions"] = np.asarray(actions, np.float32)
+    out["img_steps"] = np.asarray(img_steps); out["guard_step"] = np.int64(guard_step)
     return out
 
 
@@ -89,6 +117,7 @@ def main():
     ap.add_argument("--out", default="data/nominal_day1")
     ap.add_argument("--n", type=int, default=10); ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--img", type=int, default=128); ap.add_argument("--img-every", type=int, default=2)
+    ap.add_argument("--guard", type=float, default=30.0, help="guarded insertion threshold, N (0 = off)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     meta = json.load(open(os.path.join(a.demos, "trajectory.json"))); demo = h5py.File(os.path.join(a.demos, "trajectory.h5"), "r")
@@ -98,7 +127,7 @@ def main():
     rows = []
     for e in meta["episodes"][a.start:a.start + a.n]:
         t = time.time(); seed = e["episode_seed"]; acts = demo[f"traj_{e['episode_id']}"]["actions"][:]
-        r = record_episode(env, acts, seed, a.img_every)
+        r = record_episode(env, acts, seed, a.img_every, guard_n=a.guard)
         name = f"ep_{e['episode_id']:05d}.h5"
         with h5py.File(os.path.join(a.out, name), "w") as f:
             for k, v in r.items():
@@ -108,7 +137,7 @@ def main():
         row = dict(file=name, demo_id=e["episode_id"], seed=seed, failure_type="nominal", magnitude=0.0, steps=len(acts),
                    success_final=bool(r["success"][-1]), success_any=bool(r["success"].any()),
                    phase_steps="/".join(str(int((r["phase"] == p).sum())) for p in range(4)),
-                   ft_force_max=float(np.linalg.norm(r["ft"][:, :3], axis=1).max()), sec=round(time.time() - t, 1))
+                   ft_force_max=float(np.linalg.norm(r["ft"][:, :3], axis=1).max()), guard_step=int(r["guard_step"]), sec=round(time.time() - t, 1))
         rows.append(row); print(json.dumps(row), flush=True)
     idx = os.path.join(a.out, "index.csv")
     with open(idx, "w", newline="") as f:
