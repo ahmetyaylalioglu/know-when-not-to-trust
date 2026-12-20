@@ -1,0 +1,74 @@
+{
+ "episodes": [
+  {
+   "file": "ep_00007_nominal.h5",
+   "type": "nominal",
+   "label": 0
+  },
+  {
+   "file": "ep_00015_nominal.h5",
+   "type": "nominal",
+   "label": 0
+  },
+  {
+   "file": "ep_00232_jam.h5",
+   "type": "jam",
+   "label": 1
+  },
+  {
+   "file": "ep_00312_jam.h5",
+   "type": "jam",
+   "label": 1
+  },
+  {
+   "file": "ep_00007_obstructed.h5",
+   "type": "obstructed",
+   "label": 1
+  },
+  {
+   "file": "ep_00015_obstructed.h5",
+   "type": "obstructed",
+   "label": 1
+  },
+  {
+   "file": "ep_00029_drop.h5",
+   "type": "drop",
+   "label": 1
+  },
+  {
+   "file": "ep_00049_drop.h5",
+   "type": "drop",
+   "label": 1
+  },
+  {
+   "file": "ep_00050_slip.h5",
+   "type": "slip",
+   "label": 1
+  },
+  {
+   "file": "ep_00062_slip.h5",
+   "type": "slip",
+   "label": 1
+  },
+  {
+   "file": "ep_00007_partial.h5",
+   "type": "partial",
+   "label": 1
+  },
+  {
+   "file": "ep_00015_partial.h5",
+   "type": "partial",
+   "label": 1
+  }
+ ],
+ "th_black": 0.5033516478538513,
+ "concat_robust": {
+  "tau_p": 0.8837223649024963
+ },
+ "proposed": {
+  "tau_p": 0.5,
+  "tau_u": 0.9203904639257232,
+  "mu": -2.5676965713500977,
+  "sd": 1.1577094793319702
+ }
+}
