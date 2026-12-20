@@ -1,0 +1,72 @@
+{
+ "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+ "prompt": "These images show a robot arm inserting a peg into a hole in a box. The first image is a fixed scene camera, the second is a camera on the robot's wrist; each shows four moments of the same attempt, left to right in time. Success means the peg ends inside the hole, fully inserted, still held by the gripper. Did this insertion attempt succeed? Answer with one word: SUCCESS or FAILURE.",
+ "val": {
+  "n": 40,
+  "auroc": 0.4116809116809116,
+  "tau": 0.29098084568977356
+ },
+ "clean": {
+  "n": 100,
+  "auroc": 0.6176470588235294,
+  "auprc": 0.7738572066394431,
+  "f1": 0.8072289156626506,
+  "threshold": 0.29098084568977356,
+  "silent_failure_rate": 0.014705882352941176,
+  "false_alarm_rate": 0.96875,
+  "abstain_rate": 0.0,
+  "aurc": 0.4000288979002215,
+  "detected_per_type": {
+   "drop": 1.0,
+   "jam": 1.0,
+   "nominal": 0.96875,
+   "obstructed": 1.0,
+   "partial": 1.0,
+   "slip": 0.9230769230769231
+  },
+  "p_mean_per_type": {
+   "drop": 0.32785261954580036,
+   "jam": 0.3371550611087254,
+   "nominal": 0.32594915479421616,
+   "obstructed": 0.3359047987244346,
+   "partial": 0.3315869892636935,
+   "slip": 0.3324510088333717
+  }
+ },
+ "blackout": {
+  "n": 100,
+  "auroc": 0.5576746323529411,
+  "auprc": 0.7405008139953733,
+  "f1": 0.7926829268292683,
+  "threshold": 0.29098084568977356,
+  "silent_failure_rate": 0.04411764705882353,
+  "false_alarm_rate": 0.96875,
+  "abstain_rate": 0.0,
+  "aurc": 0.4148020291884109,
+  "detected_per_type": {
+   "drop": 0.9285714285714286,
+   "jam": 1.0,
+   "nominal": 0.96875,
+   "obstructed": 1.0,
+   "partial": 0.9166666666666666,
+   "slip": 0.9230769230769231
+  },
+  "p_mean_per_type": {
+   "drop": 0.3117720867906298,
+   "jam": 0.31460156185286386,
+   "nominal": 0.3127733748406172,
+   "obstructed": 0.31753724813461304,
+   "partial": 0.31306883692741394,
+   "slip": 0.31604081163039577
+  }
+ },
+ "n_test": {
+  "drop": 14,
+  "jam": 7,
+  "nominal": 32,
+  "obstructed": 22,
+  "partial": 12,
+  "slip": 13
+ },
+ "sec": 453.84589767456055
+}

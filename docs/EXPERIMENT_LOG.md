@@ -154,3 +154,12 @@ frozen or noisy stream and deciding from the other one is future work.
 Resources (batch 1, one episode per decision): proposed model 423 k trainable parameters, 14 ms CPU / 12 ms GPU per
 decision; Concat-Robust 338 k, 11 / 4.7 ms; Rule+Health 0.5 ms CPU. The frozen DINOv2-S encoder dominates online cost:
 13 ms per frame pair on the GPU, 163 ms on the CPU.
+
+## 20 Dec 2026 — zero-shot VLM judge (Qwen2.5-VL-3B-Instruct, fp16, local)
+Protocol fixed before the run (`scripts/vlm_judge.py`): 100 stratified test episodes, threshold (max F1) on 40
+validation episodes, four stored frames per camera, score from the SUCCESS / FAILURE first-token logits. Validation
+AUROC 0.41; test AUROC 0.62 clean and 0.56 under a camera blackout from mid episode. P(fail) is almost the same for
+every type (mean 0.33 for nominal and for every failure type), so the validation threshold flags almost everything:
+false alarm 0.97, silent failure 0.015. A general-purpose 3B model does not tell success from failure in these
+128×128 frames without task training; the trained vision-only baseline reaches AUROC 1.000 on the same frames.
+Runtime about 3 s per episode on the laptop GPU. Larger VLMs or fine-tuning were not tried.
