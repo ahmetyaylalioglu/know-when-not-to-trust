@@ -20,6 +20,6 @@ package metadata installed in the project's `.venv` (20 Dec 2026); ⚠ marks wha
 | imageio-ffmpeg | 0.8.2 | MP4 encoding of the demo clips (bundled FFmpeg binary, LGPL/GPL build, used as an external program) | BSD-2-Clause (wrapper) | checked |
 | git-filter-repo | 2.47.0 | Repository maintenance only (public branch); not part of the code | MIT | checked |
 | Franka Emika Panda kinematic parameters | — | Numpy forward kinematics (`src/data/kinematics.py`) | Published modified-DH parameters from Franka's robot documentation (facts, no code copied) | source cited in the file |
-| VLM judge (Qwen2.5-VL) | — | Planned zero-shot baseline | Qwen licence per model size | ⚠ not used yet |
+| Qwen2.5-VL-3B-Instruct | HF snapshot `6628554` | Zero-shot VLM judge baseline (`scripts/vlm_judge.py`), weights not redistributed | Qwen Research License (non-commercial: research or evaluation only) | checked (LICENSE in the snapshot); course use is research/evaluation |
 
 No code snippets were copied from other projects; library APIs are used as documented.

@@ -162,4 +162,4 @@ AUROC 0.41; test AUROC 0.62 clean and 0.56 under a camera blackout from mid epis
 every type (mean 0.33 for nominal and for every failure type), so the validation threshold flags almost everything:
 false alarm 0.97, silent failure 0.015. A general-purpose 3B model does not tell success from failure in these
 128×128 frames without task training; the trained vision-only baseline reaches AUROC 1.000 on the same frames.
-Runtime about 3 s per episode on the laptop GPU. Larger VLMs or fine-tuning were not tried.
+Runtime about 2 s per episode on the laptop GPU (240 episodes in 454 s). Larger VLMs or fine-tuning were not tried.
