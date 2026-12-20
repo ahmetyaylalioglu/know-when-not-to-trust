@@ -98,8 +98,8 @@ def missing(xs):
 R = {}
 def add(model, c, seed, p, ab, t, conf, T=None):
     r = evaluate(p, y, t, ab)
-    if conf is not None: r["aurc"] = aurc(p, y, t, conf=conf)
-    r["ece"] = ece(scale(p, T) if T else p, y); r["temperature"] = T
+    r["aurc"] = aurc(p, y, t, conf=conf)                    # conf None: max(p, 1 - p), as in decisive.py
+    r["ece"] = ece(scale(p, T), y) if T else float("nan"); r["temperature"] = T   # Rule+Health gives a score, not a probability
     R.setdefault(model, {}).setdefault(f"{c[0]}@{c[1]:g}", {})[seed] = r
 
 rh = RuleHealth().fit([rule_features(it, it["raw"], it["vis"]["clean"], BLACK) for it in items["val"]], [it["label"] for it in items["val"]])
