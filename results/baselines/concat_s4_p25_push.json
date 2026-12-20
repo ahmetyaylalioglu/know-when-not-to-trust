@@ -1,0 +1,48 @@
+{
+ "kind": "concat",
+ "seed": 4,
+ "prefix": 0.25,
+ "best_epoch": 5,
+ "val_auroc": 0.7485447874424123,
+ "train_s": 25.9,
+ "params": 337729,
+ "test": {
+  "n": 412,
+  "auroc": 0.7540356267011615,
+  "auprc": 0.8926373025366714,
+  "f1": 0.8075253256150506,
+  "threshold": 0.27037301659584045,
+  "silent_failure_rate": 0.0,
+  "false_alarm_rate": 1.0,
+  "abstain_rate": 0.0,
+  "aurc": 0.1441348723216521
+ },
+ "test_per_type": {
+  "drop": {
+   "auroc": 1.0,
+   "silent": 0.0,
+   "n": 57
+  },
+  "jam": {
+   "auroc": 0.9898885143894218,
+   "silent": 0.0,
+   "n": 29
+  },
+  "obstructed": {
+   "auroc": 0.5150375939849624,
+   "silent": 0.0,
+   "n": 90
+  },
+  "partial": {
+   "auroc": 0.4963940463403406,
+   "silent": 0.0,
+   "n": 49
+  },
+  "slip": {
+   "auroc": 0.9998607630186577,
+   "silent": 0.0,
+   "n": 54
+  }
+ },
+ "prefix_mode": "push"
+}
