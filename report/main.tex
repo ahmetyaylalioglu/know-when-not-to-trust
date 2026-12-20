@@ -1,0 +1,735 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{cleveref}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\vis}{\mathrm{v}}
+\newcommand{\kin}{\mathrm{k}}
+\captionsetup{font=small,labelfont=bf}
+
+\title{Knowing When Not to Trust Your Sensors:\\
+Reliability-Aware Vision--Force Failure Monitoring for Robotic Insertion}
+\author{Ahmet Yaylal{\i}o\u{g}lu\\
+YZM5110 Multimodal Learning --- Practical Project}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\textbf{Repository:} \url{https://github.com/ahmetyaylalioglu/know-when-not-to-trust} \qquad
+\textbf{Submitted tag:} \texttt{v1.0}
+\end{center}
+
+\begin{abstract}
+A robot that inserts parts into fixtures needs a monitor that tells an operator, after every insertion, whether the
+part is seated. Fusing camera images with force and joint signals makes such monitors accurate, but a fused monitor
+assumes its sensors work: when one stream is frozen, swapped or noisy it can still report success with full confidence,
+and a defective assembly passes unnoticed. We build a vision--kinesthetic failure monitor for peg-in-hole insertion in
+which each modality is also used as a check on the other. Per-modality reliability gates weight the fused
+representation, and two small predictors estimate each modality's embedding from the other; when the measured
+embeddings disagree with the predictions, the monitor returns \texttt{UNRELIABLE} instead of a verdict. On 2{,}149
+simulated episodes with five failure types (ManiSkill3, Franka Panda), all learned monitors and a strong rule-based
+monitor are near perfect with clean sensors. Under cross-modal conflict, a concatenation monitor trained with the same
+robustness augmentation reports 63--88\% of true failures as successes, whereas the proposed monitor makes no silent
+failures and abstains. Across eight sensor corruptions at three severities, seven of them unseen in training, the proposed monitor keeps its
+silent-failure rate at or below 0.1\% and raises no false alarms; the price is coverage, with up to 92\% abstention when
+the camera freezes. A calibration offset in the joint encoders, which we expected to fool the learned monitors, did
+not. An additional study with visually identical pegs of different mass shows that the kinesthetic stream identifies
+mass where vision does not, while none of our pre-registered predictions about monitors under unseen mass was
+supported. A component ablation attributes the gain to the consistency check together with abstention;
+the reliability gates contribute little. All negative results are reported.
+\end{abstract}
+
+%=====================================================================
+\section{Problem, intended use and success criteria}
+\label{sec:problem}
+
+\paragraph{Setting.}
+In automated assembly, a robot places parts into fixtures many times per shift. Most insertions succeed, but a small
+fraction fail: the part jams against the edge of the hole because the fixture is slightly out of position, it stops
+halfway because something blocks the hole, it slips in the gripper, or it is dropped. A failed insertion that is not
+noticed becomes a defective assembly further down the line, where it is more expensive to find and repair. The intended
+user of our system is the operator or quality engineer who supervises such a cell. After every insertion they need a
+short, reliable verdict, and they need to know when that verdict should not be trusted.
+
+\paragraph{Why sensors matter.}
+Cells of this kind are increasingly instrumented with a camera and a wrist force/torque sensor, and the robot itself
+reports its joint positions and torques. On a real line these sensors degrade: cameras are occluded, get dirty or
+freeze; force sensors drift or saturate; encoders lose their zero after a collision; timestamps between streams slip.
+A monitor that silently trusts a degraded stream is worse than no monitor, because it produces confident and wrong
+answers that the operator has no reason to question.
+
+\paragraph{Information available at deployment.}
+The monitor sees what a real cell would provide: a fixed scene camera, a wrist camera, a wrist force/torque signal,
+and the robot's joint readings and plan. It does \emph{not} see the true pose of the part or of the hole.
+
+\paragraph{Output.}
+For each insertion the monitor returns one of three decisions: \texttt{OK} (the part is seated), \texttt{FAIL} (it is
+not), or \texttt{UNRELIABLE} (the evidence is degraded or contradictory and a person should check). A
+\emph{silent failure} is a failed insertion reported as \texttt{OK} without abstaining; it is the error we care most
+about.
+
+\paragraph{Success criteria (fixed before the main experiments).}
+\begin{enumerate}
+  \item \textbf{Clean inputs.} The fused monitor reaches at least the AUROC of the best unimodal monitor.
+  \item \textbf{Degraded and conflicting inputs.} Under held-out sensor corruptions and cross-modal conflict, the
+  proposed monitor has a lower silent-failure rate than a concatenation monitor trained with the same augmentation and
+  than a rule-based monitor with sensor health checks.
+  \item \textbf{Useful abstention.} Abstention concentrates on degraded or conflicting inputs; on clean inputs it stays
+  low.
+  \item \textbf{Cost.} A decision fits a real-time budget on a laptop (tens of milliseconds).
+\end{enumerate}
+
+%=====================================================================
+\section{Closest alternatives and novelty}
+\label{sec:related}
+
+\paragraph{Multimodal failure detection.}
+Fusing sensing modalities to detect manipulation failures is well established. FINO-Net fuses RGB, depth and audio to
+detect and classify failures of tabletop actions \cite{inceoglu2021finonet,inceoglu2023multimodal};
+\citet{nefzer2026early} compare proprioception, force and time-of-flight sensing for early failure detection on a
+humanoid hand; mixture-of-experts detectors combine motion and force anomaly scores \cite{willibald2026moe}. These
+systems show that modalities are complementary, but they treat the sensors as reliable: they do not report what
+happens when one stream is corrupted, and they cannot decline to answer.
+
+\paragraph{Vision--language failure judges.}
+VLM-based detectors such as AHA \cite{duan2025aha} and I-FailSense \cite{grislain2025ifailsense} reason about failures
+from images and an instruction. They transfer across tasks, but their only evidence is visual, and they have no notion
+of a degraded camera. We include a zero-shot VLM judge as a baseline (\cref{sec:vlm}).
+
+\paragraph{Robustness of visuo-force systems.}
+AugInsert \cite{diaz2024auginsert} studies how visual--force \emph{policies} for assembly react to sensor and task
+variations and finds force/torque the most informative modality. It improves robustness by augmentation; it does not
+monitor and does not abstain. Our Concat-Robust baseline uses the same idea (training with modality dropout and
+corruptions), so the comparison isolates what our components add beyond augmentation.
+
+\paragraph{Separating sensor faults from world changes.}
+The closest work is \citet{xiao2026sensorbreak}, which uses physics residuals to tell sensor faults from changes in the
+world for a deployed manipulation policy. Their residuals rely on analytic redundancy inside one observation vector. We
+instead learn the redundancy \emph{between} two heterogeneous modalities (images and forces/joint signals), for which
+no analytic relation exists, and use it inside a task-failure monitor that can abstain.
+
+\paragraph{Simulation caveat.}
+\citet{bedi2026silent} show that, in noise-free simulation, proprioceptive signals can separate failures through
+differences far below real sensor noise. We therefore add a sensor noise model to every signal (\cref{sec:data}).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Closest alternatives. \checkmark: provided; --: not provided.}
+\label{tab:related}
+\begin{tabularx}{\linewidth}{@{}l X c c c@{}}
+\toprule
+Work & Modalities & Fusion & Sensor-fault aware & Abstains \\
+\midrule
+FINO-Net \cite{inceoglu2021finonet,inceoglu2023multimodal} & RGB, depth, audio & \checkmark & -- & -- \\
+Nefzer \& Asfour \cite{nefzer2026early} & Proprio, force, ToF & comparison & -- & -- \\
+AHA \cite{duan2025aha}, I-FailSense \cite{grislain2025ifailsense} & Vision + language & -- & -- & -- \\
+AugInsert \cite{diaz2024auginsert} & Vision, F/T, proprio (policy) & \checkmark & via augmentation & -- \\
+Xiao \& Chang \cite{xiao2026sensorbreak} & Observation vector (policy) & -- & \checkmark{} (analytic) & -- \\
+\textbf{This work} & Vision, F/T + joints & \checkmark & \checkmark{} (learned, cross-modal) & \checkmark \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Novelty statement.}
+\begin{enumerate}
+  \item \emph{Unresolved problem.} Multimodal failure monitors fuse vision and force but stay confidently wrong when
+  one stream is degraded or contradicts the other; VLM judges see only images and have no notion of a broken camera.
+  \item \emph{What we develop.} A monitor that combines per-modality reliability gating with learned cross-modal
+  consistency (vision-predicted versus measured kinesthetic features, and the reverse) and abstains when the evidence
+  is missing in a way it cannot handle or is contradictory.
+  \item \emph{Why multimodal.} The modalities fail differently. Force reveals contact but not where it happens; vision
+  reveals position but not contact. Their \emph{agreement} is what separates a task failure from a sensor failure,
+  which no single modality can do.
+  \item \emph{Test.} Silent-failure, false-alarm and abstention rates under held-out corruptions and cross-modal
+  conflict, against unimodal, concatenation, rule-based and VLM baselines, with component ablations.
+\end{enumerate}
+We do not claim that nobody has fused vision and force for failure detection. We claim that using each modality as a
+learned check on the other, and abstaining on that basis, has not been evaluated for insertion monitoring under
+held-out sensor faults.
+
+%=====================================================================
+\section{Modalities, data and access conditions}
+\label{sec:data}
+
+\subsection{Task and simulator}
+We use the \texttt{PegInsertionSide-v1} task of ManiSkill3 \cite{tao2025maniskill3} (ManiSkill 3.0.1, SAPIEN 3.0.3)
+with a Franka Panda arm and wrist camera. A peg is grasped from the table and inserted sideways into a hole in a box;
+peg size and box pose are randomised per seed. Simulation runs at 100~Hz and control at 20~Hz. All data are synthetic
+and generated from a public simulator and its public demonstration set; no personal or company data are involved.
+Licences of every reused component are listed in the repository (\path{docs/REUSED_COMPONENTS.md}).
+No code, data or results are shared with the course research project; the reused-component inventory lists every
+external component used here.
+
+\paragraph{Ethical considerations.}
+No human subjects, personal data or proprietary data are involved. The intended use is decision support: the monitor
+does not stop or alter the robot, and an \texttt{UNRELIABLE} output hands the decision to a person. Two risks remain
+for a deployment. Operators may come to trust \texttt{OK} without checking, so the silent-failure rate, not accuracy,
+is the quantity to monitor in use. And a monitor validated only in simulation must not be used for safety-relevant
+decisions on a real line before validation on real sensors.
+
+\subsection{Modalities}
+\paragraph{Vision.} Two RGB cameras at $128\times128$, a fixed scene camera and a wrist camera, stored at 10~Hz.
+Vision tells \emph{where} the peg is relative to the hole, but the hand occludes the contact region during insertion.
+
+\paragraph{Kinesthetic.} A 6-D virtual wrist force/torque signal, joint positions and velocities, and joint drive
+torques, at 20~Hz. The simulator has no wrist sensor, so we read the wrench transmitted by the fixed joint between
+the flange and the hand, which is where a real wrist sensor is mounted. Summing contact forces was rejected because
+the simulator's contact reports carry only normal impulses, so a peg held by friction appeared weightless. The signal
+behaves like a tared sensor: about 0.6~N with an empty gripper and 1.8--4.4~N while carrying the 0.19~kg peg. Joint
+drive torques are computed from the PD controller law because the simulator's reported joint force is the externally
+applied term. The kinesthetic stream tells \emph{that} contact happened and how hard, but not where.
+
+\paragraph{Privileged signals.} Peg and box poses and the peg--box contact force are recorded for labelling and
+analysis only and are never model inputs. Every model input, including the start of the insertion stroke and the
+stroke-ratio feature, is computed from the robot's own plan and joint readings.
+
+\subsection{Data generation}
+\paragraph{Expert trajectories.} The motion planner used by ManiSkill does not install on our Windows machine, so we
+replay the official set of 1{,}000 motion-planning demonstrations open loop and record our own observations. We found
+that 312 of these demonstrations are exact duplicates (same seed and actions), leaving 688 unique scenes; nominal
+episodes are deduplicated by seed.
+
+\paragraph{Guarded insertion.} The demonstrations keep pushing after the peg is seated, which produces wrist forces
+above 100~N in successful episodes. As in an industrial guarded move, we hold the joint target once the wrist force
+exceeds 30~N (25~N was rejected because one nominal episode has a 25.7~N transient at the start of the stroke). All 50
+nominal episodes of a pilot still succeed, at a median peak force of 40~N.
+
+\paragraph{Failure types.} Failures are injected into replayed demonstrations (\cref{tab:failures}). A sweep showed that
+the task has no mid-depth jams: a peg moved off the hole axis either slides in or stops at the hole face. We therefore
+added an \emph{obstructed} type, a block inside the hole that models a burr or foreign object. Labels come from the
+simulator's success flag; episodes whose outcome does not match the injected type are rejected (jams that still succeed
+because the offset is close to the 3~mm clearance, and about 1.5\% of nominal episodes in which the guard stopped the
+peg before it was seated).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Failure types and their expected signature in each modality.}
+\label{tab:failures}
+\begin{tabularx}{\linewidth}{@{}l X X X@{}}
+\toprule
+Type & Injection & Kinesthetic signature & Visual signature \\
+\midrule
+Nominal & Unperturbed replay & Guard trips at full depth & Peg fully inside \\
+Jam & Box moved 3--8~mm and/or rotated 1.5--4$^\circ$ after reset; actions unchanged & Guard trips at once; very short stroke & Peg stops at the hole face \\
+Obstructed & Collision-only block at 30--70\% depth & Guard trips; peak force like nominal & Peg partly inside \\
+Partial & Stroke stopped at 30--70\% depth & Low peak force, no guard & Peg partly inside \\
+Drop & Gripper opened after the lift & No load, no contact & Peg on the table \\
+Slip & Gripper partly opened during transport & Load changes, altered contact & Peg rotated in hand \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Dataset and splits.} The main run kept 1{,}956 of 2{,}000 episodes (nominal 986, jam 220, drop 250, slip 250,
+partial 250) plus 500 obstructed episodes. After deduplicating nominals, 679 nominal and 1{,}470 failure episodes remain,
+split by a hash of the seed into train (1{,}327), validation (410) and test (412). A nominal episode and every failure
+replayed from the same scene, including duplicated demonstrations, always fall into the same split; the code asserts
+this. Failures are therefore far more frequent than on a real line; we report threshold-free metrics and choose every
+threshold on validation.
+
+\paragraph{Leakage and shortcut checks.} Two problems were found and fixed before any model comparison. First, the
+start of the insertion stroke was initially derived from the peg position (privileged); it is now detected from the
+commanded joint speeds of the robot's own plan. Second, a first-frame test, which classifies each episode from its
+\emph{first} stored frame (before any motion, where no failure can yet be visible), gave AUROC 0.70 for obstructed
+versus nominal on the scene camera: the block was visible through the hole. The block was made collision-only and the
+500 obstructed episodes were regenerated. After the fix every failure type is at chance on the first frame (scene
+0.475--0.529, wrist 0.484--0.563, against a permutation-null 95th percentile of about 0.55), using cross-validation
+grouped by seed.
+
+\paragraph{Per-modality separability.} \Cref{tab:separability} shows how well single cues separate each failure type
+from nominal episodes on the training split. The plan-based stroke ratio (distance travelled after the push started,
+divided by the planned push length, both from forward kinematics of joint readings) separates the depth failures but
+not drop and slip, which complete the stroke without the peg. Peak force helps only for partial insertions, because the
+guard caps it elsewhere. The final wrist frame separates every type. With clean sensors the task is therefore close to
+saturated; the contribution has to show under degraded inputs.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Separability of each failure type from nominal by one cue (logistic regression, 5-fold CV grouped by seed,
+AUROC, training split).}
+\label{tab:separability}
+\input{tables/separability.tex}
+\end{table}
+
+\subsection{Sensor noise and corruptions}
+\paragraph{Noise model.} Every episode, clean or corrupted, receives realism noise before use, with a fixed seed per
+episode: Gaussian noise ($\sigma=0.5$\,N) and a constant bias (up to $\pm1$\,N) on the wrist force, encoder noise
+($\sigma=2\times10^{-4}$\,rad) on joint positions, and brightness and contrast jitter ($\pm10\%$) plus pixel noise
+($\sigma=2$ grey levels) on images. This noise is not counted as a corruption. This
+prevents the models from exploiting simulator-exact differences \cite{bedi2026silent}.
+
+\paragraph{Corruptions.} Corruptions are applied offline to recorded episodes, keeping the other modality and the label
+fixed. \emph{Train-seen} corruptions are the four used in training: kinesthetic dropout (all kinesthetic
+channels missing from onset), kinesthetic Gaussian noise (standard deviation scaled by $1+3s$ for severity $s$),
+force spikes of 50--150\,N on $2+8s$\,\% of steps, and camera blackout (one or both cameras replaced by the embedding of
+a black frame). \emph{Held-out} corruptions never enter training or validation: camera freeze, occlusion, noise and
+blur; force/torque freeze; slow bias drift; desynchronisation (one stream shifted by
+$k=2/5/10$ control steps); and a joint calibration offset (0.5 / 1.5 / 3$^\circ$, before or during the push), which models
+an encoder zero error after a collision. \emph{Cross-modal conflict} replaces one modality with the same-length signal of
+another episode with the opposite label. Camera noise and blur were defined as train-seen in our split, but their cached
+embeddings were not ready when the models were trained, so they were never used in training (confirmed by the saved
+training configuration) and are effectively held out. Kinesthetic noise in the sweep uses the same generator as in
+training, where its severity is drawn from $[0,1]$; it is therefore not held out (marked $\dagger$ in \cref{tab:sweep}).
+
+%=====================================================================
+\section{Method}
+\label{sec:method}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=4mm and 6mm,
+  b/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, inner sep=3pt},
+  l/.style={b, fill=orange!12},
+  f/.style={b, fill=gray!12},
+  a/.style={-{Latex[length=2mm]}}]
+\node[b] (cam) {Scene + wrist\\camera, 10\,Hz};
+\node[f, right=of cam] (dino) {DINOv2-S/14\\(frozen, cached)};
+\node[l, right=of dino] (gru) {GRU\\$\to z_\vis$};
+\node[b, below=10mm of cam] (kin) {F/T, $q$, $\dot q$, $\tau$\\20\,Hz};
+\node[l, right=of kin, minimum width=22mm] (tcn) {temporal\\encoder $\to z_\kin$};
+\node[l, right=14mm of gru, yshift=-9mm] (gate) {gates $g_\vis, g_\kin$\\$z=g_\vis z_\vis+g_\kin z_\kin$};
+\node[l, below=6mm of gate] (pred) {$P_{\vis\to\kin}$, $P_{\kin\to\vis}$\\residual $c$};
+\node[l, right=8mm of gate] (heads) {failure, type,\\corrupted heads};
+\node[b, right=8mm of pred] (dec) {decision rule\\\texttt{OK}/\texttt{FAIL}/\texttt{UNRELIABLE}};
+\draw[a] (cam) -- (dino); \draw[a] (dino) -- (gru); \draw[a] (kin) -- (tcn);
+\draw[a] (gru.east) -- ++(4mm,0) |- (gate.west);
+\draw[a] (tcn.east) -- ++(4mm,0) |- (gate.west);
+\draw[a] (gru.east) -- ++(4mm,0) |- (pred.west);
+\draw[a] (tcn.east) -- ++(4mm,0) |- (pred.west);
+\draw[a] (gate) -- (heads); \draw[a] (heads) -- (dec); \draw[a] (pred) -- (dec);
+\end{tikzpicture}
+\caption{Architecture. Grey: frozen; orange: trained (423k parameters). Each temporal embedding feeds both the gated
+fusion and the cross-modal predictors; the residual $c$ and the corrupted head decide abstention.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Encoders}
+\Cref{fig:arch} summarises the model. Each camera frame is embedded by a frozen DINOv2-S/14 encoder \cite{oquab2023dinov2}; embeddings are computed once
+and cached. A small GRU summarises the frame sequence of both cameras into $z_\vis$. The kinesthetic time series is
+normalised (statistics from the training split) and encoded by a small temporal network into $z_\kin$. Only these
+temporal encoders and the heads below are trained (\cref{tab:resources}). Every fusion model receives a per-modality
+availability flag, so that a missing stream is not confused with a measured zero.
+
+\subsection{Reliability-gated fusion}
+For each modality $m \in \{\vis,\kin\}$ a gate
+\begin{equation}
+  g_m = \sigma\big(\mathrm{MLP}_m([z_m; s_m])\big)
+\end{equation}
+is computed from the embedding and cheap signal statistics $s_m$ (variance, frame-difference energy, flat-line
+indicator, availability flag). The fused representation is $z = g_\vis z_\vis + g_\kin z_\kin$. During training each
+modality is dropped with probability 0.3 and train-seen corruptions are applied with probability 0.3, starting at a random point in the first 80\% of the episode with severity drawn from $[0,1]$.
+
+\subsection{Cross-modal consistency}
+Two small predictors map one modality to the other, $\hat z_\kin = P_{\vis\to\kin}(z_\vis)$ and
+$\hat z_\vis = P_{\kin\to\vis}(z_\kin)$, trained on clean data with the targets detached. Their residual
+\begin{equation}
+  c = \lVert \hat z_\kin - z_\kin \rVert^2 + \lVert \hat z_\vis - z_\vis \rVert^2
+\end{equation}
+measures how far the two modalities disagree about the same episode. In the terms of the multimodal taxonomy
+\cite{baltrusaitis2019multimodal}, it is a translation between modalities used as a consistency check rather than as an
+output.
+
+\subsection{Heads and decision rule}
+A binary head predicts failure from $z$; auxiliary heads predict the failure type and whether the evidence is corrupted
+(trained on train-seen corruptions only). The training loss is a weighted sum of the failure, type, corruption and
+consistency terms, with class weights for the failure prevalence.
+
+\paragraph{Decision rule v1.} The monitor outputs \texttt{UNRELIABLE} when the standardised log-residual
+$\log c$ or the corruption head exceeds a threshold chosen for 90\% coverage of clean validation episodes; otherwise it
+thresholds the failure probability at a value chosen on validation.
+
+\paragraph{Decision rule v2.} Rule v1 abstains on every episode with a camera blackout, although the kinesthetic stream
+alone is sufficient there. Rule v2 skips the consistency check when one modality is flagged missing (availability flag
+or health check) and decides from the other one; it abstains only when both modalities are present and inconsistent.
+Rule v2 was designed on validation data \emph{after} observing this failure of rule v1 on test; both are reported.
+
+\subsection{Baselines}
+\begin{itemize}
+  \item \textbf{Rule+Health} (no learning). Health checks per modality (missing data, force flat-line, spikes, bias in
+  free motion, black, frozen or noisy frames) return \texttt{UNRELIABLE}. Otherwise a task check declares failure if
+  the guard trips well before the planned stroke is complete, or if the gripper drive torque shows that no peg is held.
+  All thresholds are fitted on validation.
+  \item \textbf{Vision-only}, \textbf{kinesthetic-only} and \textbf{concatenation} fusion ($[z_\vis; z_\kin]$ and an MLP).
+  \item \textbf{Concat-Robust}: concatenation fusion trained with exactly the same modality dropout and train-seen
+  corruptions as the proposed model. It is the fair reference for the proposed components.
+  \item \textbf{VLM judge}: Qwen2.5-VL-3B-Instruct, zero-shot, on stored frames of both cameras.
+\end{itemize}
+
+%=====================================================================
+\section{Experimental protocol}
+\label{sec:protocol}
+
+\paragraph{Metrics.} AUROC; silent-failure rate (failures reported as \texttt{OK} without abstaining, over all
+failures); false-alarm rate (nominal episodes reported as \texttt{FAIL}, over all nominals); abstention rate; area under
+the risk--coverage curve (AURC) \cite{geifman2017selective}; expected calibration error (ECE) after temperature scaling
+fitted on validation; inference time per decision, trainable parameters and peak memory.
+
+\paragraph{Seeds and statistics.} Learned models are trained with three seeds; we report means with standard deviations
+across seeds, and bootstrap confidence intervals where noted.
+
+\paragraph{Test discipline.} All thresholds and hyperparameters are chosen on validation. Two decisions were made after
+test numbers had been seen, and we report both openly. (i) The first threshold-selection rule for abstention was
+degenerate (a percentile score that saturated, so two seeds never abstained). It was replaced by the rule described
+above, still fitted on validation only. Because the replacement was chosen after seeing test results, the code was then
+frozen, the models were retrained with three \emph{new} seeds (3, 4, 5) and the test split was evaluated once; these are
+the main results, and the first run (seeds 0--2) is in \cref{app:appendix}. (ii) The ``peg held'' check of Rule+Health was
+prompted by a 60-episode smoke test on the test split (AUROC 0.56), while the diagnosis and the feature were chosen on
+validation. This change strengthens the baseline, so any bias from it works against the proposed model. Decision rule v2
+(above) is the third post-hoc element and is labelled as such. After the frozen run no model, threshold or rule was
+changed.
+
+\paragraph{Hardware.} All simulation, training and evaluation run on one laptop (Intel i9-12950HX, 64~GB RAM, NVIDIA
+RTX 3080 Ti Laptop GPU with 16~GB). Recording the 2{,}000 main episodes took 3.1~h on the CPU simulator.
+
+%=====================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Clean inputs and cross-modal conflict}
+\Cref{tab:decisive} summarises the main experiment. With clean sensors all learned monitors reach AUROC 1.000 and no
+silent failures; Rule+Health reaches 0.946 with a 6\% false-alarm rate. The proposed monitor pays for its consistency
+check with 7.3\% abstention on clean inputs. In a coverage sweep of rule v1, a 99\% coverage target reduces clean
+abstention to 1.1\% while conflicts are still flagged in 97--98\% of episodes, so the operating point can be moved
+towards coverage.
+
+Cross-modal conflict is where the monitors separate. When the vision stream comes from another episode with the
+opposite outcome, Concat-Robust reports 88\% of the true failures as successes; when the kinesthetic stream is swapped,
+63\%. The proposed monitor makes no silent failure and no false alarm: its consistency residual exceeds every clean
+validation residual, and it abstains on all conflicting episodes. Rule+Health, whose task check relies on the
+kinesthetic stream, fails completely when that stream is swapped (silent failure 0.69, false alarm 0.99).
+\Cref{fig:demo-conflict} shows one such episode.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Main results (frozen code, seeds 3--5, test evaluated once; mean $\pm$ standard deviation over seeds; Rule+Health
+is deterministic). The full table with all calibration-offset levels is in \cref{app:appendix}.}
+\label{tab:decisive}
+\resizebox{\linewidth}{!}{\input{tables/decisive_compact.tex}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/demo4.png}
+\caption{Cross-modal conflict (demo clip 4, final frame). The force trace belongs to a dropped peg; the camera frames
+(inset, the model's actual $128\times128$ input) come from a successful episode. Concat-Robust trusts vision and reports
+success; the proposed monitor returns \texttt{UNRELIABLE}.}
+\label{fig:demo-conflict}
+\end{figure}
+
+\subsection{Missing and corrupted inputs}
+\paragraph{Calibration offset.} We expected a joint-encoder offset to corrupt the kinesthetic depth estimate and fool
+the monitors. It did not fool the learned monitors at any level (AUROC 1.000, no silent failures), and it affected
+Rule+Health only at 3$^\circ$ during the push (silent failure 0.036, false alarm 0.18). This example, which motivated the
+project, is weak in this task; the learned monitors apparently rely on force and vision rather than on joint-based depth.
+
+\paragraph{Camera blackout.} With rule v1 the proposed monitor abstains on every blacked-out episode, as does
+Rule+Health. Concat-Robust decides correctly except for 3\% silent failures on partial insertions, where force is low and
+there is no visual evidence after the blackout. Rule v2 removes the over-abstention: it decides from the kinesthetic
+stream, with 0.2\% silent failures and no other change in any condition (\cref{tab:rulev2}, \cref{fig:demo-blackout}).
+A missing sensor and a contradictory sensor therefore need different responses, which the original rule did not make.
+
+\paragraph{Held-out corruption sweep.} \Cref{tab:sweep} and \cref{fig:degradation} report eight corruptions at
+three severities; seven are held out and kinesthetic noise was seen in training. The proposed monitor raises no false alarm and keeps silent failures at or below 0.001 for every
+corruption and severity. Its cost is coverage: it abstains on 74--92\% of episodes when the camera freezes, on 53--60\%
+under strong vision noise, blur or occlusion, and on 91--100\% under strong kinesthetic noise (seen in training, so this
+abstention is expected). Concat-Robust never abstains; its errors are false alarms when the camera freezes (29--53\%)
+and silent failures under vision noise (up to 5.3\%) and strong bias drift (2.6\%). Rule+Health abstains on every frozen
+force stream and at the largest desynchronisation, and loses accuracy under bias drift and kinesthetic noise (silent
+failure up to 8.2\%). Calibration remains good where the monitors decide (median ECE 0.002--0.003); the worst case is a
+frozen camera (ECE 0.17 for both learned fusion models).
+
+The sweep shows a clear trade-off rather than a free improvement. The proposed monitor converts the errors of
+Concat-Robust into abstentions. Whether that is preferable depends on the cost of a manual check relative to a missed
+defect; for an operator who must not pass defects, it is. A monitor that recognises a frozen or noisy stream and
+decides from the other one, as rule v2 does for a blackout, would keep the safety and recover most of the coverage; we
+did not tune for this because these corruptions are held out.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Sensor corruptions at the highest severity (0.9; desync $k=10$). SF: silent-failure rate; FA: false-alarm
+rate; Abst.: abstention rate. Mean over seeds 3--5. $\dagger$: same generator as in training, not held out. All severities
+are in the repository (\texttt{results/tables/sweep.csv}).}
+\label{tab:sweep}
+\input{tables/sweep_compact.tex}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/degradation_silent_failure_rate.png}\\[2pt]
+\includegraphics[width=\linewidth]{figures/degradation_abstain_rate.png}
+\caption{Silent-failure rate (top) and abstention rate (bottom) over corruption severity (0 = clean); all
+corruptions are held out except kinesthetic noise, mean $\pm$ s.d.\ over seeds 3--5.}
+\label{fig:degradation}
+\end{figure}
+
+\subsection{Ablation of the components}
+\label{sec:ablation}
+\Cref{tab:ablation} removes one component at a time under the same frozen protocol (seeds 3--5, thresholds chosen on
+validation, each test condition run once): (A) no reliability gates ($z = z_\vis + z_\kin$); (B) no cross-modal
+predictors and no consistency loss, abstaining only on the corrupted head; (C) the trained full model with abstention
+disabled, deciding from the failure head alone. A and B were retrained; C reuses the frozen weights.
+
+The consistency residual carries the conflict result. Without it (B), a swapped vision stream produces 53\% silent
+failures and 55\% false alarms, and the corrupted head flags only 16\% of these episodes, because a stream from another
+episode looks perfectly healthy. Abstention is what turns the residual into safe decisions: the same trained model
+without abstention (C) behaves like Concat-Robust, with 65\% silent failures under vision conflict and 73\% false alarms
+when the camera freezes. The reliability gates contribute little. Without them (A) the results are almost unchanged;
+under a frozen camera A abstains less (76\% versus 92\%) without additional errors, while on clean inputs it abstains
+slightly more (10\% versus 7\%). We therefore do not attribute the robustness results to the gates.
+
+Unimodal monitors trained under the same protocol reach AUROC 1.000 (vision) and 0.999 (kinesthetic) on clean inputs, with
+silent-failure rates of 0.1\% and 1.0\%. A second modality is therefore not needed when both sensors work; its value
+in this task is as a check on the other modality when the evidence becomes unreliable.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Component ablation. Each cell: silent-failure / false-alarm / abstention rate, mean over seeds 3--5 (full table
+with AUROC, AURC and standard deviations in \texttt{results/tables/ablation.csv}). Rule v1 unless marked; the
+calibration offset (3$^\circ$, during the push) gives the same values as clean inputs and is omitted.}
+\label{tab:ablation}
+\resizebox{\linewidth}{!}{\input{tables/ablation_compact.tex}}
+\end{table}
+
+\subsection{Early detection}
+\Cref{tab:prefix} evaluates monitors on prefixes of the push stroke. At 25\% of the stroke the validation thresholds flag
+almost every episode (false alarm 0.99), so the low silent-failure rate there is not a success. At 50\% the kinesthetic
+and concatenation monitors give usable warnings (AUROC 0.98, false alarm 0.03--0.04, silent failure 0.07), while vision
+lags (AUROC 0.88). A jam is visible in the force signal in the first quarter of the stroke (AUROC 0.99) long before
+vision (0.57); obstructed and partial insertions need half the stroke. Fusion adds nothing over the kinesthetic stream
+for early detection.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Push-stroke prefix windows, clean inputs, seeds 3--5.}
+\label{tab:prefix}
+\input{tables/prefix_push.tex}
+\end{table}
+
+\subsection{Visually identical, physically different parts}
+\label{sec:mass}
+On a line, a part variant that looks the same but has a different mass or material can be loaded by mistake. We asked
+how much of such a difference each modality perceives, and how monitors trained on the usual part behave on others. Pegs
+were replayed with mass $\times$0.5, $\times$2 and $\times$2.5 (same geometry and appearance). At $\times$3 no nominal
+replay succeeded, so the top level was capped at $\times$2.5. Heavier pegs sag in the grasp: 207 of 252 nominal replays
+at $\times$2 and 241 of 252 at $\times$2.5 stopped at the hole face. In the test split these became a new failure type,
+\emph{mass-induced} (26 and 28 episodes), and the number of heavy nominal test episodes dropped to 6 and 4, a selection
+effect that widens every interval at those levels. The first-frame test across mass levels gave AUROC 0.50--0.51.
+
+\paragraph{E1: estimating mass.} Predicting the mass level (four classes, chance 0.25) from clean inputs gives balanced
+accuracy 0.87 for the kinesthetic stream, 0.80 for concatenation and 0.41 for vision (\cref{tab:mass-e1}). Vision above
+chance was unexpected. Within single episode types (\cref{tab:mass-within}) vision falls to chance for drop and partial
+(0.30--0.31), with a weak, uncertain cue for slip and obstructed (0.45--0.48), whereas the kinesthetic stream separates
+mass in every type (0.57--0.73). Most of vision's apparent skill came from the different mix of episode types at each
+mass level. Visually identical parts of different mass are told apart by force, not by the camera.
+
+\paragraph{E2: monitors under unseen mass.} We recorded four predictions before running E2
+(\path{docs/hypotheses_mass.md}): errors grow with mass (H1); a concatenation monitor passes failures of light pegs
+silently and raises false alarms on heavy ones (H2); the consistency residual grows and the proposed monitor abstains
+more, differently for light and heavy pegs (H3); and a fixed-threshold rule would need different thresholds per mass
+(H4). \Cref{tab:mass-e2} shows that none was supported. No error rate rises with mass for any monitor; every
+mass-induced failure is caught (they look like jams); the consistency residual stays between 0.17 and 0.20 and the
+\texttt{UNRELIABLE} rate near 4\% at every level; and per-level oracle thresholds do not change Rule+Health. A plausible
+explanation is that the 30~N guard dominates the force signature at the end of the insertion, while the extra weight
+(1.9 to 4.7~N) is small beside the contact forces. The two results together say that, in this range, mass is clearly
+measurable in the kinesthetic stream but does not disturb failure monitoring.
+
+\begin{table}[t]
+\centering
+\small
+\begin{minipage}{0.42\linewidth}
+\centering
+\caption{E1: mass level from clean inputs (test, seeds 3--5).}
+\label{tab:mass-e1}
+\scriptsize
+\input{tables/mass_e1.tex}
+\end{minipage}\hfill
+\begin{minipage}{0.55\linewidth}
+\centering
+\caption{E1 within single episode types (linear probe, levels balanced, 95\% CI).}
+\label{tab:mass-within}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\input{tables/mass_e1_within_type.tex}}
+\end{minipage}
+\end{table}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{E2: monitors trained on $\times$1, tested per mass level (mean over seeds 3--5, 95\% bootstrap CI). $c$: mean
+consistency residual of the proposed monitor.}
+\label{tab:mass-e2}
+\resizebox{\linewidth}{!}{\input{tables/mass_e2.tex}}
+\end{table}
+
+\subsection{Zero-shot VLM judge}
+\label{sec:vlm}
+The protocol was fixed before the run: 100 stratified test episodes, threshold (maximum F1) on 40 validation episodes,
+four stored frames per camera, and the score taken from the first-token probabilities of SUCCESS and FAILURE. The judge
+reached AUROC 0.41 on validation and 0.62 on test (0.56 with a camera blackout from mid-episode). Its failure probability
+is about 0.33 for every type, so the validation threshold flags almost every episode (false alarm 0.97). A general
+3B-parameter model does not tell success from failure in these $128\times128$ frames without task training, whereas the
+trained vision-only baseline reaches AUROC 1.000 on the same frames. It needs about 2~s per episode on the laptop GPU.
+Larger VLMs and fine-tuning were not tried.
+
+\subsection{Cost}
+\Cref{tab:resources} lists the cost per decision. The proposed monitor has 423k trainable parameters and takes 14~ms on the
+CPU and 12~ms on the GPU per decision; Concat-Robust 11 and 4.7~ms. The frozen image encoder dominates the online cost:
+13~ms per pair of frames on the GPU and 163~ms on the CPU. A real-time deployment would therefore need a GPU or a smaller
+image encoder; the monitors themselves are negligible.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Cost per decision (batch 1).}
+\label{tab:resources}
+\resizebox{\linewidth}{!}{\input{tables/resources.tex}}
+\end{table}
+
+\subsection{Failure analysis}
+The remaining errors were inspected with frames and force traces (repository, \path{results/failure_analysis/}).
+Rule+Health makes 8 false alarms on clean inputs; under a 3$^\circ$ offset during the push its forward-kinematics stroke
+estimate is bent, producing 10 silent failures on obstructed episodes and 24 false alarms. Concat-Robust's silent
+failures under a blackout occur only on partial strokes, where the force is low, the guard does not trip and the camera
+no longer shows the peg. Rule v2's two silent failures under a blackout are slip episodes in one seed. The proposed
+monitor's clean \texttt{UNRELIABLE} flags fall mostly on partial and obstructed episodes, where vision and force disagree
+most even without corruption (\cref{fig:fa}); these are the cases where its residual threshold is tight.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fa_clean_unreliable.png}
+\caption{A clean episode flagged \texttt{UNRELIABLE} by the proposed monitor: frames and force trace.}
+\label{fig:fa}
+\end{figure}
+
+%=====================================================================
+\section{Limitations and conclusions}
+\label{sec:conclusion}
+
+\paragraph{Limitations.}
+All data come from one simulated task with a virtual wrist sensor, so the sim-to-real gap is untested. Failures are
+injected by construction, and the open-loop replay limits diversity to 688 unique scenes. Corruptions are synthetic and
+the split into train-seen and held-out types is our choice, and kinesthetic noise in the sweep was seen in training. Cross-modal conflict
+was produced by swapping streams between episodes, which is an easy kind of inconsistency to detect; subtler
+inconsistencies were not tested. Three decisions were made after seeing test results (\cref{sec:protocol}); the main
+results come from a frozen re-run, and all versions are reported. Heavy mass levels have very few nominal test episodes.
+The VLM judge was a small zero-shot model only, and image-noise and blur corruptions were not used for training.
+
+\paragraph{Conclusions.}
+With clean sensors, insertion failures in this task are easy to detect, and a well-engineered rule is a strong reference.
+The value of using one modality as a check on the other appears when the streams disagree: a monitor trained with the
+same augmentation but without the consistency check reports most conflicting failures as successes, while ours abstains. The ablation locates this effect in the consistency residual and the abstention decision, not in the reliability
+gates.
+Under held-out corruptions the proposed monitor trades errors for abstentions; with a missing camera, deciding from the
+remaining stream (rule v2) avoids that trade. A calibration offset, the scenario that motivated the work, did not fool the
+learned monitors here. Visually identical parts of different mass are distinguished by force, not vision, and our
+pre-registered predictions about monitors under unseen mass were not supported.
+
+\paragraph{Future work.}
+Recognising a frozen or noisy stream and deciding from the other, as for a blackout; harder, within-episode
+inconsistencies; more tasks and a second simulator; a small real-robot validation; and transfer to an industrial
+fixture-placement cell.
+
+\paragraph{AI assistance.}
+As permitted for the practical project with disclosure, an AI assistant (Claude) was used for design discussion,
+literature search, result interpretation and writing of this report and the slides, and a coding agent (Claude Code)
+for implementation. No AI tool generated or altered results; every number comes from the scripts and saved outputs in
+the repository. Who decided what, and when, is documented in \path{AI_USE.md}.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\section{Additional results}
+\label{app:appendix}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Proposed monitor, decision rule v1 versus v2 (test, seeds 3--5). Rule v2 was designed on validation after
+observing rule v1's behaviour under a blackout.}
+\label{tab:rulev2}
+\input{tables/decision_rule_v1_v2.tex}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Main experiment, all conditions (frozen code, seeds 3--5).}
+\resizebox{\linewidth}{!}{\input{tables/decisive_main.tex}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{First run (seeds 0--2) with the first threshold-selection rule, replaced after test numbers had been seen.
+Superseded by the frozen re-run.}
+\resizebox{\linewidth}{!}{\input{tables/decisive_appendix_seeds0-2.tex}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Rejections by the label check per mass level.}
+\resizebox{\linewidth}{!}{\input{tables/mass_rejections.tex}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Zero-shot VLM judge (Qwen2.5-VL-3B-Instruct).}
+\input{tables/vlm_judge.tex}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/degradation_false_alarm_rate.png}
+\caption{False-alarm rate over corruption severity (all held out except kinesthetic noise; seeds 3--5).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\linewidth]{figures/demo2.png}\hfill
+\includegraphics[width=0.49\linewidth]{figures/demo3.png}
+\caption{Demo clips 2 and 3 (final frames): an obstructed insertion under a joint calibration offset, and a camera
+blackout. Clips and run instructions are in the repository.}
+\label{fig:demo-blackout}
+\end{figure}
+
+\paragraph{Reproducibility.} The repository contains setup instructions with pinned versions, data-generation commands,
+configurations and seeds, saved results, scripts that produce every table and figure, the four demo clips, and a small
+CPU-only example that runs without the simulator. Results of the VLM judge depend on an external model snapshot whose
+weights are not redistributed.
+
+\end{document}

@@ -11,6 +11,7 @@ the same story (cross-modal consistency residual); it abstains when they disagre
 - Third-party components and licences: [`docs/REUSED_COMPONENTS.md`](docs/REUSED_COMPONENTS.md)
 - Result tables (CSV + LaTeX booktabs): `results/tables/`; figures: `results/figures/`, `results/failure_analysis/`;
   demo clips: `results/demo/`
+- AI assistance disclosure: [`AI_USE.md`](AI_USE.md); report source: [`report/`](report/)
 
 ## Quick start (CPU, no simulator, about 10 s)
 
@@ -88,6 +89,9 @@ condition is run once.
 | Sample data | `python scripts\export_sample.py` | `sample_data/` |
 
 Set `HF_HUB_OFFLINE=1` once the DINOv2 weights are in the local Hugging Face cache.
+
+Frozen weights of the main results (seeds 3-5) are in `results/decisive_final/models/`; scripts that evaluate these
+models reload them instead of retraining.
 
 ## Seeds
 
