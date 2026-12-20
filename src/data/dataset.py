@@ -27,7 +27,7 @@ from data.features import push_start, stroke_ratio
 from data.corrupt import realism_kin, episode_rng, SALT_KIN, corrupt
 from data.corruption_split import check_allowed
 
-TYPES = ["nominal", "jam", "obstructed", "drop", "slip", "partial"]
+TYPES = ["nominal", "jam", "obstructed", "drop", "slip", "partial", "mass_induced"]   # mass_induced: test-only (mass study)
 KIN_KEYS = ("ft", "qpos", "qvel", "tau")
 PRIVILEGED = ("head_x", "peg_box_f", "peg_z", "phase", "success", "tcp_pose")
 PLAN_FILE = "data/demos/PegInsertionSide-v1/motionplanning/trajectory.h5"

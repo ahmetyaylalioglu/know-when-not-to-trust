@@ -18,6 +18,7 @@ from mani_skill.utils.structs.pose import Pose
 from mani_skill.envs.tasks.tabletop.peg_insertion_side import PegInsertionSideEnv
 from mani_skill.utils import sapien_utils
 from record import Injector, record_episode
+from mass import with_mass
 
 PARK = [0.0, -2.0, -1.0]            # out of the scene until an episode needs it
 HALF_T = 0.004                      # half thickness of the obstruction along the hole axis, m
@@ -56,6 +57,7 @@ def main():
     ap.add_argument("--start", type=int, default=0); ap.add_argument("--n", type=int, default=500)
     ap.add_argument("--img", type=int, default=128); ap.add_argument("--img-every", type=int, default=2)
     ap.add_argument("--guard", type=float, default=30.0)
+    ap.add_argument("--mass-scale", type=float, default=1.0, help="peg mass factor (src/sim/mass.py); 1 = unchanged")
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     meta = json.load(open(os.path.join(a.demos, "trajectory.json"))); demo = h5py.File(os.path.join(a.demos, "trajectory.h5"), "r")
     env = gym.make("PegInsertionSideObstructed-v1", obs_mode="rgb", control_mode="pd_joint_pos", sim_backend="cpu",
@@ -72,7 +74,7 @@ def main():
         did, seed = e["episode_id"], e["episode_seed"]; name = f"ep_{did:05d}_obstructed.h5"
         if name in done: continue
         t0 = time.time(); acts = demo[f"traj_{did}"]["actions"][:]
-        inj = Obstructed(np.random.default_rng([did, 5, 5110]))
+        inj = with_mass(Obstructed(np.random.default_rng([did, 5, 5110])), a.mass_scale)
         r = record_episode(env, acts, seed, a.img_every, injector=inj, guard_n=a.guard)
         ok = bool(r["success"][-1]); fmax = float(np.linalg.norm(r["ft"][:, :3], axis=1).max())
         row = dict(file=name, demo_id=did, seed=seed, failure_type="obstructed", label_fail=int(not ok), magnitude=round(inj.magnitude, 3),
@@ -86,7 +88,7 @@ def main():
                 for k, v in r.items(): f.create_dataset(k, data=v, compression="gzip" if k.startswith("rgb") else None)
                 f.attrs.update(dict(seed=seed, demo_id=did, failure_type="obstructed", label_fail=1, magnitude=inj.magnitude,
                                     inject_info=json.dumps(inj.info), success=ok, control_hz=20, img_every=a.img_every,
-                                    guard_n=a.guard, source="replay:motionplanning"))
+                                    guard_n=a.guard, mass_scale=a.mass_scale, source="replay:motionplanning"))
             kept += 1
         else: rej += 1
         with open(idx_path if valid else rej_path, "a", newline="") as f: csv.DictWriter(f, fieldnames=fields).writerow(row)

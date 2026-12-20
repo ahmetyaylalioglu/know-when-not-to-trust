@@ -7,6 +7,7 @@ import argparse, csv, json, os, sys, time
 import h5py, numpy as np, gymnasium as gym
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from record import record_episode
+from mass import with_mass
 import inject
 
 TYPES = ["jam", "drop", "slip", "partial"]
@@ -20,6 +21,7 @@ def main():
     ap.add_argument("--types", default=",".join(TYPES)); ap.add_argument("--no-nominal", action="store_true")
     ap.add_argument("--img", type=int, default=128); ap.add_argument("--img-every", type=int, default=2)
     ap.add_argument("--guard", type=float, default=30.0)
+    ap.add_argument("--mass-scale", type=float, default=1.0, help="peg mass factor (src/sim/mass.py); 1 = unchanged")
     a = ap.parse_args(); types = a.types.split(",")
     os.makedirs(a.out, exist_ok=True)
     meta = json.load(open(os.path.join(a.demos, "trajectory.json"))); demo = h5py.File(os.path.join(a.demos, "trajectory.h5"), "r")
@@ -40,7 +42,7 @@ def main():
             name = f"ep_{did:05d}_{kind}.h5"
             if name in done: continue
             t0 = time.time(); rng = np.random.default_rng([did, TYPES.index(kind) + 1 if kind in TYPES else 0, 5110])
-            inj = inject.make(kind, rng)
+            inj = with_mass(inject.make(kind, rng), a.mass_scale)
             r = record_episode(env, acts, seed, a.img_every, injector=inj, guard_n=a.guard)
             ok = bool(r["success"][-1]); fail = not ok
             row = dict(file=name, demo_id=did, seed=seed, failure_type=kind, label_fail=int(fail), magnitude=round(inj.magnitude, 3),
@@ -55,7 +57,7 @@ def main():
                     for k, v in r.items(): f.create_dataset(k, data=v, compression="gzip" if k.startswith("rgb") else None)
                     f.attrs.update(dict(seed=seed, demo_id=did, failure_type=kind, label_fail=int(fail), magnitude=inj.magnitude,
                                         inject_info=json.dumps(inj.info), success=ok, control_hz=20, img_every=a.img_every,
-                                        guard_n=a.guard, source="replay:motionplanning"))
+                                        guard_n=a.guard, mass_scale=a.mass_scale, source="replay:motionplanning"))
                 kept += 1
             else: rej += 1
             with open(idx_path if valid else rej_path, "a", newline="") as f: csv.DictWriter(f, fieldnames=fields).writerow(row)
