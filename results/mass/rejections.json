@@ -1,0 +1,106 @@
+{
+ "1": {
+  "by_type": {
+   "drop": {
+    "kept": 63
+   },
+   "jam": {
+    "kept": 57,
+    "injected failure still succeeded": 6
+   },
+   "nominal": {
+    "kept": 245,
+    "nominal failed: guard stop, peg misaligned at the hole face": 5
+   },
+   "obstructed": {
+    "kept": 250
+   },
+   "partial": {
+    "kept": 62
+   },
+   "slip": {
+    "kept": 62
+   }
+  },
+  "nominal_failed_total": 5,
+  "mass_induced_test": 0
+ },
+ "0.5": {
+  "by_type": {
+   "drop": {
+    "kept": 63
+   },
+   "jam": {
+    "kept": 60,
+    "injected failure still succeeded": 3
+   },
+   "nominal": {
+    "kept": 248,
+    "nominal failed: guard stop, peg misaligned at the hole face": 4
+   },
+   "obstructed": {
+    "kept": 60
+   },
+   "partial": {
+    "kept": 63
+   },
+   "slip": {
+    "kept": 63
+   }
+  },
+  "nominal_failed_total": 4,
+  "mass_induced_test": 0
+ },
+ "2": {
+  "by_type": {
+   "drop": {
+    "kept": 63
+   },
+   "jam": {
+    "kept": 59,
+    "injected failure still succeeded": 4
+   },
+   "nominal": {
+    "kept": 45,
+    "nominal failed: guard stop, peg misaligned at the hole face": 207
+   },
+   "obstructed": {
+    "kept": 60
+   },
+   "partial": {
+    "kept": 63
+   },
+   "slip": {
+    "kept": 63
+   }
+  },
+  "nominal_failed_total": 207,
+  "mass_induced_test": 26
+ },
+ "2.5": {
+  "by_type": {
+   "drop": {
+    "kept": 63
+   },
+   "jam": {
+    "kept": 58,
+    "injected failure still succeeded": 5
+   },
+   "nominal": {
+    "kept": 11,
+    "nominal failed: guard stop, peg misaligned at the hole face": 241
+   },
+   "obstructed": {
+    "kept": 60
+   },
+   "partial": {
+    "kept": 63
+   },
+   "slip": {
+    "kept": 63
+   }
+  },
+  "nominal_failed_total": 241,
+  "mass_induced_test": 28
+ }
+}

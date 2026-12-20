@@ -32,7 +32,7 @@ a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 X1_DIRS = ["data/day2", "data/day2_obstructed"]; MAX_DEMO = 250
 
-def level_dirs(s): return sorted(d for d in glob.glob(f"data/mass_x{s}/*") if os.path.exists(f"{d}/index.csv"))
+def level_dirs(s): return sorted(d.replace("\\", "/") for d in glob.glob(f"data/mass_x{s}/*") if os.path.exists(f"{d}/index.csv"))
 def emb_root(d):
     """x1 caches live in data/emb/dinov2s/<dir>; mass caches in data/emb/mass_x<s>/dinov2s/<subdir>."""
     if d in X1_DIRS: return "data/emb/dinov2s"
@@ -139,6 +139,44 @@ if a.part == "e1":
             print(kind, seed, res[kind][f"seed_{seed}"]["test_acc"], res[kind][f"seed_{seed}"]["balanced_acc"], flush=True)
         json.dump(res, open(f"{a.out}/e1.json", "w"), indent=1)
 
+# ------------------------------------------------------------------ rejection breakdown (selection effect)
+def rejection_breakdown():
+    """Per mass level: kept / rejected counts by injected type x reason, from index.csv and rejected.csv.
+    Reasons: 'injected failure still succeeded'; nominal failed with the 30 N guard stop ('nominal failed: guard stop,
+    peg misaligned at the hole face') or without it ('nominal failed: no guard stop, peg lost or slipped');
+    obstructed without a guard stop ('obstructed: guard did not fire'). Nominal failures of the test split are re-replayed
+    as mass_induced (counted separately). x1: the main run (all demos, before nominal dedup)."""
+    import pandas as pd
+    from data.splits import split_of
+    out = {}
+    for L in LEVELS:
+        dirs = X1_DIRS if L == "1" else [d for d in level_dirs(L) if not d.endswith("mass_induced")]
+        kept = pd.concat([pd.read_csv(f"{d}/index.csv") for d in dirs]); rej = pd.concat([pd.read_csv(f"{d}/rejected.csv") for d in dirs if os.path.exists(f"{d}/rejected.csv")])
+        if L == "1": kept, rej = kept[kept.demo_id < MAX_DEMO], rej[rej.demo_id < MAX_DEMO]
+        def reason(r):
+            if r.failure_type == "nominal":
+                return "nominal failed: guard stop, peg misaligned at the hole face" if r.guard_step >= 0 else "nominal failed: no guard stop, peg lost or slipped"
+            if r.failure_type == "obstructed" and not r.success_final: return "obstructed: guard did not fire"
+            return "injected failure still succeeded"
+        rows = {}
+        for t in sorted(set(kept.failure_type) | set(rej.failure_type)):
+            d = {"kept": int((kept.failure_type == t).sum())}
+            for _, r in rej[rej.failure_type == t].iterrows(): d[reason(r)] = d.get(reason(r), 0) + 1
+            rows[t] = d
+        mi = rej[(rej.failure_type == "nominal")]; mi_test = mi[mi.seed.map(split_of) == "test"].drop_duplicates("seed")
+        out[L] = dict(by_type=rows, nominal_failed_total=int(len(mi)), mass_induced_test=int(len(mi_test)))
+    return out
+
+if a.part == "rejections":
+    R = rejection_breakdown(); json.dump(R, open(f"{a.out}/rejections.json", "w"), indent=1)
+    lines = ["| Mass | Injected type | Kept | Rejected: reason (count) |", "|---|---|---|---|"]
+    for L, v in R.items():
+        for t, d in v["by_type"].items():
+            rs = "; ".join(f"{k} ({n})" for k, n in d.items() if k != "kept") or "—"
+            lines.append(f"| x{L} | {t} | {d['kept']} | {rs} |")
+        lines.append(f"| x{L} | (nominal failures in test split → mass_induced) | {v['mass_induced_test']} | |")
+    open(f"{a.out}/rejections.md", "w", encoding="utf-8").write("\n".join(lines) + "\n"); print("\n".join(lines))
+
 # ------------------------------------------------------------------ E2: monitors trained on x1, tested per mass level
 if a.part == "e2":
     from scipy.stats import norm
@@ -226,4 +264,11 @@ if a.part == "e2":
             r = res["models"][kind][L]
             if "mass_induced" in r["silent_per_type"]:
                 lines.append(f"- {kind} x{L}: silent {r['silent_per_type']['mass_induced']:.3f}, UNRELIABLE {r['unreliable_per_type']['mass_induced']:.3f} (n = {res['n_test'][L]['mass_induced']})")
+    lines += ["", "Rejection breakdown per mass level (selection effect of the label check):", ""]
+    RB = rejection_breakdown(); json.dump(RB, open(f"{a.out}/rejections.json", "w"), indent=1)
+    lines += ["| Mass | Injected type | Kept | Rejected: reason (count) |", "|---|---|---|---|"]
+    for L, v in RB.items():
+        for t, d in v["by_type"].items():
+            lines.append(f"| x{L} | {t} | {d['kept']} | " + ("; ".join(f"{k} ({n})" for k, n in d.items() if k != "kept") or "—") + " |")
+        lines.append(f"| x{L} | (nominal failures in test split → mass_induced) | {v['mass_induced_test']} | |")
     open(f"{a.out}/e2_summary.md", "w", encoding="utf-8").write("\n".join(lines) + "\n"); print("\n".join(lines))
