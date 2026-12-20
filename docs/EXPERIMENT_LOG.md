@@ -1,0 +1,125 @@
+# Experiment log
+
+Dated record of what was run, what was found and the numbers behind it. Design decisions and their rationale are in
+`docs/DECISIONS.md`; result files are under `results/`.
+
+## 15 Dec 2026 — environment and data
+
+**Environment.** ManiSkill 3.0.1 / SAPIEN 3.0.3 on a Windows laptop (RTX 3080 Ti Laptop 16 GB), Python 3.10, project
+virtual environment. The motion planner has no Windows wheel, so the official PegInsertionSide-v1 motion-planning
+demonstrations are replayed open loop with `pd_joint_pos` from each demo's seed (10/10 nominal replays succeed).
+CPU rendering (`sapien_cpu`) at 128×128; about 39 control steps/s.
+
+**Signals.** Virtual wrist F/T = wrench of the fixed joint between flange and hand (the contact-report sum misses
+friction and read 0 N for a held peg); joint drive torque computed from the PD drive (the simulator's `get_qf()` is 0);
+joint positions and velocities; scene and wrist RGB every second step (10 Hz). Peg/box poses and the head position
+are kept for labels and plots only. Two bugs fixed on day 1: a stale robot handle read before reset (0 N), and an
+insert-phase threshold that missed one episode.
+
+**Guarded insertion.** Every episode holds the joint target once wrist |F| > 30 N. 25 N tripped on a nominal
+start-up transient (25.7 N). On 50 nominal episodes: 50/50 still succeed; peak force falls from up to 133 N to a median
+of 40 N.
+
+**Failure injection.** jam (box moved 3–8 mm lateral and/or 1.5–4° yaw, robot actions unchanged), drop (gripper opens
+3–40 steps after the lift), slip (finger target 0–1 mm inside the peg surface), partial (stroke stopped at 30–70 % of
+its depth, predicted from the head speed). A sweep found no mid-depth jams in this task: the peg either succeeds
+(up to 3.2 mm lateral) or stops at the hole face (−9 to −12 cm). Hence a new type, obstructed: a block inside the hole
+at 30–70 % depth.
+
+**Main run.** 1,000 demos → 1,956 kept episodes, 44 rejected by the label check (jam 30/250 still succeeded, nominal
+14/1,000 stopped by the guard), 3.1 h. Kept: nominal 986, jam 220, drop 250, slip 250, partial 250; plus 500
+obstructed. The official demos contain 312 duplicate seeds with identical actions (688 unique); nominals are
+deduplicated by seed: train 1,327 / val 410 / test 412, split by seed, no seed in two splits.
+Jam rejects depend on the offset direction: holes moved downward still succeed in 29–36 % of cases (selection effect;
+lateral lower bound raised to 3.5 mm for later generation).
+
+**Separability (train split, one cue, 5-fold CV AUROC).** Stroke ratio separates jam / obstructed / partial (≥0.999) but
+not drop / slip (0.48). Peak |F| is informative only for partial (0.995): the 30 N guard caps it elsewhere. The final
+wrist-camera embedding separates every type (≥0.997).
+
+**Clean baselines (seed 0, test).** vision-only AUROC 1.000 (false alarm 0.015), kinesthetic-only 0.9998, concat 1.000.
+With clean sensors the task is saturated; the contribution has to show under degraded inputs.
+
+## 15–16 Dec 2026 — visual shortcut found and fixed
+
+The first-frame shortcut test (DINOv2 CLS of the first stored frame, before any motion) gave obstructed vs nominal
+AUROC 0.703 on the scene camera: the block was visible through the hole (0.1 % of pixels). The block was made
+collision-only and the 500 obstructed episodes regenerated (500/500 kept, identical physics). After the fix every type
+is at chance on the first frame (scene 0.475–0.529, wrist 0.484–0.563 against a permutation-null p95 of about 0.55).
+Shortcut test and separability now use StratifiedGroupKFold by seed, which also removed sub-0.5 artefacts.
+Separability and clean baselines were unchanged after the fix.
+
+**Episode-fraction prefix windows (seed 0).** AUROC at 25 / 50 / 75 % of the episode: vision 0.505 / 0.493 / 0.694,
+kinesthetic 0.477 / 0.513 / 0.693, concat 0.483 / 0.510 / 0.675. The push starts at a median 82 % of the episode, so
+these windows measure when a failure happens; replaced by push-stroke windows.
+
+## 20 Dec 2026 — decisive experiment
+
+Proposed model (reliability gate, cross-modal consistency, failure / type / corrupted heads, abstention) vs
+Concat-Robust (same augmentation: modality dropout p = 0.3, train-seen corruptions p = 0.3) vs Rule+Health.
+
+**Rule+Health.** Health checks (missing, F/T flatline, spikes, bias, black frame, frozen and noisy embeddings), then a
+task check: guard stop, plan-based stroke ratio, and a peg-held check from the gripper drive torque. Without the
+held check the rule scored AUROC 0.56 on a 60-episode smoke test of the test split, because drop and slip still
+complete the stroke and trip the guard. The diagnosis and the feature (val medians: nominal ≈ 27, drop / slip ≈ 0.3)
+were chosen on validation episodes; thresholds are fitted on validation. With it: clean AUROC 0.946. The check
+strengthens the baseline, so any bias from how it came about works against the proposed model.
+
+**Main results (frozen code, seeds 3–5, thresholds on validation, test run once; mean over seeds).**
+
+| Condition | Model | AUROC | Silent failure | False alarm | Abstain |
+|---|---|---|---|---|---|
+| clean | Rule+Health | 0.946 | 0.000 | 0.060 | 0.000 |
+| clean | Concat-Robust | 1.000 | 0.000 | 0.000 | 0.000 |
+| clean | Proposed | 1.000 | 0.000 | 0.000 | 0.073 |
+| calibration offset 3°, during the push | Rule+Health | 0.922 | 0.036 | 0.180 | 0.000 |
+| calibration offset 3°, during the push | Concat-Robust / Proposed | 1.000 | 0.000 | 0.000 | 0.000 / 0.074 |
+| conflict, vision swapped | Concat-Robust | 0.293 | 0.882 | 0.366 | 0.000 |
+| conflict, vision swapped | Proposed | 0.422 | 0.000 | 0.000 | 1.000 |
+| conflict, kinesthetic swapped | Rule+Health | 0.059 | 0.692 | 0.992 | 0.000 |
+| conflict, kinesthetic swapped | Concat-Robust | 0.765 | 0.630 | 0.098 | 0.000 |
+| conflict, kinesthetic swapped | Proposed | 0.634 | 0.000 | 0.000 | 1.000 |
+| camera blackout | Rule+Health | 0.946 | 0.000 | 0.000 | 1.000 |
+| camera blackout | Concat-Robust | 1.000 | 0.030 | 0.000 | 0.000 |
+| camera blackout | Proposed, rule v1 | 1.000 | 0.000 | 0.000 | 1.000 |
+| camera blackout | Proposed, rule v2 | — | 0.002 | 0.000 | 0.000 |
+
+Findings: a calibration offset (0.5 / 1.5 / 3°, before or during the push) does not fool the learned models and barely
+affects the rule. Cross-modal conflict separates the models: Concat-Robust gives confident wrong answers, the
+proposed model's consistency residual exceeds every clean validation residual and it abstains. Rule v1 abstains on
+every blackout; rule v2 (designed on validation after observing this; skip the consistency check when one modality is
+flagged missing and decide from the other) removes it at a silent-failure rate of 0.002, other conditions unchanged.
+Coverage sweep of rule v1: clean abstention 1.1 % at a 99 % target with conflict abstention still 97–98 %.
+
+**Appendix run (seeds 0–2).** The abstention threshold rule was replaced after the test numbers had been seen
+(v1: 90 % coverage of the validation mixture with a percentile residual, which saturated at 1 so two seeds never
+abstained; v2: 90 % coverage of clean validation items with a z-scored log residual). Both are kept; the frozen
+re-run above replaces them as main results.
+
+## 20 Dec 2026 — push-stroke prefix windows (frozen code, seeds 3–5)
+
+| Model | 25 % of push | 50 % | 75 % |
+|---|---|---|---|
+| vision | 0.704 | 0.878 | 1.000 |
+| kinesthetic | 0.748 | 0.976 | 1.000 |
+| concat | 0.754 | 0.977 | 1.000 |
+
+Drop and slip are visible before the push. A jam shows in the F/T in the first quarter of the push (0.99) long before
+vision (0.57). Obstructed and partial need half the stroke. Concat adds nothing over kinesthetic.
+
+## 20 Dec 2026 — unseen physical variation (peg mass)
+
+Hypotheses were written and committed before E2 (`docs/hypotheses_mass.md`).
+
+**Data.** Mass ×0.5 / ×2 / ×2.5 (×3: 0/6 nominal replays succeed; top level capped at ×2.5). Nominal replays that
+failed: ×0.5 4/252, ×2 207/252, ×2.5 241/252, all stopped by the guard at the hole face (peg sagging in the grasp),
+none lost. Failed test-split nominals became the type `mass_induced` (26 at ×2, 28 at ×2.5; 54/54 reproduced
+deterministically). Selection effect: test nominals ×1 32, ×0.5 32, ×2 6, ×2.5 4. First-frame shortcut across mass
+levels: AUROC 0.50–0.51.
+
+**E1 (mass level, 4 classes, balanced accuracy, chance 0.25).** kinesthetic 0.867, concat 0.803, vision 0.406.
+Vision is above chance; class composition differs by level and a heavy peg may sag visibly (checked below).
+
+**E2 (monitors trained on ×1).** No error rate rises with mass for any model; every `mass_induced` failure is caught
+(they look like jams); the consistency residual stays 0.17–0.20 and the UNRELIABLE rate about 4 %; per-level oracle
+thresholds change nothing for Rule+Health. H1–H4: not supported. Limits: small heavy-level nominal counts.
