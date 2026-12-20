@@ -35,7 +35,7 @@ def grid(frames, idx, black_from=None):
     g = Image.new("RGB", (256 * len(ims), 256))
     for j, im in enumerate(ims): g.paste(im, (256 * j, 0))
     return g
-proc = AutoProcessor.from_pretrained(MODEL); model = Qwen2_5_VLForConditionalGeneration.from_pretrained(MODEL, dtype=torch.float16, device_map="cuda").eval()
+proc = AutoProcessor.from_pretrained(MODEL); model = Qwen2_5_VLForConditionalGeneration.from_pretrained(MODEL, dtype=torch.float16).to("cuda").eval()
 tok = proc.tokenizer; ids = [tok.encode(w, add_special_tokens=False)[0] for w in ("SUCCESS", "FAILURE")]
 def score(r, blackout):
     with h5py.File(os.path.join(r["dir"], r["file"]), "r") as f: b, h = f["rgb_base"][:], f["rgb_hand"][:]
