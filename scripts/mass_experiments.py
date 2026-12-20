@@ -228,7 +228,7 @@ if a.part == "e2":
             p, ab, t = r["p"][idx], r["ab"][idx], r["t"]; yy = y[idx]; pred = p >= t; f, n = yy == 1, yy == 0
             out.append([roc_auc_score(yy, p) if len(set(yy)) > 1 else np.nan, (n & pred & ~ab).sum() / max(n.sum(), 1),
                         (f & ~pred & ~ab).sum() / max(f.sum(), 1), ab.mean(), ab[n].mean() if n.any() else np.nan,
-                        np.nanmean(r["c"][idx]) if r["c"] is not None else np.nan])
+                        np.nanmean(r["c"][idx]) if r.get("c") is not None else np.nan])
         return np.nanmean(np.array(out, float), 0)
     NAMES = ("auroc", "false_alarm", "silent_failure", "unreliable", "unreliable_nominal", "c_mean")
     res = {"levels": LEVELS, "n_test": {}, "models": {}}

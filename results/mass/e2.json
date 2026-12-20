@@ -1,0 +1,818 @@
+{
+ "levels": [
+  "1",
+  "0.5",
+  "2",
+  "2.5"
+ ],
+ "n_test": {
+  "1": {
+   "nominal": 32,
+   "jam": 1,
+   "obstructed": 38,
+   "drop": 15,
+   "slip": 11,
+   "partial": 9
+  },
+  "0.5": {
+   "nominal": 32,
+   "jam": 2,
+   "obstructed": 10,
+   "drop": 15,
+   "slip": 11,
+   "partial": 9
+  },
+  "2": {
+   "nominal": 6,
+   "jam": 2,
+   "obstructed": 10,
+   "drop": 15,
+   "slip": 11,
+   "partial": 9,
+   "mass_induced": 26
+  },
+  "2.5": {
+   "nominal": 4,
+   "jam": 3,
+   "obstructed": 10,
+   "drop": 15,
+   "slip": 11,
+   "partial": 9,
+   "mass_induced": 28
+  }
+ },
+ "models": {
+  "rule": {
+   "1": {
+    "auroc": {
+     "mean": 0.9119510135135135,
+     "ci95": [
+      0.7988950660825661,
+      1.0
+     ]
+    },
+    "false_alarm": {
+     "mean": 0.09375,
+     "ci95": [
+      0.0,
+      0.214363354037267
+     ]
+    },
+    "silent_failure": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "unreliable": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "unreliable_nominal": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "c_mean": {
+     "mean": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "silent_per_type": {
+     "jam": 0.0,
+     "obstructed": 0.0,
+     "drop": 0.0,
+     "slip": 0.0,
+     "partial": 0.0
+    },
+    "unreliable_per_type": {
+     "nominal": 0.0,
+     "jam": 0.0,
+     "obstructed": 0.0,
+     "drop": 0.0,
+     "slip": 0.0,
+     "partial": 0.0
+    }
+   },
+   "0.5": {
+    "auroc": {
+     "mean": 0.9720744680851063,
+     "ci95": [
+      0.9041968416208492,
+      1.0
+     ]
+    },
+    "false_alarm": {
+     "mean": 0.03125,
+     "ci95": [
+      0.0,
+      0.10810810810810811
+     ]
+    },
+    "silent_failure": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "unreliable": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "unreliable_nominal": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "c_mean": {
+     "mean": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "silent_per_type": {
+     "jam": 0.0,
+     "obstructed": 0.0,
+     "drop": 0.0,
+     "slip": 0.0,
+     "partial": 0.0
+    },
+    "unreliable_per_type": {
+     "nominal": 0.0,
+     "jam": 0.0,
+     "obstructed": 0.0,
+     "drop": 0.0,
+     "slip": 0.0,
+     "partial": 0.0
+    }
+   },
+   "2": {
+    "auroc": {
+     "mean": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "false_alarm": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "silent_failure": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "unreliable": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "unreliable_nominal": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "c_mean": {
+     "mean": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "silent_per_type": {
+     "jam": 0.0,
+     "obstructed": 0.0,
+     "drop": 0.0,
+     "slip": 0.0,
+     "partial": 0.0,
+     "mass_induced": 0.0
+    },
+    "unreliable_per_type": {
+     "nominal": 0.0,
+     "jam": 0.0,
+     "obstructed": 0.0,
+     "drop": 0.0,
+     "slip": 0.0,
+     "partial": 0.0,
+     "mass_induced": 0.0
+    }
+   },
+   "2.5": {
+    "auroc": {
+     "mean": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "false_alarm": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "silent_failure": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "unreliable": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "unreliable_nominal": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "c_mean": {
+     "mean": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "silent_per_type": {
+     "jam": 0.0,
+     "obstructed": 0.0,
+     "drop": 0.0,
+     "slip": 0.0,
+     "partial": 0.0,
+     "mass_induced": 0.0
+    },
+    "unreliable_per_type": {
+     "nominal": 0.0,
+     "jam": 0.0,
+     "obstructed": 0.0,
+     "drop": 0.0,
+     "slip": 0.0,
+     "partial": 0.0,
+     "mass_induced": 0.0
+    }
+   }
+  },
+  "concat_robust": {
+   "1": {
+    "auroc": {
+     "mean": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "false_alarm": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "silent_failure": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "unreliable": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "unreliable_nominal": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "c_mean": {
+     "mean": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "silent_per_type": {
+     "jam": 0.0,
+     "obstructed": 0.0,
+     "drop": 0.0,
+     "slip": 0.0,
+     "partial": 0.0
+    },
+    "unreliable_per_type": {
+     "nominal": 0.0,
+     "jam": 0.0,
+     "obstructed": 0.0,
+     "drop": 0.0,
+     "slip": 0.0,
+     "partial": 0.0
+    }
+   },
+   "0.5": {
+    "auroc": {
+     "mean": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "false_alarm": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "silent_failure": {
+     "mean": 0.014184397163120567,
+     "ci95": [
+      0.0,
+      0.048810975609756065
+     ]
+    },
+    "unreliable": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "unreliable_nominal": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "c_mean": {
+     "mean": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "silent_per_type": {
+     "jam": 0.0,
+     "obstructed": 0.0,
+     "drop": 0.0,
+     "slip": 0.0,
+     "partial": 0.07407407407407407
+    },
+    "unreliable_per_type": {
+     "nominal": 0.0,
+     "jam": 0.0,
+     "obstructed": 0.0,
+     "drop": 0.0,
+     "slip": 0.0,
+     "partial": 0.0
+    }
+   },
+   "2": {
+    "auroc": {
+     "mean": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "false_alarm": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "silent_failure": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "unreliable": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "unreliable_nominal": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "c_mean": {
+     "mean": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "silent_per_type": {
+     "jam": 0.0,
+     "obstructed": 0.0,
+     "drop": 0.0,
+     "slip": 0.0,
+     "partial": 0.0,
+     "mass_induced": 0.0
+    },
+    "unreliable_per_type": {
+     "nominal": 0.0,
+     "jam": 0.0,
+     "obstructed": 0.0,
+     "drop": 0.0,
+     "slip": 0.0,
+     "partial": 0.0,
+     "mass_induced": 0.0
+    }
+   },
+   "2.5": {
+    "auroc": {
+     "mean": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "false_alarm": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "silent_failure": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "unreliable": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "unreliable_nominal": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "c_mean": {
+     "mean": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ]
+    },
+    "silent_per_type": {
+     "jam": 0.0,
+     "obstructed": 0.0,
+     "drop": 0.0,
+     "slip": 0.0,
+     "partial": 0.0,
+     "mass_induced": 0.0
+    },
+    "unreliable_per_type": {
+     "nominal": 0.0,
+     "jam": 0.0,
+     "obstructed": 0.0,
+     "drop": 0.0,
+     "slip": 0.0,
+     "partial": 0.0,
+     "mass_induced": 0.0
+    }
+   }
+  },
+  "proposed": {
+   "1": {
+    "auroc": {
+     "mean": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "false_alarm": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "silent_failure": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "unreliable": {
+     "mean": 0.040880503144654086,
+     "ci95": [
+      0.015723270440251572,
+      0.07232704402515723
+     ]
+    },
+    "unreliable_nominal": {
+     "mean": 0.03125,
+     "ci95": [
+      0.0,
+      0.08333333333333333
+     ]
+    },
+    "c_mean": {
+     "mean": 0.19622009495894113,
+     "ci95": [
+      0.1691698878382643,
+      0.2314990236113469
+     ]
+    },
+    "silent_per_type": {
+     "jam": 0.0,
+     "obstructed": 0.0,
+     "drop": 0.0,
+     "slip": 0.0,
+     "partial": 0.0
+    },
+    "unreliable_per_type": {
+     "nominal": 0.03125,
+     "jam": 0.0,
+     "obstructed": 0.017543859649122806,
+     "drop": 0.0,
+     "slip": 0.0,
+     "partial": 0.2962962962962963
+    }
+   },
+   "0.5": {
+    "auroc": {
+     "mean": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "false_alarm": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "silent_failure": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "unreliable": {
+     "mean": 0.06329113924050633,
+     "ci95": [
+      0.02531645569620253,
+      0.11392405063291139
+     ]
+    },
+    "unreliable_nominal": {
+     "mean": 0.03125,
+     "ci95": [
+      0.0,
+      0.08001149425287356
+     ]
+    },
+    "c_mean": {
+     "mean": 0.18011319637298584,
+     "ci95": [
+      0.14113646397988,
+      0.22607914681235947
+     ]
+    },
+    "silent_per_type": {
+     "jam": 0.0,
+     "obstructed": 0.0,
+     "drop": 0.0,
+     "slip": 0.0,
+     "partial": 0.0
+    },
+    "unreliable_per_type": {
+     "nominal": 0.03125,
+     "jam": 0.0,
+     "obstructed": 0.0,
+     "drop": 0.0,
+     "slip": 0.0,
+     "partial": 0.4444444444444444
+    }
+   },
+   "2": {
+    "auroc": {
+     "mean": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "false_alarm": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "silent_failure": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "unreliable": {
+     "mean": 0.042194092827004225,
+     "ci95": [
+      0.008438818565400843,
+      0.08016877637130802
+     ]
+    },
+    "unreliable_nominal": {
+     "mean": 0.05555555555555555,
+     "ci95": [
+      0.0,
+      0.16666666666666666
+     ]
+    },
+    "c_mean": {
+     "mean": 0.17118833462397257,
+     "ci95": [
+      0.14552937851597864,
+      0.2004890793313583
+     ]
+    },
+    "silent_per_type": {
+     "jam": 0.0,
+     "obstructed": 0.0,
+     "drop": 0.0,
+     "slip": 0.0,
+     "partial": 0.0,
+     "mass_induced": 0.0
+    },
+    "unreliable_per_type": {
+     "nominal": 0.05555555555555555,
+     "jam": 0.0,
+     "obstructed": 0.06666666666666667,
+     "drop": 0.022222222222222223,
+     "slip": 0.0,
+     "partial": 0.07407407407407407,
+     "mass_induced": 0.05128205128205129
+    }
+   },
+   "2.5": {
+    "auroc": {
+     "mean": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "false_alarm": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "silent_failure": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "unreliable": {
+     "mean": 0.0375,
+     "ci95": [
+      0.012500000000000002,
+      0.07083333333333335
+     ]
+    },
+    "unreliable_nominal": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "c_mean": {
+     "mean": 0.1986402173837026,
+     "ci95": [
+      0.1707943876584371,
+      0.23026291529337564
+     ]
+    },
+    "silent_per_type": {
+     "jam": 0.0,
+     "obstructed": 0.0,
+     "drop": 0.0,
+     "slip": 0.0,
+     "partial": 0.0,
+     "mass_induced": 0.0
+    },
+    "unreliable_per_type": {
+     "nominal": 0.0,
+     "jam": 0.0,
+     "obstructed": 0.06666666666666667,
+     "drop": 0.0,
+     "slip": 0.0,
+     "partial": 0.037037037037037035,
+     "mass_induced": 0.07142857142857141
+    }
+   }
+  }
+ },
+ "rule_oracle_per_level": {
+  "1": {
+   "auroc": 0.9119510135135135,
+   "false_alarm": 0.09375,
+   "silent_failure": 0.013513513513513514,
+   "unreliable": 0.0,
+   "unreliable_nominal": 0.0,
+   "c_mean": NaN,
+   "ratio_nom": 0.7245467152396147,
+   "held_nom": 23.77797754000965,
+   "tau": 0.28357396153550873
+  },
+  "0.5": {
+   "auroc": 0.9720744680851063,
+   "false_alarm": 0.03125,
+   "silent_failure": 0.02127659574468085,
+   "unreliable": 0.0,
+   "unreliable_nominal": 0.0,
+   "c_mean": NaN,
+   "ratio_nom": 0.724300414917842,
+   "held_nom": 23.886661316865123,
+   "tau": 0.2951808195625474
+  },
+  "2": {
+   "auroc": 1.0,
+   "false_alarm": 0.0,
+   "silent_failure": 0.0,
+   "unreliable": 0.0,
+   "unreliable_nominal": 0.0,
+   "c_mean": NaN,
+   "ratio_nom": 0.6808796030081373,
+   "held_nom": 25.75757946166747,
+   "tau": 0.1945397954407544
+  },
+  "2.5": {
+   "auroc": 1.0,
+   "false_alarm": 0.0,
+   "silent_failure": 0.0,
+   "unreliable": 0.0,
+   "unreliable_nominal": 0.0,
+   "c_mean": NaN,
+   "ratio_nom": 0.6757001429631232,
+   "held_nom": 25.690759698483873,
+   "tau": 0.10811644605810156
+  }
+ }
+}
