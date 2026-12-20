@@ -78,7 +78,8 @@ condition is run once.
 | Decision rule v2 | `python scripts\decision_v2.py --stage val` then `--stage test` | `results/decisive_final/decision_v2_*.json` |
 | Mass data | `bash scripts/gen_mass.sh` and `python src\sim\replay_mass_induced.py` | `data/mass_x*/` |
 | Mass experiments | `python scripts\mass_experiments.py --part {shortcut,rejections,e1,e2}`; confound check `--part e1 --probe --within_type drop` | `results/mass/` |
-| Held-out severity sweep | `python scripts\cache_embeddings.py data\day2 data\day2_obstructed --corrupt {occlusion,noise,blur} --severity {0.1,0.5,0.9} --split test --cams both --out data\emb\sweep\dinov2s`, then `python scripts\sweep.py` | `results/sweep/`, `results/figures/degradation_*.png` |
+| Severity sweep (kin noise train-seen, others held out) | `python scripts\cache_embeddings.py data\day2 data\day2_obstructed --corrupt {occlusion,noise,blur} --severity {0.1,0.5,0.9} --split test --cams both --out data\emb\sweep\dinov2s`, then `python scripts\sweep.py` | `results/sweep/`, `results/figures/degradation_*.png` |
+| VLM judge (zero-shot Qwen2.5-VL-3B, local) | `python scripts\vlm_judge.py` (model weights in the local Hugging Face cache) | `results/vlm/results.json`, `results/tables/vlm_judge.*` |
 | Resources | `python scripts\resources.py` | `results/resources.json`, `results/tables/resources.*` |
 | Failure analysis | `python scripts\failure_analysis.py` | `results/failure_analysis/` |
 | Demo clips | `python scripts\demo_decisions.py` then `python scripts\demo_clips.py` | `results/demo/*.mp4` |
@@ -86,6 +87,19 @@ condition is run once.
 | Sample data | `python scripts\export_sample.py` | `sample_data/` |
 
 Set `HF_HUB_OFFLINE=1` once the DINOv2 weights are in the local Hugging Face cache.
+
+## Seeds
+
+- **Main results:** training seeds 3, 4, 5 (`results/decisive_final/`); tables report mean ± sd over them.
+- **Appendix:** seeds 0, 1, 2 (`results/decisive/`), run before the abstention threshold rule was replaced; kept for
+  the record.
+- **Data split:** 60 / 20 / 20 by a hash of the demo seed (`src/data/splits.py`); every episode of one demo seed is in
+  the same split.
+- **Augmentation and validation mixture:** each training run draws its modality dropout and corruptions from
+  `np.random.default_rng(seed)`; the validation mixture used for early stopping and thresholds is fixed with
+  `np.random.default_rng(123)`.
+- **Realism noise:** deterministic per episode (rng seeded from the episode file name), so an episode gets the same
+  noise every time it is loaded. Test corruptions use fixed rngs per condition.
 
 ## Models
 
