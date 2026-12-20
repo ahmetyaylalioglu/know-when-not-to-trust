@@ -131,3 +131,11 @@ modalities; the GRU classifiers collapse to a constant at 35–42 episodes per l
 drop vision 0.30 / kinesthetic 0.57, slip 0.48 / 0.66, partial 0.31 / 0.72, obstructed 0.45 / 0.73; nominal
 (3 levels, chance 0.33) 0.44 / 0.67; all types pooled 0.41 / 0.71. Most of the vision accuracy came from the class
 composition per level; a weak residual cue remains for slip and obstructed (wide intervals).
+
+## 20 Dec 2026 — failure analysis (frozen models, test)
+Remaining errors with frames and force traces in `results/failure_analysis/`. Rule+Health: 8 clean false alarms; at a
+3° calibration offset during the push the forward-kinematics stroke estimate is bent (10 obstructed silent, 24 nominal
+false alarms). Concat-Robust under blackout: silent failures only on partial strokes (low force, no guard trip, no
+visual evidence after the blackout; 24 episodes in one or two seeds). Proposed rule v2 under blackout: 2 slip episodes
+in one seed. The proposed model's clean UNRELIABLE flags fall mostly on partial and obstructed episodes, where vision
+and force disagree most.
