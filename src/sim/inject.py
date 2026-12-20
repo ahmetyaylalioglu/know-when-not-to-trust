@@ -1,4 +1,4 @@
-"""Failure injectors (BRIEF §4.3, Day 2 changes). Magnitudes are drawn from the episode rng and stored.
+"""Failure injectors. Magnitudes are drawn from the episode rng and stored.
 
 jam      the robot's actions are NOT changed: after reset the box (hole) is moved in the hole's own frame by a
          lateral offset r (3-8 mm, random direction in the hole's y-z plane) and/or turned about the vertical by

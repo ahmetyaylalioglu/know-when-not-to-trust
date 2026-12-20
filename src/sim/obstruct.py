@@ -32,7 +32,7 @@ class PegInsertionSideObstructedEnv(PegInsertionSideEnv):
         b = self.scene.create_actor_builder()
         b.add_box_collision(half_size=[HALF_T, r, r])
         # collision only, no visual: a visual block is seen through the hole from frame 0 (first-frame shortcut,
-        # scene-cam AUROC 0.70, notes/day2/frames/obstruction_first_frame_diff.png); a real burr is not visible either
+        # scene-cam AUROC 0.70); a real burr is not visible either
         b.initial_pose = sapien.Pose(PARK)
         self.obstruction = b.build_kinematic("obstruction")
 

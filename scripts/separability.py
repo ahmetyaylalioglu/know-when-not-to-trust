@@ -1,4 +1,4 @@
-"""Separability check (BRIEF §6.5), train split only, before any training.
+"""Separability check, train split only, before any training.
 For each failure type: nominal vs that type, logistic regression on ONE cue, 5-fold stratified CV AUROC and
 balanced accuracy, on the train split; folds are StratifiedGroupKFold with groups = seed, so the
 nominal and the failure of one scene never sit on both sides of a fold:

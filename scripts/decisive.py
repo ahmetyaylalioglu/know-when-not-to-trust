@@ -1,4 +1,4 @@
-"""Decisive experiment (handoff 16 Dec, order C4): Proposed vs Concat-Robust vs Rule+Health under
+"""Decisive experiment : Proposed vs Concat-Robust vs Rule+Health under
 (a) kinesthetic calibration offset 0.5 / 1.5 / 3 deg (onset before the push, or during the push),
 (b) cross-modal conflict (vision or kinesthetic group swapped from a test episode with the opposite label),
 (c) camera blackout (both cameras, from a random onset), plus the clean test split. Seeds 0, 1, 2.

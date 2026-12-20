@@ -1,4 +1,4 @@
-"""Realism noise (BRIEF §4.4) and sensor corruptions (BRIEF §5), applied offline to a loaded episode.
+"""Realism noise and sensor corruptions, applied offline to a loaded episode.
 
 An episode is a dict of numpy arrays as stored by src/sim/record.py:
   rgb_base, rgb_hand  (Ti, H, W, 3) uint8, every img_every-th control step

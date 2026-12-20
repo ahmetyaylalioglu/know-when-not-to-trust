@@ -1,7 +1,7 @@
 # Decision log
 
 Dated record of design decisions: what was decided, which alternatives were considered and why. Newest last.
-Details and numbers are in `notes/` and `BRIEF.md`.
+Details and numbers are in `EXPERIMENT_LOG.md`.
 
 | Date | Decision | Alternatives considered | Rationale |
 |---|---|---|---|
@@ -40,4 +40,4 @@ Details and numbers are in `notes/` and `BRIEF.md`.
 | 2026-12-20 | Freeze rule: after any test evaluation, no further change to models, thresholds or rules, except the steps agreed on 20 Dec (mass-induced failures, frozen re-run, a labelled v2 decision rule for blackout, final prefix windows). | — | Keeps every reported test number clean. |
 | 2026-12-20 | Nominal replays that fail at ×2 / ×2.5 become the failure type `mass_induced` (label from simulator success), test split only, re-replayed deterministically from rejected.csv. | Discard them (label check). | The most direct test of H1/H2: real failures caused by the unseen mass. |
 | 2026-12-20 | Disclosure kept in the report: the Rule+Health peg-held check was triggered by a 60-episode smoke test on test data; diagnosis and feature choice on validation. | — | It strengthens the baseline, so any bias from it works against the proposed model. |
-| 2026-12-20 | Public branch: commit trailers stripped and internal working notes (BRIEF.md, notes/) removed from its whole history; `docs/EXPERIMENT_LOG.md` carries the findings instead. `main` and tag `backup-pre-cleanup` stay untouched; nothing is pushed without approval. | Edit the notes in place. | Keeps a clean public history without losing the internal record. |
+| 2026-12-20 | Public branch: commit trailers stripped and internal working notes removed from its whole history; `docs/EXPERIMENT_LOG.md` carries the findings instead. `main` and tag `backup-pre-cleanup` stay untouched; nothing is pushed without approval. | Edit the notes in place. | Keeps a clean public history without losing the internal record. |

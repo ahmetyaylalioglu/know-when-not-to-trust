@@ -8,7 +8,22 @@ from scipy.stats import norm
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 from models.baselines import Baseline
 from models.proposed import Proposed
-from data.dataset import collate
+
+
+def collate(batch):
+    """Same padding as src/data/dataset.py: collate (kept here so the example needs only torch, numpy and scipy)."""
+    out = {}
+    for key, tkey in (("vision", "len_vis"), ("kin", "len_kin")):
+        L = max(len(b[key]) for b in batch); x = torch.zeros((len(batch), L) + batch[0][key].shape[1:])
+        for j, b in enumerate(batch): x[j, :len(b[key])] = b[key]
+        out[key] = x; out[tkey] = torch.tensor([len(b[key]) for b in batch])
+    for key, lk in (("mask_kin", "len_kin"), ("mask_vis", "len_vis"), ("vis_t", "len_vis")):
+        L = int(out[lk].max()); x = torch.zeros((len(batch), L), dtype=batch[0][key].dtype)
+        for j, b in enumerate(batch): x[j, :len(b[key])] = b[key]
+        out[key] = x
+    for key in ("push_start", "label_fail", "type_idx", "corrupted"): out[key] = torch.tensor([b[key] for b in batch])
+    out["stroke_ratio"] = torch.tensor([b["stroke_ratio"] for b in batch], dtype=torch.float32); out["file"] = [b["file"] for b in batch]
+    return out
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sample_data")
 meta = json.load(open(f"{D}/meta.json")); Z = np.load(f"{D}/episodes.npz"); n = len(meta["episodes"])
 def ep(i, vision=None):

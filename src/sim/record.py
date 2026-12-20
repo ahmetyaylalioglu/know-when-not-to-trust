@@ -1,7 +1,7 @@
 """Replay official ManiSkill PegInsertionSide-v1 motion-planning demos and record RGB + virtual F/T + proprio.
 
-Data path: fallback path of BRIEF.md §4.1 (mplib has no Windows wheel and SAPIEN no aarch64 wheel, see
-notes/day1_summary.md). The demo's pd_joint_pos actions are replayed open loop from the demo's seed on the CPU
+Data path: the motion planner (mplib) has no Windows wheel and SAPIEN no aarch64 wheel, so the official demos are
+replayed instead of planned. The demo's pd_joint_pos actions are replayed open loop from the demo's seed on the CPU
 simulator; failure injection (Day 2) perturbs these actions.
 
 Signals per control step (20 Hz; sim 100 Hz):

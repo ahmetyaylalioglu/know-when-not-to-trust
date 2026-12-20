@@ -1,8 +1,7 @@
-"""Train-seen vs held-out corruption types (BRIEF §5). Names are group-qualified: 'vision:<kind>', 'kin:<kind>',
+"""Train-seen vs held-out corruption types . Names are group-qualified: 'vision:<kind>', 'kin:<kind>',
 'conflict:<group>'. The held-out set must never be loaded in train or val mode (EpisodeDataset raises).
 
-STATUS: PROPOSED (BRIEF §5 example split). The calibration-offset assignment is still open; until decided it is
-treated as held-out, so it cannot leak into training by accident."""
+Calibration offset, desync and cross-modal conflict are held out (test only); see docs/DECISIONS.md."""
 VISION_KINDS = ("blackout", "occlusion", "freeze", "blur", "noise")
 KIN_KINDS = ("dropout", "freeze", "bias_drift", "noise", "spikes", "calibration_offset", "desync")
 

@@ -1,4 +1,4 @@
-"""Episode dataset: HDF5 episodes + cached DINOv2 embeddings, seed split, nominal dedup (BRIEF §4.3, §6.1).
+"""Episode dataset: HDF5 episodes + cached DINOv2 embeddings, seed split, nominal dedup.
 
 Model inputs (non-privileged only):
   vision      (Ti, 2, D)  cached embeddings of the scene (base) and wrist (hand) cameras at the stored frames

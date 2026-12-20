@@ -1,4 +1,4 @@
-"""DINOv2-S/14 embedding cache (BRIEF §6.1): frozen encoder, both cameras, every stored frame, fp16.
+"""DINOv2-S/14 embedding cache: frozen encoder, both cameras, every stored frame, fp16.
 
 Reads only episodes already listed in <dir>/index.csv (a row is appended after its HDF5 file is closed, so a file
 being written by the running generator is never opened). Incremental: an episode whose cache file exists is skipped;
@@ -7,7 +7,7 @@ each cache file is written to a temp name and renamed, so an interrupted run lea
 Per episode -> data/emb/dinov2s/<dir name>/<episode>.h5 with, for cam in (base, hand):
   <cam>_cls   (Ti, 384) fp16   CLS token
   <cam>_mean  (Ti, 384) fp16   mean of the patch tokens
-Realism noise (BRIEF §4.4, src/data/corrupt.py realism_vis: per-episode colour jitter + pixel noise) is applied to
+Realism noise is applied to
 the frames BEFORE embedding, seeded per episode file (episode_rng(file, SALT_VIS)), so the cache holds the noisy
 sensor view; --clean disables it (cache goes to <out>_clean).
 Preprocessing: 128x128 uint8 -> bicubic resize to 224x224 on the GPU -> ImageNet mean/std (DINOv2's own

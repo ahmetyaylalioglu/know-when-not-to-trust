@@ -1,4 +1,4 @@
-"""Unimodal and concat-fusion baselines (BRIEF §6.2 items 2-4). Small trainable heads on frozen DINOv2 embeddings.
+"""Unimodal and concat-fusion baselines. Small trainable heads on frozen DINOv2 embeddings.
 vision: per-frame [scene CLS, wrist CLS] (768) -> Linear 128 -> GRU 128 -> last valid state
 kin:    (T, 33) normalised wrist F/T + joint pos/vel/torque -> 2x Conv1d(64, k5) -> GRU 128 -> last valid state
 concat: [vision state, kin state] -> MLP.  Each head: MLP 128 -> 1 logit (P(fail)).

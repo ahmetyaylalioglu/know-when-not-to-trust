@@ -1,4 +1,4 @@
-"""Rule+Health (BRIEF §6.2 item 1): sensor health checks, then a task check. No learning; every threshold is fitted on
+"""Rule+Health: sensor health checks, then a task check. No learning; every threshold is fitted on
 validation only (fit()), then frozen for test.
 
 Inputs per item (non-privileged): raw kinesthetic arrays after realism noise and any corruption (ft, qpos; NaN where

@@ -1,4 +1,4 @@
-"""Evaluation metrics (BRIEF §7). p = predicted P(fail), y = 1 for a true failure.
+"""Evaluation metrics. p = predicted P(fail), y = 1 for a true failure.
 Threshold chosen on VALIDATION only (max F1), then applied to test.
 silent-failure rate = true failures predicted OK without abstaining / all true failures (abstain=None: no abstention).
 false-alarm rate    = true nominals predicted FAIL / all true nominals.

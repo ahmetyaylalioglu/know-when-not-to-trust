@@ -2,7 +2,7 @@
 Data are preloaded once (small: frozen embeddings + 33-channel series). Early stopping on val AUROC; threshold
 chosen on val (max F1); test metrics overall and per failure type. Writes results/baselines/<kind>_s<seed>.json.
 --prefix f (0 < f < 1): early detection. Every episode (train, val, test) is cut at push_start + f x (commanded push
-length) (--prefix_mode push, default; BRIEF §6.4), or at its first f of the control steps (--prefix_mode episode, the
+length) (--prefix_mode push, default), or at its first f of the control steps (--prefix_mode episode, the
 first version); kin rows and the camera frames stored before the cut are kept; trained and tested on prefixes only.
 Episode length is the plan length, equal for the nominal and failure replays of one demo, so it carries no label.
 Usage: python scripts/train_baseline.py --kind concat --seed 0 [--prefix 0.5]"""

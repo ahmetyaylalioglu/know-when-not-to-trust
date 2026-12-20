@@ -1,4 +1,4 @@
-"""Split by seed (BRIEF §4.3): train 60 / val 20 / test 20. Every episode of one demo seed (nominal and its
+"""Split by seed: train 60 / val 20 / test 20. Every episode of one demo seed (nominal and its
 failures) lands in the same split. Deterministic: a hash of the seed, no rng state.
 Splitting by the scene seed (not the demo id) also keeps together the demos that share a seed: in the 1,000 official
 demos 312 seeds appear twice with IDENTICAL actions (688 unique demos), so their nominal replays are identical files.

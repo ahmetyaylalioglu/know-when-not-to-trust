@@ -1,4 +1,4 @@
-"""Proposed model (BRIEF §6.3): reliability gate + cross-modal consistency + three heads, with abstention.
+"""Proposed model: reliability gate + cross-modal consistency + three heads, with abstention.
 
 Per modality group m in (vision, kin): encoder state z_m (128) from the same encoders as the baselines (inputs carry
 the availability flag), cheap signal statistics s_m (health_stats), gate g_m = sigmoid(MLP([z_m, s_m])),

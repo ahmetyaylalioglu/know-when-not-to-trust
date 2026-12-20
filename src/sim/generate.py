@@ -1,4 +1,4 @@
-"""Batch generation (BRIEF §4.3): for every demo, one nominal episode and one failure episode; the failure type
+"""Batch generation: for every demo, one nominal episode and one failure episode; the failure type
 cycles jam, drop, slip, partial over the demo ids. Guarded insertion (30 N) in all episodes.
 Labels come from the simulator: a nominal episode must end in success and an injected failure must end without
 it; episodes that break this are discarded and listed in rejected.csv.
