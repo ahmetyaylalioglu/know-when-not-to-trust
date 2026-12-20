@@ -123,3 +123,9 @@ Vision is above chance; class composition differs by level and a heavy peg may s
 **E2 (monitors trained on ×1).** No error rate rises with mass for any model; every `mass_induced` failure is caught
 (they look like jams); the consistency residual stays 0.17–0.20 and the UNRELIABLE rate about 4 %; per-level oracle
 thresholds change nothing for Rule+Health. H1–H4: not supported. Limits: small heavy-level nominal counts.
+
+**E1 confound check (within one type, levels balanced; linear probe on time-pooled features, same recipe for both
+modalities; the GRU classifiers collapse to a constant at 35–42 episodes per level).** Balanced accuracy, chance 0.25:
+drop vision 0.30 / kinesthetic 0.57, slip 0.48 / 0.66, partial 0.31 / 0.72, obstructed 0.45 / 0.73; nominal
+(3 levels, chance 0.33) 0.44 / 0.67; all types pooled 0.41 / 0.71. Most of the vision accuracy came from the class
+composition per level; a weak residual cue remains for slip and obstructed (wide intervals).

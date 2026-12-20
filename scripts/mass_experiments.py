@@ -28,6 +28,9 @@ ap.add_argument("--part", required=True); ap.add_argument("--levels", nargs="+",
 ap.add_argument("--seeds", type=int, nargs="+", default=[3, 4, 5]); ap.add_argument("--epochs", type=int, default=40)
 ap.add_argument("--out", default="results/mass"); ap.add_argument("--decisive", default="results/decisive_final")
 ap.add_argument("--boot", type=int, default=1000)
+ap.add_argument("--within_type", default=None, help="E1 confound check: only this episode type, levels balanced per split")
+ap.add_argument("--kinds", nargs="+", default=["vision", "kin", "concat"])
+ap.add_argument("--probe", action="store_true", help="E1 with a linear probe on time-pooled features (small-n check)")
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 X1_DIRS = ["data/day2", "data/day2_obstructed"]; MAX_DEMO = 250
@@ -106,11 +109,36 @@ if a.part == "shortcut":
 if a.part == "e1":
     from sklearn.metrics import accuracy_score, confusion_matrix
     st = x1_stats(); data = {s: [it for L in LEVELS for it in load(L, s) if TYPES[it["type_idx"]] != "mass_induced"] for s in ("train", "val", "test")}
+    if a.within_type:                      # confound check: one episode type, the same number per level in each split
+        rb = np.random.default_rng(0); lv = LEVELS[:]
+        for s_ in data:
+            byL = {L: [it for it in data[s_] if it["level"] == L and TYPES[it["type_idx"]] == a.within_type] for L in lv}
+            n = min(len(v) for v in byL.values())
+            data[s_] = [byL[L][i] for L in lv for i in rb.permutation(len(byL[L]))[:n]]
     lab = {s: np.array([LEVELS.index(it["level"]) for it in v]) for s, v in data.items()}
     X = {s: [make(it, st) for it in v] for s, v in data.items()}
     print({s: len(v) for s, v in X.items()}, flush=True)
     res = {"levels": LEVELS, "n": {s: np.bincount(lab[s], minlength=len(LEVELS)).tolist() for s in lab}}
-    for kind in ("vision", "kin", "concat"):
+    if a.probe:                            # linear probe: identical recipe for both modalities, deterministic
+        from sklearn.linear_model import LogisticRegression
+        from sklearn.preprocessing import StandardScaler
+        from sklearn.metrics import balanced_accuracy_score
+        def feats(kind, x):
+            k = x["kin"].numpy(); ps = int(x["push_start"])
+            if kind == "kin": return np.concatenate([k.mean(0), k.std(0), k[:max(ps, 1)].mean(0)])   # whole episode + pre-push
+            v = x["vision"].numpy().reshape(len(x["vision"]), -1); return np.concatenate([v.mean(0), v.std(0)])
+        rb = np.random.default_rng(0)
+        for kind in a.kinds:
+            F = {s_: np.array([feats(kind, x) for x in X[s_]]) for s_ in X}; sc = StandardScaler().fit(F["train"])
+            best = max(((balanced_accuracy_score(lab["val"], LogisticRegression(C=C, max_iter=5000).fit(sc.transform(F["train"]), lab["train"]).predict(sc.transform(F["val"]))), C)
+                        for C in (0.001, 0.01, 0.1, 1.0, 10.0)), key=lambda t: (t[0], -t[1]))
+            clf = LogisticRegression(C=best[1], max_iter=5000).fit(sc.transform(F["train"]), lab["train"]); pr = clf.predict(sc.transform(F["test"]))
+            bs = [balanced_accuracy_score(lab["test"][i], pr[i]) for i in (rb.integers(0, len(pr), len(pr)) for _ in range(1000))]
+            res[kind] = dict(C=best[1], val_bal_acc=float(best[0]), acc=float(accuracy_score(lab["test"], pr)), bal_acc=float(balanced_accuracy_score(lab["test"], pr)),
+                             bal_acc_ci=[float(np.quantile(bs, 0.025)), float(np.quantile(bs, 0.975))], confusion=confusion_matrix(lab["test"], pr, labels=range(len(LEVELS))).tolist())
+            print(kind, res[kind], flush=True)
+        json.dump(res, open(f"{a.out}/e1_probe" + (f"_within_{a.within_type}" if a.within_type else "") + ".json", "w"), indent=1); sys.exit(0)
+    for kind in a.kinds:
         res[kind] = {}
         for seed in a.seeds:
             torch.manual_seed(seed); rng = np.random.default_rng(seed)
@@ -137,7 +165,7 @@ if a.part == "e1":
                                              balanced_acc=float(np.mean([(pt[lab["test"] == i] == i).mean() for i in range(len(LEVELS)) if (lab["test"] == i).any()])),
                                              confusion=confusion_matrix(lab["test"], pt, labels=list(range(len(LEVELS)))).tolist())
             print(kind, seed, res[kind][f"seed_{seed}"]["test_acc"], res[kind][f"seed_{seed}"]["balanced_acc"], flush=True)
-        json.dump(res, open(f"{a.out}/e1.json", "w"), indent=1)
+        json.dump(res, open(f"{a.out}/e1" + (f"_within_{a.within_type}" if a.within_type else "") + ".json", "w"), indent=1)
 
 # ------------------------------------------------------------------ rejection breakdown (selection effect)
 def rejection_breakdown():
