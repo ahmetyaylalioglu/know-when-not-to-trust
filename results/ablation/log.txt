@@ -1,0 +1,66 @@
+vision variant noise: cache covers 0% of train, not used
+{'train': 1327, 'val': 410, 'test': 412} vision variants: [] load 12 s
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:  69%|██████▊   | 153/223 [00:00<00:00, 1517.72it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 1517.52it/s]
+frozen models done, 76 s
+max |difference| to the frozen results: 0.00e+00
+  proposed seed 3: best epoch 3, val-mix AUROC 0.9999, 18 s
+A: no gates seed 3 done, 97 s
+  proposed seed 4: best epoch 2, val-mix AUROC 1.0000, 16 s
+A: no gates seed 4 done, 116 s
+  proposed seed 5: best epoch 5, val-mix AUROC 0.9999, 20 s
+A: no gates seed 5 done, 138 s
+  proposed seed 3: best epoch 11, val-mix AUROC 0.9999, 27 s
+B: no consistency seed 3 done, 167 s
+  proposed seed 4: best epoch 7, val-mix AUROC 0.9999, 22 s
+B: no consistency seed 4 done, 191 s
+  proposed seed 5: best epoch 2, val-mix AUROC 0.9999, 14 s
+B: no consistency seed 5 done, 208 s
+| Condition | Model | Seeds | auroc | silent_failure_rate | false_alarm_rate | abstain_rate | aurc |
+|---|---|---|---|---|---|---|---|
+| clean | Proposed (full) (rule v1) | 3 | 1.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.073 ± 0.021 | 0.000 ± 0.000 |
+| clean | C: no abstention | 3 | 1.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 |
+| clean | Concat-Robust | 3 | 1.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 |
+| clean | A: no gates (rule v1) | 3 | 1.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.100 ± 0.006 | 0.000 ± 0.000 |
+| clean | B: no consistency (rule v1) | 3 | 1.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.119 ± 0.005 | 0.000 ± 0.000 |
+| clean | D: vision-only | 3 | 1.000 ± 0.000 | 0.001 ± 0.002 | 0.003 ± 0.004 | 0.000 ± 0.000 | 0.000 ± 0.000 |
+| clean | D: kin-only | 3 | 0.999 ± 0.001 | 0.010 ± 0.009 | 0.015 ± 0.012 | 0.000 ± 0.000 | 0.000 ± 0.000 |
+| conflict_vision | Proposed (full) (rule v1) | 3 | 0.422 ± 0.144 | 0.000 ± 0.000 | 0.000 ± 0.000 | 1.000 ± 0.000 | 0.528 ± 0.078 |
+| conflict_vision | C: no abstention | 3 | 0.422 ± 0.144 | 0.649 ± 0.025 | 0.456 ± 0.176 | 0.000 ± 0.000 | 0.652 ± 0.152 |
+| conflict_vision | Concat-Robust | 3 | 0.293 ± 0.170 | 0.882 ± 0.055 | 0.366 ± 0.219 | 0.000 ± 0.000 | 0.733 ± 0.163 |
+| conflict_vision | A: no gates (rule v1) | 3 | 0.410 ± 0.186 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.999 ± 0.001 | 0.497 ± 0.089 |
+| conflict_vision | B: no consistency (rule v1) | 3 | 0.342 ± 0.024 | 0.528 ± 0.065 | 0.551 ± 0.114 | 0.156 ± 0.038 | 0.643 ± 0.022 |
+| conflict_kin | Proposed (full) (rule v1) | 3 | 0.634 ± 0.160 | 0.000 ± 0.000 | 0.000 ± 0.000 | 1.000 ± 0.000 | 0.609 ± 0.085 |
+| conflict_kin | C: no abstention | 3 | 0.634 ± 0.160 | 0.529 ± 0.180 | 0.283 ± 0.030 | 0.000 ± 0.000 | 0.472 ± 0.177 |
+| conflict_kin | Concat-Robust | 3 | 0.765 ± 0.153 | 0.630 ± 0.282 | 0.098 ± 0.040 | 0.000 ± 0.000 | 0.353 ± 0.147 |
+| conflict_kin | A: no gates (rule v1) | 3 | 0.639 ± 0.185 | 0.000 ± 0.000 | 0.000 ± 0.000 | 1.000 ± 0.000 | 0.483 ± 0.111 |
+| conflict_kin | B: no consistency (rule v1) | 3 | 0.723 ± 0.023 | 0.213 ± 0.182 | 0.276 ± 0.067 | 0.202 ± 0.058 | 0.285 ± 0.128 |
+| blackout | Proposed (full) (rule v1) | 3 | 1.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 1.000 ± 0.000 | 0.010 ± 0.014 |
+| blackout | Proposed (full) (rule v2) | 3 | 1.000 ± 0.000 | 0.002 ± 0.003 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.010 ± 0.014 |
+| blackout | C: no abstention | 3 | 1.000 ± 0.000 | 0.002 ± 0.003 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 |
+| blackout | Concat-Robust | 3 | 1.000 ± 0.000 | 0.030 ± 0.040 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.001 ± 0.001 |
+| blackout | A: no gates (rule v1) | 3 | 1.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 1.000 ± 0.000 | 0.024 ± 0.020 |
+| blackout | A: no gates (rule v2) | 3 | 1.000 ± 0.000 | 0.007 ± 0.008 | 0.003 ± 0.004 | 0.000 ± 0.000 | 0.024 ± 0.020 |
+| blackout | B: no consistency (rule v1) | 3 | 1.000 ± 0.000 | 0.002 ± 0.003 | 0.000 ± 0.000 | 0.739 ± 0.281 | 0.003 ± 0.003 |
+| blackout | B: no consistency (rule v2) | 3 | 1.000 ± 0.000 | 0.002 ± 0.003 | 0.003 ± 0.004 | 0.000 ± 0.000 | 0.003 ± 0.003 |
+| calib_3deg_push | Proposed (full) (rule v1) | 3 | 1.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.074 ± 0.022 | 0.000 ± 0.000 |
+| calib_3deg_push | C: no abstention | 3 | 1.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 |
+| calib_3deg_push | Concat-Robust | 3 | 1.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 |
+| calib_3deg_push | A: no gates (rule v1) | 3 | 1.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.095 ± 0.006 | 0.000 ± 0.000 |
+| calib_3deg_push | B: no consistency (rule v1) | 3 | 1.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.118 ± 0.004 | 0.000 ± 0.000 |
+| vision:freeze@0.9 | Proposed (full) (rule v1) | 3 | 1.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.922 ± 0.004 | 0.043 ± 0.015 |
+| vision:freeze@0.9 | C: no abstention | 3 | 1.000 ± 0.000 | 0.000 ± 0.000 | 0.727 ± 0.365 | 0.000 ± 0.000 | 0.042 ± 0.023 |
+| vision:freeze@0.9 | Concat-Robust | 3 | 1.000 ± 0.000 | 0.000 ± 0.000 | 0.531 ± 0.319 | 0.000 ± 0.000 | 0.040 ± 0.014 |
+| vision:freeze@0.9 | A: no gates (rule v1) | 3 | 1.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.756 ± 0.034 | 0.054 ± 0.005 |
+| vision:freeze@0.9 | B: no consistency (rule v1) | 3 | 1.000 ± 0.000 | 0.000 ± 0.000 | 0.158 ± 0.081 | 0.787 ± 0.113 | 0.269 ± 0.040 |
+| vision:noise@0.9 | Proposed (full) (rule v1) | 3 | 1.000 ± 0.000 | 0.001 ± 0.002 | 0.000 ± 0.000 | 0.561 ± 0.007 | 0.005 ± 0.003 |
+| vision:noise@0.9 | C: no abstention | 3 | 1.000 ± 0.000 | 0.041 ± 0.015 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.002 ± 0.002 |
+| vision:noise@0.9 | Concat-Robust | 3 | 1.000 ± 0.000 | 0.039 ± 0.015 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.001 ± 0.000 |
+| vision:noise@0.9 | A: no gates (rule v1) | 3 | 1.000 ± 0.000 | 0.004 ± 0.003 | 0.000 ± 0.000 | 0.549 ± 0.037 | 0.005 ± 0.002 |
+| vision:noise@0.9 | B: no consistency (rule v1) | 3 | 1.000 ± 0.000 | 0.037 ± 0.006 | 0.000 ± 0.000 | 0.201 ± 0.107 | 0.037 ± 0.012 |
+| kin:bias_drift@0.9 | Proposed (full) (rule v1) | 3 | 1.000 ± 0.000 | 0.001 ± 0.002 | 0.000 ± 0.000 | 0.248 ± 0.025 | 0.001 ± 0.000 |
+| kin:bias_drift@0.9 | C: no abstention | 3 | 1.000 ± 0.000 | 0.019 ± 0.009 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 |
+| kin:bias_drift@0.9 | Concat-Robust | 3 | 1.000 ± 0.000 | 0.026 ± 0.012 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 |
+| kin:bias_drift@0.9 | A: no gates (rule v1) | 3 | 1.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.251 ± 0.024 | 0.001 ± 0.000 |
+| kin:bias_drift@0.9 | B: no consistency (rule v1) | 3 | 1.000 ± 0.000 | 0.005 ± 0.004 | 0.000 ± 0.000 | 0.278 ± 0.189 | 0.006 ± 0.007 |
+total 208 s

@@ -1,0 +1,1045 @@
+{
+ "results": {
+  "Proposed (full) (rule v1)": {
+   "seed_3": {
+    "clean": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.06067961165048544,
+     "aurc": 0.0
+    },
+    "conflict_vision": {
+     "auroc": 0.2837200528202226,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 1.0,
+     "aurc": 0.6365290263223768
+    },
+    "conflict_kin": {
+     "auroc": 0.7858086075403561,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 1.0,
+     "aurc": 0.5061680701532663
+    },
+    "blackout": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 1.0,
+     "aurc": 0.0
+    },
+    "calib_3deg_push": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.06067961165048544,
+     "aurc": 0.0
+    },
+    "vision:freeze@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.9199029126213593,
+     "aurc": 0.05366638298834914
+    },
+    "vision:noise@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.5533980582524272,
+     "aurc": 0.003462998018645898
+    },
+    "kin:bias_drift@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.25728155339805825,
+     "aurc": 0.0007028076763824241
+    }
+   },
+   "seed_4": {
+    "clean": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.055825242718446605,
+     "aurc": 0.0
+    },
+    "conflict_vision": {
+     "auroc": 0.6205567682647479,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 1.0,
+     "aurc": 0.4534978546039228
+    },
+    "conflict_kin": {
+     "auroc": 0.4128601072573908,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 1.0,
+     "aurc": 0.7133181314349628
+    },
+    "blackout": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 1.0,
+     "aurc": 0.0
+    },
+    "calib_3deg_push": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.055825242718446605,
+     "aurc": 0.0
+    },
+    "vision:freeze@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.9271844660194175,
+     "aurc": 0.02181032014737417
+    },
+    "vision:noise@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.5703883495145631,
+     "aurc": 0.003179426814574507
+    },
+    "kin:bias_drift@0.9": {
+     "auroc": 0.9994340690435768,
+     "silent_failure_rate": 0.0035842293906810036,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.21359223300970873,
+     "aurc": 0.0010400717330718854
+    }
+   },
+   "seed_5": {
+    "clean": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.10194174757281553,
+     "aurc": 0.0
+    },
+    "conflict_vision": {
+     "auroc": 0.361333441129706,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 1.0,
+     "aurc": 0.4942505229744694
+    },
+    "conflict_kin": {
+     "auroc": 0.7038564152316275,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 1.0,
+     "aurc": 0.6076483499316412
+    },
+    "blackout": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 1.0,
+     "aurc": 0.029608990852179554
+    },
+    "calib_3deg_push": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.10436893203883495,
+     "aurc": 0.0
+    },
+    "vision:freeze@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.9174757281553398,
+     "aurc": 0.05442246445044613
+    },
+    "vision:noise@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0035842293906810036,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.558252427184466,
+     "aurc": 0.009542630259718436
+    },
+    "kin:bias_drift@0.9": {
+     "auroc": 0.9999461018136739,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.27184466019417475,
+     "aurc": 0.00027665388949665425
+    }
+   }
+  },
+  "Proposed (full) (rule v2)": {
+   "seed_3": {
+    "blackout": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0
+    }
+   },
+   "seed_4": {
+    "blackout": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0
+    }
+   },
+   "seed_5": {
+    "blackout": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.007168458781362007,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.029608990852179554
+    }
+   }
+  },
+  "C: no abstention": {
+   "seed_3": {
+    "clean": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0
+    },
+    "conflict_vision": {
+     "auroc": 0.2837200528202226,
+     "silent_failure_rate": 0.6845878136200717,
+     "false_alarm_rate": 0.6541353383458647,
+     "abstain_rate": 0.0,
+     "aurc": 0.7857257145626919
+    },
+    "conflict_kin": {
+     "auroc": 0.7858086075403561,
+     "silent_failure_rate": 0.33691756272401435,
+     "false_alarm_rate": 0.24060150375939848,
+     "abstain_rate": 0.0,
+     "aurc": 0.3147975731480189
+    },
+    "blackout": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0
+    },
+    "calib_3deg_push": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0
+    },
+    "vision:freeze@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.9849624060150376,
+     "abstain_rate": 0.0,
+     "aurc": 0.058966494509858844
+    },
+    "vision:noise@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.025089605734767026,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.001071426466675736
+    },
+    "kin:bias_drift@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.021505376344086023,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.00043107060839469945
+    }
+   },
+   "seed_4": {
+    "clean": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0
+    },
+    "conflict_vision": {
+     "auroc": 0.6205567682647479,
+     "silent_failure_rate": 0.6308243727598566,
+     "false_alarm_rate": 0.22556390977443608,
+     "abstain_rate": 0.0,
+     "aurc": 0.43884821626655024
+    },
+    "conflict_kin": {
+     "auroc": 0.4128601072573908,
+     "silent_failure_rate": 0.7706093189964157,
+     "false_alarm_rate": 0.3082706766917293,
+     "abstain_rate": 0.0,
+     "aurc": 0.719535155672467
+    },
+    "blackout": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0
+    },
+    "calib_3deg_push": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0
+    },
+    "vision:freeze@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.21052631578947367,
+     "abstain_rate": 0.0,
+     "aurc": 0.009628863488220509
+    },
+    "vision:noise@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.035842293906810034,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.001198544491551564
+    },
+    "kin:bias_drift@0.9": {
+     "auroc": 0.9994340690435768,
+     "silent_failure_rate": 0.02867383512544803,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0007804680931836548
+    }
+   },
+   "seed_5": {
+    "clean": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0
+    },
+    "conflict_vision": {
+     "auroc": 0.361333441129706,
+     "silent_failure_rate": 0.6308243727598566,
+     "false_alarm_rate": 0.48872180451127817,
+     "abstain_rate": 0.0,
+     "aurc": 0.7300368398276067
+    },
+    "conflict_kin": {
+     "auroc": 0.7038564152316275,
+     "silent_failure_rate": 0.48028673835125446,
+     "false_alarm_rate": 0.3007518796992481,
+     "abstain_rate": 0.0,
+     "aurc": 0.38112449104055857
+    },
+    "blackout": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.007168458781362007,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0004437198985971696
+    },
+    "calib_3deg_push": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0
+    },
+    "vision:freeze@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.9849624060150376,
+     "abstain_rate": 0.0,
+     "aurc": 0.05851611088820419
+    },
+    "vision:noise@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.06093189964157706,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.004842657043031483
+    },
+    "kin:bias_drift@0.9": {
+     "auroc": 0.9999461018136739,
+     "silent_failure_rate": 0.007168458781362007,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0002289710204687012
+    }
+   }
+  },
+  "Concat-Robust": {
+   "seed_3": {
+    "clean": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0
+    },
+    "conflict_vision": {
+     "auroc": 0.5238903710890128,
+     "silent_failure_rate": 0.8279569892473119,
+     "false_alarm_rate": 0.15789473684210525,
+     "abstain_rate": 0.0,
+     "aurc": 0.5213143960817889
+    },
+    "conflict_kin": {
+     "auroc": 0.5558789446735118,
+     "silent_failure_rate": 0.8817204301075269,
+     "false_alarm_rate": 0.14285714285714285,
+     "abstain_rate": 0.0,
+     "aurc": 0.529975130868716
+    },
+    "blackout": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.08602150537634409,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0018012479274940286
+    },
+    "calib_3deg_push": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0
+    },
+    "vision:freeze@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.24812030075187969,
+     "abstain_rate": 0.0,
+     "aurc": 0.026759378182797167
+    },
+    "vision:noise@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.06093189964157706,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0009132722326920077
+    },
+    "kin:bias_drift@0.9": {
+     "auroc": 0.9995688145093917,
+     "silent_failure_rate": 0.03942652329749104,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0007057914248182589
+    }
+   },
+   "seed_4": {
+    "clean": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0
+    },
+    "conflict_vision": {
+     "auroc": 0.23677473253025036,
+     "silent_failure_rate": 0.8602150537634409,
+     "false_alarm_rate": 0.2706766917293233,
+     "abstain_rate": 0.0,
+     "aurc": 0.7593444956997418
+    },
+    "conflict_kin": {
+     "auroc": 0.8222707305899156,
+     "silent_failure_rate": 0.7706093189964157,
+     "false_alarm_rate": 0.10526315789473684,
+     "abstain_rate": 0.0,
+     "aurc": 0.3610377841118279
+    },
+    "blackout": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0
+    },
+    "calib_3deg_push": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0
+    },
+    "vision:freeze@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.3684210526315789,
+     "abstain_rate": 0.0,
+     "aurc": 0.0352209289660364
+    },
+    "vision:noise@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.02867383512544803,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0003880726310996954
+    },
+    "kin:bias_drift@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.02867383512544803,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0005612268600725983
+    }
+   },
+   "seed_5": {
+    "clean": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0
+    },
+    "conflict_vision": {
+     "auroc": 0.11806397714716901,
+     "silent_failure_rate": 0.956989247311828,
+     "false_alarm_rate": 0.6691729323308271,
+     "abstain_rate": 0.0,
+     "aurc": 0.9183164114385439
+    },
+    "conflict_kin": {
+     "auroc": 0.9177783167596412,
+     "silent_failure_rate": 0.23655913978494625,
+     "false_alarm_rate": 0.045112781954887216,
+     "abstain_rate": 0.0,
+     "aurc": 0.16935273941826934
+    },
+    "blackout": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0035842293906810036,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 5.891224432085964e-06
+    },
+    "calib_3deg_push": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0
+    },
+    "vision:freeze@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.9774436090225563,
+     "abstain_rate": 0.0,
+     "aurc": 0.05884241866634764
+    },
+    "vision:noise@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.02867383512544803,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0008413729861593578
+    },
+    "kin:bias_drift@0.9": {
+     "auroc": 0.999973050906837,
+     "silent_failure_rate": 0.010752688172043012,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.00011925546403555305
+    }
+   }
+  },
+  "A: no gates (rule v1)": {
+   "seed_3": {
+    "clean": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.10922330097087378,
+     "aurc": 0.0
+    },
+    "conflict_vision": {
+     "auroc": 0.20664564637399951,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 1.0,
+     "aurc": 0.6102793215605117
+    },
+    "conflict_kin": {
+     "auroc": 0.8412159430835153,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 1.0,
+     "aurc": 0.352174766096035
+    },
+    "blackout": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 1.0,
+     "aurc": 0.011568249471397219
+    },
+    "calib_3deg_push": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.10436893203883495,
+     "aurc": 0.0
+    },
+    "vision:freeze@0.9": {
+     "auroc": 0.999973050906837,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.7524271844660194,
+     "aurc": 0.05838152022209552
+    },
+    "vision:noise@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.5485436893203883,
+     "aurc": 0.003597279088444838
+    },
+    "kin:bias_drift@0.9": {
+     "auroc": 0.999865254534185,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.23786407766990292,
+     "aurc": 0.00028922359367147924
+    }
+   },
+   "seed_4": {
+    "clean": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0970873786407767,
+     "aurc": 0.0
+    },
+    "conflict_vision": {
+     "auroc": 0.36766647802301455,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.9975728155339806,
+     "aurc": 0.4873357492178354
+    },
+    "conflict_kin": {
+     "auroc": 0.6830786644029427,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 1.0,
+     "aurc": 0.4735744520150661
+    },
+    "blackout": {
+     "auroc": 0.9998113563478589,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 1.0,
+     "aurc": 0.00848602290616095
+    },
+    "calib_3deg_push": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.08980582524271845,
+     "aurc": 0.0
+    },
+    "vision:freeze@0.9": {
+     "auroc": 0.9998922036273479,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.7160194174757282,
+     "aurc": 0.0563702020703607
+    },
+    "vision:noise@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0035842293906810036,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.5946601941747572,
+     "aurc": 0.004335767380719202
+    },
+    "kin:bias_drift@0.9": {
+     "auroc": 0.9996496617888808,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.28398058252427183,
+     "aurc": 0.0011252959225282447
+    }
+   },
+   "seed_5": {
+    "clean": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.09466019417475728,
+     "aurc": 0.0
+    },
+    "conflict_vision": {
+     "auroc": 0.6570458404074703,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 1.0,
+     "aurc": 0.3940647478175987
+    },
+    "conflict_kin": {
+     "auroc": 0.39404964022960626,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 1.0,
+     "aurc": 0.6235146162142228
+    },
+    "blackout": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 1.0,
+     "aurc": 0.05301973631316765
+    },
+    "calib_3deg_push": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.09223300970873786,
+     "aurc": 0.0
+    },
+    "vision:freeze@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.7985436893203883,
+     "aurc": 0.047510092337797585
+    },
+    "vision:noise@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.007168458781362007,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.5048543689320388,
+     "aurc": 0.00828551834784689
+    },
+    "kin:bias_drift@0.9": {
+     "auroc": 0.9999461018136739,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.23058252427184467,
+     "aurc": 0.0002339512290507424
+    }
+   }
+  },
+  "A: no gates (rule v2)": {
+   "seed_3": {
+    "blackout": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0035842293906810036,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.011568249471397219
+    }
+   },
+   "seed_4": {
+    "blackout": {
+     "auroc": 0.9998113563478589,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.007518796992481203,
+     "abstain_rate": 0.0,
+     "aurc": 0.00848602290616095
+    }
+   },
+   "seed_5": {
+    "blackout": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.017921146953405017,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.05301973631316765
+    }
+   }
+  },
+  "B: no consistency (rule v1)": {
+   "seed_3": {
+    "clean": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.11407766990291263,
+     "aurc": 0.0
+    },
+    "conflict_vision": {
+     "auroc": 0.357695313552699,
+     "silent_failure_rate": 0.48028673835125446,
+     "false_alarm_rate": 0.5639097744360902,
+     "abstain_rate": 0.2087378640776699,
+     "aurc": 0.6661057659064636
+    },
+    "conflict_kin": {
+     "auroc": 0.7207265475516749,
+     "silent_failure_rate": 0.08243727598566308,
+     "false_alarm_rate": 0.24812030075187969,
+     "abstain_rate": 0.26941747572815533,
+     "aurc": 0.17474931713790368
+    },
+    "blackout": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.9975728155339806,
+     "aurc": 0.0
+    },
+    "calib_3deg_push": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.11407766990291263,
+     "aurc": 0.0
+    },
+    "vision:freeze@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.12030075187969924,
+     "abstain_rate": 0.8058252427184466,
+     "aurc": 0.23387270967693097
+    },
+    "vision:noise@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.03942652329749104,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.1796116504854369,
+     "aurc": 0.0536486541371376
+    },
+    "kin:bias_drift@0.9": {
+     "auroc": 0.999973050906837,
+     "silent_failure_rate": 0.0035842293906810036,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.5169902912621359,
+     "aurc": 0.0028940660949280956
+    }
+   },
+   "seed_4": {
+    "clean": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.11650485436893204,
+     "aurc": 0.0
+    },
+    "conflict_vision": {
+     "auroc": 0.35966259735359907,
+     "silent_failure_rate": 0.4838709677419355,
+     "false_alarm_rate": 0.6842105263157895,
+     "abstain_rate": 0.1407766990291262,
+     "aurc": 0.6505584737968043
+    },
+    "conflict_kin": {
+     "auroc": 0.6966071091707764,
+     "silent_failure_rate": 0.08602150537634409,
+     "false_alarm_rate": 0.3684210526315789,
+     "abstain_rate": 0.2087378640776699,
+     "aurc": 0.21540104214503358
+    },
+    "blackout": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.8713592233009708,
+     "aurc": 0.00337953807340226
+    },
+    "calib_3deg_push": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.11650485436893204,
+     "aurc": 0.0
+    },
+    "vision:freeze@0.9": {
+     "auroc": 0.999973050906837,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.2706766917293233,
+     "abstain_rate": 0.6407766990291263,
+     "aurc": 0.24779234446096127
+    },
+    "vision:noise@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.02867383512544803,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.3422330097087379,
+     "aurc": 0.03021111614236649
+    },
+    "kin:bias_drift@0.9": {
+     "auroc": 0.999919152720511,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.2621359223300971,
+     "aurc": 1.1796782743568731e-05
+    }
+   },
+   "seed_5": {
+    "clean": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.1262135922330097,
+     "aurc": 0.0
+    },
+    "conflict_vision": {
+     "auroc": 0.3085132185301965,
+     "silent_failure_rate": 0.6200716845878136,
+     "false_alarm_rate": 0.40601503759398494,
+     "abstain_rate": 0.11893203883495146,
+     "aurc": 0.6133466059318219
+    },
+    "conflict_kin": {
+     "auroc": 0.7523647829250545,
+     "silent_failure_rate": 0.46953405017921146,
+     "false_alarm_rate": 0.21052631578947367,
+     "abstain_rate": 0.12864077669902912,
+     "aurc": 0.4648641479775717
+    },
+    "blackout": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.007168458781362007,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.34951456310679613,
+     "aurc": 0.006548961720606232
+    },
+    "calib_3deg_push": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.12378640776699029,
+     "aurc": 0.0
+    },
+    "vision:freeze@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.08270676691729323,
+     "abstain_rate": 0.9150485436893204,
+     "aurc": 0.3258286847329978
+    },
+    "vision:noise@0.9": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.043010752688172046,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0825242718446602,
+     "aurc": 0.02641421374289653
+    },
+    "kin:bias_drift@0.9": {
+     "auroc": 0.999784407254696,
+     "silent_failure_rate": 0.010752688172043012,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.055825242718446605,
+     "aurc": 0.01641583379450119
+    }
+   }
+  },
+  "B: no consistency (rule v2)": {
+   "seed_3": {
+    "blackout": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.0
+    }
+   },
+   "seed_4": {
+    "blackout": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.0,
+     "false_alarm_rate": 0.007518796992481203,
+     "abstain_rate": 0.0,
+     "aurc": 0.00337953807340226
+    }
+   },
+   "seed_5": {
+    "blackout": {
+     "auroc": 1.0,
+     "silent_failure_rate": 0.007168458781362007,
+     "false_alarm_rate": 0.0,
+     "abstain_rate": 0.0,
+     "aurc": 0.006548961720606232
+    }
+   }
+  }
+ },
+ "info": {
+  "C_seed_3": {
+   "tau_p": 0.3466142416000366
+  },
+  "C_seed_4": {
+   "tau_p": 0.5429184436798096
+  },
+  "C_seed_5": {
+   "tau_p": 0.35473138093948364
+  },
+  "no_gate_seed_3": {
+   "best_epoch": 3,
+   "val_auroc": 0.9998896521283346,
+   "train_s": 17.9,
+   "params": 423372,
+   "tau_p": 0.5,
+   "tau_u": 0.9162044467882196
+  },
+  "no_gate_seed_4": {
+   "best_epoch": 2,
+   "val_auroc": 1.0,
+   "train_s": 16.5,
+   "params": 423372,
+   "tau_p": 0.20984357595443726,
+   "tau_u": 0.9391379093867247
+  },
+  "no_gate_seed_5": {
+   "best_epoch": 5,
+   "val_auroc": 0.9999448260641672,
+   "train_s": 19.6,
+   "params": 423372,
+   "tau_p": 0.5,
+   "tau_u": 0.9078201928364218
+  },
+  "no_consistency_seed_3": {
+   "best_epoch": 11,
+   "val_auroc": 0.9998620651604182,
+   "train_s": 27.0,
+   "params": 423372,
+   "params_used": 357324,
+   "tau_p": 0.5,
+   "tau_u": 0.16516868770122528
+  },
+  "no_consistency_seed_4": {
+   "best_epoch": 7,
+   "val_auroc": 0.9999448260641672,
+   "train_s": 22.4,
+   "params": 423372,
+   "params_used": 357324,
+   "tau_p": 0.5,
+   "tau_u": 0.21454817056655884
+  },
+  "no_consistency_seed_5": {
+   "best_epoch": 2,
+   "val_auroc": 0.9998620651604182,
+   "train_s": 14.4,
+   "params": 423372,
+   "params_used": 357324,
+   "tau_p": 0.5,
+   "tau_u": 0.41482439637184143
+  },
+  "runtime_s": 208.0
+ },
+ "conditions": [
+  "clean",
+  "conflict_vision",
+  "conflict_kin",
+  "blackout",
+  "calib_3deg_push",
+  "vision:freeze@0.9",
+  "vision:noise@0.9",
+  "kin:bias_drift@0.9"
+ ],
+ "th_black": 0.5033516478538513
+}

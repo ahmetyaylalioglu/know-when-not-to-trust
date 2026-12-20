@@ -78,6 +78,7 @@ condition is run once.
 | Decision rule v2 | `python scripts\decision_v2.py --stage val` then `--stage test` | `results/decisive_final/decision_v2_*.json` |
 | Mass data | `bash scripts/gen_mass.sh` and `python src\sim\replay_mass_induced.py` | `data/mass_x*/` |
 | Mass experiments | `python scripts\mass_experiments.py --part {shortcut,rejections,e1,e2}`; confound check `--part e1 --probe --within_type drop` | `results/mass/` |
+| Component ablation | `python scripts\train_baseline.py --kind {vision,kin} --seed {3,4,5}`, then `python scripts\ablation.py` | `results/ablation/`, `results/tables/ablation.*` |
 | Severity sweep (kin noise train-seen, others held out) | `python scripts\cache_embeddings.py data\day2 data\day2_obstructed --corrupt {occlusion,noise,blur} --severity {0.1,0.5,0.9} --split test --cams both --out data\emb\sweep\dinov2s`, then `python scripts\sweep.py` | `results/sweep/`, `results/figures/degradation_*.png` |
 | VLM judge (zero-shot Qwen2.5-VL-3B, local) | `python scripts\vlm_judge.py` (model weights in the local Hugging Face cache) | `results/vlm/results.json`, `results/tables/vlm_judge.*` |
 | Resources | `python scripts\resources.py` | `results/resources.json`, `results/tables/resources.*` |

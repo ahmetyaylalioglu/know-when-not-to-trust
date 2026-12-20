@@ -1,0 +1,61 @@
+{'train': 1327, 'val': 410, 'test': 412} preload 13 s
+epoch  0 loss 0.2990 val AUROC 0.9990
+epoch  1 loss 0.0342 val AUROC 0.9999
+epoch  2 loss 0.0243 val AUROC 1.0000
+epoch  3 loss 0.0092 val AUROC 1.0000
+epoch  4 loss 0.0038 val AUROC 0.9999
+epoch  5 loss 0.0009 val AUROC 1.0000
+epoch  6 loss 0.0044 val AUROC 0.9999
+epoch  7 loss 0.0316 val AUROC 0.9992
+epoch  8 loss 0.0117 val AUROC 1.0000
+epoch  9 loss 0.0025 val AUROC 1.0000
+epoch 10 loss 0.0024 val AUROC 1.0000
+epoch 11 loss 0.0003 val AUROC 1.0000
+{
+ "kind": "vision",
+ "seed": 4,
+ "prefix": 1.0,
+ "best_epoch": 3,
+ "val_auroc": 1.0,
+ "train_s": 5.6,
+ "params": 215681,
+ "test": {
+  "n": 412,
+  "auroc": 1.0,
+  "auprc": 1.0,
+  "f1": 1.0,
+  "threshold": 0.7214071154594421,
+  "silent_failure_rate": 0.0,
+  "false_alarm_rate": 0.0,
+  "abstain_rate": 0.0,
+  "aurc": 0.0
+ },
+ "test_per_type": {
+  "drop": {
+   "auroc": 1.0,
+   "silent": 0.0,
+   "n": 57
+  },
+  "jam": {
+   "auroc": 1.0,
+   "silent": 0.0,
+   "n": 29
+  },
+  "obstructed": {
+   "auroc": 1.0,
+   "silent": 0.0,
+   "n": 90
+  },
+  "partial": {
+   "auroc": 1.0,
+   "silent": 0.0,
+   "n": 49
+  },
+  "slip": {
+   "auroc": 1.0,
+   "silent": 0.0,
+   "n": 54
+  }
+ },
+ "prefix_mode": "push"
+}

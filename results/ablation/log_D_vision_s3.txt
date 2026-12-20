@@ -1,0 +1,63 @@
+{'train': 1327, 'val': 410, 'test': 412} preload 19 s
+epoch  0 loss 0.3524 val AUROC 0.9969
+epoch  1 loss 0.1287 val AUROC 0.9986
+epoch  2 loss 0.0286 val AUROC 0.9998
+epoch  3 loss 0.0395 val AUROC 0.9998
+epoch  4 loss 0.0112 val AUROC 0.9999
+epoch  5 loss 0.0030 val AUROC 1.0000
+epoch  6 loss 0.0016 val AUROC 1.0000
+epoch  7 loss 0.0041 val AUROC 0.9999
+epoch  8 loss 0.0007 val AUROC 0.9999
+epoch  9 loss 0.0004 val AUROC 0.9999
+epoch 10 loss 0.0002 val AUROC 0.9999
+epoch 11 loss 0.0001 val AUROC 0.9999
+epoch 12 loss 0.0001 val AUROC 0.9999
+epoch 13 loss 0.0001 val AUROC 0.9999
+{
+ "kind": "vision",
+ "seed": 3,
+ "prefix": 1.0,
+ "best_epoch": 5,
+ "val_auroc": 0.9999724130320836,
+ "train_s": 11.2,
+ "params": 215681,
+ "test": {
+  "n": 412,
+  "auroc": 1.0,
+  "auprc": 0.9999999999999999,
+  "f1": 0.998211091234347,
+  "threshold": 0.08896727859973907,
+  "silent_failure_rate": 0.0,
+  "false_alarm_rate": 0.007518796992481203,
+  "abstain_rate": 0.0,
+  "aurc": 1.1796782743568731e-05
+ },
+ "test_per_type": {
+  "drop": {
+   "auroc": 1.0,
+   "silent": 0.0,
+   "n": 57
+  },
+  "jam": {
+   "auroc": 1.0,
+   "silent": 0.0,
+   "n": 29
+  },
+  "obstructed": {
+   "auroc": 1.0,
+   "silent": 0.0,
+   "n": 90
+  },
+  "partial": {
+   "auroc": 1.0,
+   "silent": 0.0,
+   "n": 49
+  },
+  "slip": {
+   "auroc": 1.0,
+   "silent": 0.0,
+   "n": 54
+  }
+ },
+ "prefix_mode": "push"
+}

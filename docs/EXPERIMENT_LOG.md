@@ -174,3 +174,34 @@ every type (mean 0.33 for nominal and for every failure type), so the validation
 false alarm 0.97, silent failure 0.015. A general-purpose 3B model does not tell success from failure in these
 128×128 frames without task training; the trained vision-only baseline reaches AUROC 1.000 on the same frames.
 Runtime about 2 s per episode on the laptop GPU (240 episodes in 454 s). Larger VLMs or fine-tuning were not tried.
+
+## 20 Dec 2026 — component ablation (frozen protocol, seeds 3–5)
+`scripts/ablation.py` reuses the frozen `scripts/decisive.py` data, augmentation, epochs, early stopping and
+validation-only thresholds; each test condition run once. The frozen full models, reloaded, reproduce
+`results/decisive_final/` and `results/sweep/` exactly (largest difference 0). Variants: **A** no gates
+(g_v = g_k = 1, z = z_v + z_k; retrained); **B** no cross-modal consistency (residual fixed at 0, so no consistency
+loss; abstains on the corrupted head only, tau_u = 90 % quantile on clean validation; retrained); **C** the frozen
+full model with abstention disabled (failure head, max-F1 threshold on the validation mixture); **D** vision-only and
+kin-only (`scripts/train_baseline.py`, full episode, clean only). Mean ± sd in `results/tables/ablation.*`.
+
+- **Consistency is the component that carries the conflict result.** Without it (B) a swapped vision stream gives
+  silent failure 0.53 ± 0.07 and false alarm 0.55 ± 0.11 at abstention 0.16; the full model abstains on all of them.
+  Under a swapped kinesthetic stream B: silent 0.21, false alarm 0.28, abstention 0.20. With a frozen camera (0.9) B
+  raises false alarms (0.16) and its AURC grows from 0.04 to 0.27; under strong vision noise its silent failure is
+  0.037 (full model 0.001).
+- **Abstention is what turns the scores into safe decisions (C).** The full model's failure head alone behaves like
+  Concat-Robust: conflict_vision silent 0.65 / false alarm 0.46, frozen camera false alarm 0.73 ± 0.37, vision noise
+  silent 0.041, bias drift silent 0.019. AUROC is unchanged by construction.
+- **The gates add little here (A).** Without gates the model is close to the full one on most conditions (conflict
+  abstention 1.00, blackout abstention 1.00 under v1, bias drift silent 0.000 / abstention 0.25); clean abstention is
+  slightly higher (0.10 vs 0.07) and frozen-camera abstention lower (0.76 vs 0.92), both without errors. The gate is kept in the model, but the
+  report does not credit it with the robustness results.
+- **Blackout:** rule v2 removes the abstention for every variant (A, B, full) with silent failure ≤ 0.007; v2 differs
+  from v1 only under blackout among these conditions.
+- **Unimodal (D, clean):** vision-only AUROC 1.000, silent 0.001, false alarm 0.003; kin-only AUROC 0.999, silent
+  0.010, false alarm 0.015. Either modality alone suffices on clean data; the multimodal design matters under
+  corrupted or conflicting inputs.
+
+Variant B keeps the unused predictor weights (357 k of its 423 k parameters are used); A keeps the unused gate MLPs.
+Runtime on the laptop GPU: D about 4 min for six runs (mostly data loading), A + B + C + references 208 s; about
+8 min in total.
