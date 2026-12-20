@@ -17,6 +17,8 @@ package metadata installed in the project's `.venv` (20 Dec 2026); ⚠ marks wha
 | NumPy, SciPy, pandas, h5py | 2.2.6, 1.15.3, 2.3.3, 3.16.0 | Arrays, statistics, tables, HDF5 storage | BSD | checked |
 | Gymnasium | 0.29.1 | Environment API | MIT | checked |
 | Pillow, imageio, OpenCV, Matplotlib | 12.3.0, 2.38.0, 5.1.0, 3.10.9 | Images, videos, plots | MIT-CMU, BSD-2, Apache-2.0, Matplotlib (PSF-style) | checked |
+| imageio-ffmpeg | 0.8.2 | MP4 encoding of the demo clips (bundled FFmpeg binary, LGPL/GPL build, used as an external program) | BSD-2-Clause (wrapper) | checked |
+| git-filter-repo | 2.47.0 | Repository maintenance only (public branch); not part of the code | MIT | checked |
 | Franka Emika Panda kinematic parameters | — | Numpy forward kinematics (`src/data/kinematics.py`) | Published modified-DH parameters from Franka's robot documentation (facts, no code copied) | source cited in the file |
 | VLM judge (Qwen2.5-VL) | — | Planned zero-shot baseline | Qwen licence per model size | ⚠ not used yet |
 
