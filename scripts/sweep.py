@@ -7,7 +7,9 @@ fixed rng, uniform in [0.2, 0.8) of the episode unless stated):
   kin freeze         wrist F/T stuck from onset 0.74 / 0.50 / 0.26
   kin bias_drift / noise            severities 0.1 / 0.5 / 0.9
   kin desync         kinesthetic stream lags the cameras by k = 2 / 5 / 10 steps
-Train-seen in principle: vision noise / blur (not used in training: their caches were not ready), kin noise.
+Train-seen status: kin noise is the training generator (not held out); vision noise / blur are listed train-seen but
+were never used in training (caches not ready), so effectively held out; the rest are held out. --from_results rebuilds
+the tables and figures from results/sweep/results.json without evaluating.
 Metrics per model and condition: AUROC, silent-failure, false-alarm and abstention rates, AURC, and ECE (15 bins) of
 P(fail) after temperature scaling fitted on the validation mixture (learned models). Proposed: rule v1 and rule v2.
 Reuses scripts/decisive.py (frozen) and scripts/decision_v2.py's missing-modality logic.
@@ -15,6 +17,55 @@ Writes results/sweep/results.json, results/tables/sweep.{csv,tex}, results/figur
 import json, os, sys, csv
 import numpy as np
 SEEDS = [3, 4, 5]; RUN = "results/decisive_final"; SEV = (0.1, 0.5, 0.9)
+# Train-seen status of each sweep corruption (src/data/corruption_split.py and the train_seen_used list recorded in
+# results/decisive_final/results.json): kin noise uses the same generator as training (severity uniform in [0, 1]
+# there), so it is not held out; vision noise / blur are listed train-seen but were never used in training (their
+# corrupted-variant caches were not ready), so they are effectively held out for these models.
+STATUS = {"vision:freeze": "held-out", "vision:occlusion": "held-out", "vision:noise": "effectively held-out (listed train-seen, never used)",
+          "vision:blur": "effectively held-out (listed train-seen, never used)", "kin:freeze": "held-out", "kin:bias_drift": "held-out",
+          "kin:desync": "held-out", "kin:noise": "train-seen", "clean": "-"}
+
+
+def write_outputs(R, conds):
+    """Tables and degradation figures from the results dict R; conds = list of (kind, severity) in table order."""
+    KEYS = ("auroc", "silent_failure_rate", "false_alarm_rate", "abstain_rate", "aurc", "ece")
+    rows = [("Corruption", "Status", "Severity", "Model") + KEYS]
+    for c in conds:
+        for mname in R:
+            runs = list(R[mname][f"{c[0]}@{c[1]:g}"].values())
+            rows.append((c[0], STATUS.get(c[0], "?"), f"{c[1]:g}", mname) + tuple(f"{np.nanmean([r[k] for r in runs]):.3f}" for k in KEYS))
+    os.makedirs("results/tables", exist_ok=True)
+    with open("results/tables/sweep.csv", "w", newline="", encoding="utf-8") as f: csv.writer(f).writerows(rows)
+    tex = ["\\begin{tabular}{llll" + "r" * len(KEYS) + "}", "\\toprule", " & ".join(h.replace("_", "\\_") for h in rows[0]) + " \\\\", "\\midrule"]
+    tex += [" & ".join(x.replace("_", "\\_") for x in r) + " \\\\" for r in rows[1:]] + ["\\bottomrule", "\\end{tabular}"]
+    open("results/tables/sweep.tex", "w", encoding="utf-8").write("\n".join(tex) + "\n")
+
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    os.makedirs("results/figures", exist_ok=True)
+    kinds = sorted({c[0] for c in conds if c[0] != "clean"})
+    for metric, lab in (("silent_failure_rate", "Silent-failure rate"), ("false_alarm_rate", "False-alarm rate"), ("abstain_rate", "Abstention rate")):
+        fig, axs = plt.subplots(2, 4, figsize=(16, 7), sharey=True)
+        for ax, k in zip(axs.flat, kinds):
+            for mname in R:
+                xs_, ys_, es_ = [0.0], [], []
+                base = [r[metric] for r in R[mname]["clean@0"].values()]; ys_.append(np.mean(base)); es_.append(np.std(base))
+                for s in SEV:
+                    key = f"{k}@{s:g}"
+                    if key in R[mname]:
+                        v = [r[metric] for r in R[mname][key].values()]; xs_.append(s); ys_.append(np.mean(v)); es_.append(np.std(v))
+                ax.errorbar(xs_, ys_, yerr=es_, marker="o", capsize=3, label=mname)
+            ax.set_title(k + (" (train-seen)" if STATUS.get(k) == "train-seen" else "")); ax.set_xlabel("severity (0 = clean)"); ax.set_xticks([0] + list(SEV)); ax.grid(alpha=0.3)
+        for ax in axs[:, 0]: ax.set_ylabel(lab)
+        for ax in axs.flat[len(kinds):]: ax.axis("off")
+        axs.flat[0].legend(fontsize=8); fig.suptitle(f"{lab} under the sweep corruptions (test split, mean ± sd over seeds 3–5; kin:noise is train-seen)"); fig.tight_layout()
+        fig.savefig(f"results/figures/degradation_{metric}.png", dpi=150); plt.close(fig)
+    return rows
+
+
+if "--from_results" in sys.argv:      # rebuild tables and figures from results/sweep/results.json, no evaluation
+    R = json.load(open("results/sweep/results.json", encoding="utf-8"))
+    conds = [(k.rsplit("@", 1)[0], float(k.rsplit("@", 1)[1])) for k in next(iter(R.values()))]
+    write_outputs(R, conds); sys.exit(0)
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "decisive.py"), encoding="utf-8").read()
 src = src[:src.index("PREV = json.load")]
 sys.argv = ["decisive.py", "--seeds", *map(str, SEEDS), "--out", RUN, "--reuse"]
@@ -121,35 +172,5 @@ for kind in ("concat_robust", "proposed"):
         print(kind, seed, "done", flush=True)
 os.makedirs("results/sweep", exist_ok=True); json.dump(R, open("results/sweep/results.json", "w"), indent=1)
 
-KEYS = ("auroc", "silent_failure_rate", "false_alarm_rate", "abstain_rate", "aurc", "ece")
-rows = [("Corruption", "Severity", "Model") + KEYS]
-for c in C:
-    for mname in R:
-        runs = list(R[mname][f"{c[0]}@{c[1]:g}"].values())
-        rows.append((c[0], f"{c[1]:g}", mname) + tuple(f"{np.nanmean([r[k] for r in runs]):.3f}" for k in KEYS))
-os.makedirs("results/tables", exist_ok=True)
-with open("results/tables/sweep.csv", "w", newline="", encoding="utf-8") as f: csv.writer(f).writerows(rows)
-tex = ["\\begin{tabular}{lll" + "r" * len(KEYS) + "}", "\\toprule", " & ".join(h.replace("_", "\\_") for h in rows[0]) + " \\\\", "\\midrule"]
-tex += [" & ".join(x.replace("_", "\\_") for x in r) + " \\\\" for r in rows[1:]] + ["\\bottomrule", "\\end{tabular}"]
-open("results/tables/sweep.tex", "w", encoding="utf-8").write("\n".join(tex) + "\n")
-
-import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-os.makedirs("results/figures", exist_ok=True)
-kinds = sorted({c[0] for c in C if c[0] != "clean"})
-for metric, lab in (("silent_failure_rate", "Silent-failure rate"), ("false_alarm_rate", "False-alarm rate"), ("abstain_rate", "Abstention rate")):
-    fig, axs = plt.subplots(2, 4, figsize=(16, 7), sharey=True)
-    for ax, k in zip(axs.flat, kinds):
-        for mname in R:
-            xs_, ys_, es_ = [0.0], [], []
-            base = [r[metric] for r in R[mname]["clean@0"].values()]; ys_.append(np.mean(base)); es_.append(np.std(base))
-            for s in SEV:
-                key = f"{k}@{s:g}"
-                if key in R[mname]:
-                    v = [r[metric] for r in R[mname][key].values()]; xs_.append(s); ys_.append(np.mean(v)); es_.append(np.std(v))
-            ax.errorbar(xs_, ys_, yerr=es_, marker="o", capsize=3, label=mname)
-        ax.set_title(k); ax.set_xlabel("severity (0 = clean)"); ax.set_xticks([0] + list(SEV)); ax.grid(alpha=0.3)
-    for ax in axs[:, 0]: ax.set_ylabel(lab)
-    for ax in axs.flat[len(kinds):]: ax.axis("off")
-    axs.flat[0].legend(fontsize=8); fig.suptitle(f"{lab} under held-out corruptions (test split, mean ± sd over seeds 3–5)"); fig.tight_layout()
-    fig.savefig(f"results/figures/degradation_{metric}.png", dpi=150); plt.close(fig)
+rows = write_outputs(R, list(C))
 print("\n".join(",".join(r) for r in rows[:40]))

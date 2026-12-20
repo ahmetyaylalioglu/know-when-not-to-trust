@@ -57,6 +57,10 @@ these windows measure when a failure happens; replaced by push-stroke windows.
 
 Proposed model (reliability gate, cross-modal consistency, failure / type / corrupted heads, abstention) vs
 Concat-Robust (same augmentation: modality dropout p = 0.3, train-seen corruptions p = 0.3) vs Rule+Health.
+Train-seen corruptions actually used (recorded as `train_seen_used` in `results/decisive_final/results.json`):
+kinesthetic dropout, kinesthetic noise, F/T spikes and vision blackout; onset uniform in [0, 0.8) of the episode,
+severity uniform in [0, 1]. Vision noise / blur are listed train-seen in `src/data/corruption_split.py` but were not
+used: their corrupted-variant caches were not ready (DECISIONS.md, 2026-12-20).
 
 **Rule+Health.** Health checks (missing, F/T flatline, spikes, bias, black frame, frozen and noisy embeddings), then a
 task check: guard stop, plan-based stroke ratio, and a peg-held check from the gripper drive torque. Without the
@@ -141,7 +145,7 @@ visual evidence after the blackout; 24 episodes in one or two seeds). Proposed r
 in one seed. The proposed model's clean UNRELIABLE flags fall mostly on partial and obstructed episodes, where vision
 and force disagree most.
 
-## 20 Dec 2026 — held-out severity sweep and resources
+## 20 Dec 2026 — severity sweep and resources
 Frozen models, test run once; vision freeze / occlusion / noise / blur and kinesthetic freeze / bias drift / noise /
 desync (k = 2 / 5 / 10) at severities 0.1 / 0.5 / 0.9 (`results/tables/sweep.csv`, `results/figures/`). The proposed
 model has no false alarms and silent failure ≤ 0.001 everywhere, at the price of coverage: abstention 74–92 % with a
@@ -150,6 +154,13 @@ Concat-Robust never abstains; its errors are false alarms with a frozen camera (
 vision noise (≤ 0.053) and strong bias drift (0.026). Rule+Health abstains on every frozen F/T stream and at desync
 k = 10, and loses accuracy under bias drift and kinesthetic noise. Not tuned on these results (held out); recognising a
 frozen or noisy stream and deciding from the other one is future work.
+
+Train-seen status of the sweep corruptions (column `Status` in `results/tables/sweep.*`): kinesthetic noise is the
+same generator as in training (severity uniform in [0, 1] there, 0.1 / 0.5 / 0.9 here), so it is **not held out**; the
+high abstention under strong kinesthetic noise is the corrupted head recognising a corruption it was trained on. Vision
+noise / blur are defined as train-seen but were never used in training, so for these models they are **effectively
+held out**. Vision freeze / occlusion and kinesthetic freeze / bias drift / desync are held out by design
+(`HeldOutLeak` blocks them in train and validation). The table numbers are unchanged; only the label was added.
 
 Resources (batch 1, one episode per decision): proposed model 423 k trainable parameters, 14 ms CPU / 12 ms GPU per
 decision; Concat-Robust 338 k, 11 / 4.7 ms; Rule+Health 0.5 ms CPU. The frozen DINOv2-S encoder dominates online cost:
