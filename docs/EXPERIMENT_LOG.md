@@ -105,7 +105,9 @@ re-run above replaces them as main results.
 | concat | 0.754 | 0.977 | 1.000 |
 
 Drop and slip are visible before the push. A jam shows in the F/T in the first quarter of the push (0.99) long before
-vision (0.57). Obstructed and partial need half the stroke. Concat adds nothing over kinesthetic.
+vision (0.57). Obstructed and partial need half the stroke. Concat adds nothing over kinesthetic. At 25 % the validation-chosen
+thresholds flag almost every episode (false alarm 0.99–1.00); at 50 % kinesthetic and concat reach false alarm
+0.03–0.04 with silent failure 0.07, vision 0.37 and 0.13.
 
 ## 20 Dec 2026 — unseen physical variation (peg mass)
 

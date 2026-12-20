@@ -1,0 +1,16 @@
+% Push-stroke prefix windows, clean inputs, seeds 3-5
+\begin{tabular}{lrrrr}
+\toprule
+Model & Window (\% of push) & AUROC & Silent failure & False alarm \\
+\midrule
+vision-only & 25 & 0.704 $\pm$ 0.015 & 0.005 $\pm$ 0.004 & 0.990 $\pm$ 0.004 \\
+vision-only & 50 & 0.878 $\pm$ 0.006 & 0.130 $\pm$ 0.022 & 0.368 $\pm$ 0.018 \\
+vision-only & 75 & 1.000 $\pm$ 0.000 & 0.002 $\pm$ 0.002 & 0.005 $\pm$ 0.007 \\
+kinesthetic-only & 25 & 0.748 $\pm$ 0.004 & 0.002 $\pm$ 0.003 & 0.995 $\pm$ 0.007 \\
+kinesthetic-only & 50 & 0.976 $\pm$ 0.001 & 0.066 $\pm$ 0.003 & 0.028 $\pm$ 0.009 \\
+kinesthetic-only & 75 & 1.000 $\pm$ 0.000 & 0.000 $\pm$ 0.000 & 0.008 $\pm$ 0.006 \\
+concat & 25 & 0.754 $\pm$ 0.000 & 0.002 $\pm$ 0.003 & 0.997 $\pm$ 0.004 \\
+concat & 50 & 0.977 $\pm$ 0.003 & 0.067 $\pm$ 0.009 & 0.038 $\pm$ 0.037 \\
+concat & 75 & 1.000 $\pm$ 0.000 & 0.007 $\pm$ 0.000 & 0.000 $\pm$ 0.000 \\
+\bottomrule
+\end{tabular}

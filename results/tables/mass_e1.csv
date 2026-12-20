@@ -1,0 +1,4 @@
+Input,Accuracy,Balanced accuracy
+vision,0.425 ± 0.018,0.406 ± 0.020
+kin,0.895 ± 0.014,0.867 ± 0.020
+concat,0.846 ± 0.028,0.803 ± 0.032
