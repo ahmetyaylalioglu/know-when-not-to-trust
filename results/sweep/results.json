@@ -1,0 +1,3460 @@
+{
+ "Rule+Health": {
+  "vision:freeze@0.1": {
+   "all": {
+    "n": 412,
+    "auroc": 0.9457784245560137,
+    "auprc": 0.9316648315829749,
+    "f1": 0.9858657243816255,
+    "threshold": 0.20391287491420207,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.06015037593984962,
+    "abstain_rate": 0.0,
+    "aurc": 0.0316952759454166,
+    "ece": NaN,
+    "temperature": null
+   }
+  },
+  "vision:occlusion@0.1": {
+   "all": {
+    "n": 412,
+    "auroc": 0.9457784245560137,
+    "auprc": 0.9316648315829749,
+    "f1": 0.9858657243816255,
+    "threshold": 0.20391287491420207,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.06015037593984962,
+    "abstain_rate": 0.0,
+    "aurc": 0.0316952759454166,
+    "ece": NaN,
+    "temperature": null
+   }
+  },
+  "vision:noise@0.1": {
+   "all": {
+    "n": 412,
+    "auroc": 0.9457784245560137,
+    "auprc": 0.9316648315829749,
+    "f1": 0.9858657243816255,
+    "threshold": 0.20391287491420207,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.03007518796992481,
+    "abstain_rate": 0.441747572815534,
+    "aurc": 0.0316952759454166,
+    "ece": NaN,
+    "temperature": null
+   }
+  },
+  "vision:blur@0.1": {
+   "all": {
+    "n": 412,
+    "auroc": 0.9457784245560137,
+    "auprc": 0.9316648315829749,
+    "f1": 0.9858657243816255,
+    "threshold": 0.20391287491420207,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.06015037593984962,
+    "abstain_rate": 0.014563106796116505,
+    "aurc": 0.0316952759454166,
+    "ece": NaN,
+    "temperature": null
+   }
+  },
+  "kin:freeze@0.1": {
+   "all": {
+    "n": 412,
+    "auroc": 0.5,
+    "auprc": 0.6771844660194175,
+    "f1": 0.8075253256150506,
+    "threshold": 0.20391287491420207,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 1.0,
+    "aurc": 0.34123590971364925,
+    "ece": NaN,
+    "temperature": null
+   }
+  },
+  "kin:bias_drift@0.1": {
+   "all": {
+    "n": 412,
+    "auroc": 0.9068100358422939,
+    "auprc": 0.8926523376275186,
+    "f1": 0.9755244755244755,
+    "threshold": 0.20391287491420207,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.10526315789473684,
+    "abstain_rate": 0.0,
+    "aurc": 0.08162887777842037,
+    "ece": NaN,
+    "temperature": null
+   }
+  },
+  "kin:noise@0.1": {
+   "all": {
+    "n": 412,
+    "auroc": 0.965087449807314,
+    "auprc": 0.9553799774972893,
+    "f1": 0.983957219251337,
+    "threshold": 0.20391287491420207,
+    "silent_failure_rate": 0.010752688172043012,
+    "false_alarm_rate": 0.045112781954887216,
+    "abstain_rate": 0.0,
+    "aurc": 0.024234225025898563,
+    "ece": NaN,
+    "temperature": null
+   }
+  },
+  "kin:desync@0.1": {
+   "all": {
+    "n": 412,
+    "auroc": 0.9390007276255155,
+    "auprc": 0.9239549887822547,
+    "f1": 0.9841269841269841,
+    "threshold": 0.20391287491420207,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.06766917293233082,
+    "abstain_rate": 0.0,
+    "aurc": 0.05060955614415703,
+    "ece": NaN,
+    "temperature": null
+   }
+  },
+  "vision:freeze@0.5": {
+   "all": {
+    "n": 412,
+    "auroc": 0.9457784245560137,
+    "auprc": 0.9316648315829749,
+    "f1": 0.9858657243816255,
+    "threshold": 0.20391287491420207,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.06015037593984962,
+    "abstain_rate": 0.0,
+    "aurc": 0.0316952759454166,
+    "ece": NaN,
+    "temperature": null
+   }
+  },
+  "vision:occlusion@0.5": {
+   "all": {
+    "n": 412,
+    "auroc": 0.9457784245560137,
+    "auprc": 0.9316648315829749,
+    "f1": 0.9858657243816255,
+    "threshold": 0.20391287491420207,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.06015037593984962,
+    "abstain_rate": 0.0024271844660194173,
+    "aurc": 0.0316952759454166,
+    "ece": NaN,
+    "temperature": null
+   }
+  },
+  "vision:noise@0.5": {
+   "all": {
+    "n": 412,
+    "auroc": 0.9457784245560137,
+    "auprc": 0.9316648315829749,
+    "f1": 0.9858657243816255,
+    "threshold": 0.20391287491420207,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.007518796992481203,
+    "abstain_rate": 0.7718446601941747,
+    "aurc": 0.0316952759454166,
+    "ece": NaN,
+    "temperature": null
+   }
+  },
+  "vision:blur@0.5": {
+   "all": {
+    "n": 412,
+    "auroc": 0.9457784245560137,
+    "auprc": 0.9316648315829749,
+    "f1": 0.9858657243816255,
+    "threshold": 0.20391287491420207,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.06015037593984962,
+    "abstain_rate": 0.019417475728155338,
+    "aurc": 0.0316952759454166,
+    "ece": NaN,
+    "temperature": null
+   }
+  },
+  "kin:freeze@0.5": {
+   "all": {
+    "n": 412,
+    "auroc": 0.5,
+    "auprc": 0.6771844660194175,
+    "f1": 0.8075253256150506,
+    "threshold": 0.20391287491420207,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 1.0,
+    "aurc": 0.34123590971364925,
+    "ece": NaN,
+    "temperature": null
+   }
+  },
+  "kin:bias_drift@0.5": {
+   "all": {
+    "n": 412,
+    "auroc": 0.8755760368663594,
+    "auprc": 0.8655947325738008,
+    "f1": 0.9670710571923743,
+    "threshold": 0.20391287491420207,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.14285714285714285,
+    "abstain_rate": 0.0,
+    "aurc": 0.08955651784098431,
+    "ece": NaN,
+    "temperature": null
+   }
+  },
+  "kin:noise@0.5": {
+   "all": {
+    "n": 412,
+    "auroc": 0.9910798501630419,
+    "auprc": 0.995960528629104,
+    "f1": 0.962432915921288,
+    "threshold": 0.20391287491420207,
+    "silent_failure_rate": 0.035842293906810034,
+    "false_alarm_rate": 0.08270676691729323,
+    "abstain_rate": 0.0,
+    "aurc": 0.02522925262968514,
+    "ece": NaN,
+    "temperature": null
+   }
+  },
+  "kin:desync@0.5": {
+   "all": {
+    "n": 412,
+    "auroc": 0.8934971838197645,
+    "auprc": 0.879546626524907,
+    "f1": 0.9721254355400697,
+    "threshold": 0.20391287491420207,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.12030075187969924,
+    "abstain_rate": 0.009708737864077669,
+    "aurc": 0.09940362414158758,
+    "ece": NaN,
+    "temperature": null
+   }
+  },
+  "vision:freeze@0.9": {
+   "all": {
+    "n": 412,
+    "auroc": 0.9457784245560137,
+    "auprc": 0.9316648315829749,
+    "f1": 0.9858657243816255,
+    "threshold": 0.20391287491420207,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.06015037593984962,
+    "abstain_rate": 0.0,
+    "aurc": 0.0316952759454166,
+    "ece": NaN,
+    "temperature": null
+   }
+  },
+  "vision:occlusion@0.9": {
+   "all": {
+    "n": 412,
+    "auroc": 0.9457784245560137,
+    "auprc": 0.9316648315829749,
+    "f1": 0.9858657243816255,
+    "threshold": 0.20391287491420207,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.06015037593984962,
+    "abstain_rate": 0.0024271844660194173,
+    "aurc": 0.0316952759454166,
+    "ece": NaN,
+    "temperature": null
+   }
+  },
+  "vision:noise@0.9": {
+   "all": {
+    "n": 412,
+    "auroc": 0.9457784245560137,
+    "auprc": 0.9316648315829749,
+    "f1": 0.9858657243816255,
+    "threshold": 0.20391287491420207,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.022556390977443608,
+    "abstain_rate": 0.6820388349514563,
+    "aurc": 0.0316952759454166,
+    "ece": NaN,
+    "temperature": null
+   }
+  },
+  "vision:blur@0.9": {
+   "all": {
+    "n": 412,
+    "auroc": 0.9457784245560137,
+    "auprc": 0.9316648315829749,
+    "f1": 0.9858657243816255,
+    "threshold": 0.20391287491420207,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.06015037593984962,
+    "abstain_rate": 0.021844660194174758,
+    "aurc": 0.0316952759454166,
+    "ece": NaN,
+    "temperature": null
+   }
+  },
+  "kin:freeze@0.9": {
+   "all": {
+    "n": 412,
+    "auroc": 0.5,
+    "auprc": 0.6771844660194175,
+    "f1": 0.8075253256150506,
+    "threshold": 0.20391287491420207,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 1.0,
+    "aurc": 0.34123590971364925,
+    "ece": NaN,
+    "temperature": null
+   }
+  },
+  "kin:bias_drift@0.9": {
+   "all": {
+    "n": 412,
+    "auroc": 0.8833373756973077,
+    "auprc": 0.8743993422217076,
+    "f1": 0.96875,
+    "threshold": 0.20391287491420207,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.13533834586466165,
+    "abstain_rate": 0.0,
+    "aurc": 0.08665266881787621,
+    "ece": NaN,
+    "temperature": null
+   }
+  },
+  "kin:noise@0.9": {
+   "all": {
+    "n": 412,
+    "auroc": 0.9626755059692242,
+    "auprc": 0.9825252716005789,
+    "f1": 0.9309090909090909,
+    "threshold": 0.20391287491420207,
+    "silent_failure_rate": 0.08243727598566308,
+    "false_alarm_rate": 0.11278195488721804,
+    "abstain_rate": 0.0,
+    "aurc": 0.09508717591040103,
+    "ece": NaN,
+    "temperature": null
+   }
+  },
+  "kin:desync@0.9": {
+   "all": {
+    "n": 412,
+    "auroc": 0.44373029347562454,
+    "auprc": 0.6306144809095061,
+    "f1": 0.8493150684931506,
+    "threshold": 0.20391287491420207,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 1.0,
+    "aurc": 0.3683470454987116,
+    "ece": NaN,
+    "temperature": null
+   }
+  },
+  "clean@0": {
+   "all": {
+    "n": 412,
+    "auroc": 0.9457784245560137,
+    "auprc": 0.9316648315829749,
+    "f1": 0.9858657243816255,
+    "threshold": 0.20391287491420207,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.06015037593984962,
+    "abstain_rate": 0.0,
+    "aurc": 0.0316952759454166,
+    "ece": NaN,
+    "temperature": null
+   }
+  }
+ },
+ "Concat-Robust": {
+  "vision:freeze@0.1": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9604130808950087,
+    "threshold": 0.8837223649024963,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.17293233082706766,
+    "abstain_rate": 0.0,
+    "aurc": 0.018130429159013684,
+    "ece": 0.0878491073268131,
+    "temperature": 1.0461971136577408
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9441624365482234,
+    "threshold": 0.6139084696769714,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.24812030075187969,
+    "abstain_rate": 0.0,
+    "aurc": 0.016762790713602285,
+    "ece": 0.05579185066292589,
+    "temperature": 0.9850588129411045
+   },
+   "5": {
+    "n": 412,
+    "auroc": 0.999973050906837,
+    "auprc": 0.9999871991807476,
+    "f1": 0.9029126213592233,
+    "threshold": 0.5332943797111511,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.45112781954887216,
+    "abstain_rate": 0.0,
+    "aurc": 0.02472871336624372,
+    "ece": 0.1018112967315229,
+    "temperature": 1.2161633437901855
+   }
+  },
+  "vision:occlusion@0.1": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.8837223649024963,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.0042242854833602905,
+    "temperature": 1.0461971136577408
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.6139084696769714,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.0003892712801405527,
+    "temperature": 0.9850588129411045
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5332943797111511,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.00015085935592651367,
+    "temperature": 1.2161633437901855
+   }
+  },
+  "vision:noise@0.1": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9909584086799277,
+    "threshold": 0.8837223649024963,
+    "silent_failure_rate": 0.017921146953405017,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 8.865609597192114e-05,
+    "ece": 0.004642554712527006,
+    "temperature": 1.0461971136577408
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.6139084696769714,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.0002548396587371826,
+    "temperature": 0.9850588129411045
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 1.0,
+    "threshold": 0.5332943797111511,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.0012371775884072757,
+    "temperature": 1.2161633437901855
+   }
+  },
+  "vision:blur@0.1": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9945945945945946,
+    "threshold": 0.8837223649024963,
+    "silent_failure_rate": 0.010752688172043012,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 3.540475203146591e-05,
+    "ece": 0.0030865967273712154,
+    "temperature": 1.0461971136577408
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9964028776978417,
+    "threshold": 0.6139084696769714,
+    "silent_failure_rate": 0.007168458781362007,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 4.145498536610214e-05,
+    "ece": 0.004831661009094089,
+    "temperature": 0.9850588129411045
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5332943797111511,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.000663363962497526,
+    "temperature": 1.2161633437901855
+   }
+  },
+  "kin:freeze@0.1": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 1.0,
+    "threshold": 0.8837223649024963,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.0024210719518291137,
+    "temperature": 1.0461971136577408
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9982046678635548,
+    "threshold": 0.6139084696769714,
+    "silent_failure_rate": 0.0035842293906810036,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 5.891224432085964e-06,
+    "ece": 0.0031526945169689582,
+    "temperature": 0.9850588129411045
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5332943797111511,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.00101357336761882,
+    "temperature": 1.2161633437901855
+   }
+  },
+  "kin:bias_drift@0.1": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 1.0,
+    "threshold": 0.8837223649024963,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.0006040299980385789,
+    "temperature": 1.0461971136577408
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.6139084696769714,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 8.088350296020508e-05,
+    "temperature": 0.9850588129411045
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5332943797111511,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.0005516961072255107,
+    "temperature": 1.2161633437901855
+   }
+  },
+  "kin:noise@0.1": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.8837223649024963,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.001088072229357599,
+    "temperature": 1.0461971136577408
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.6139084696769714,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.0003068704628249974,
+    "temperature": 0.9850588129411045
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5332943797111511,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.0002479368043177336,
+    "temperature": 1.2161633437901855
+   }
+  },
+  "kin:desync@0.1": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.8837223649024963,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.0020204467102161888,
+    "temperature": 1.0461971136577408
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.6139084696769714,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 8.463859558105469e-06,
+    "temperature": 0.9850588129411045
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5332943797111511,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.00010496377944946289,
+    "temperature": 1.2161633437901855
+   }
+  },
+  "vision:freeze@0.5": {
+   "3": {
+    "n": 412,
+    "auroc": 0.999973050906837,
+    "auprc": 0.9999871991807474,
+    "f1": 0.9538461538461539,
+    "threshold": 0.8837223649024963,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.20300751879699247,
+    "abstain_rate": 0.0,
+    "aurc": 0.020998858463863075,
+    "ece": 0.08163538907916802,
+    "temperature": 1.0461971136577408
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9378151260504202,
+    "threshold": 0.6139084696769714,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.2781954887218045,
+    "abstain_rate": 0.0,
+    "aurc": 0.020053006954785596,
+    "ece": 0.06415693881442244,
+    "temperature": 0.9850588129411045
+   },
+   "5": {
+    "n": 412,
+    "auroc": 0.9987064435281752,
+    "auprc": 0.9994135728589641,
+    "f1": 0.8899521531100478,
+    "threshold": 0.5332943797111511,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.518796992481203,
+    "abstain_rate": 0.0,
+    "aurc": 0.029431019896322488,
+    "ece": 0.11490386478530548,
+    "temperature": 1.2161633437901855
+   }
+  },
+  "vision:occlusion@0.5": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 1.0,
+    "threshold": 0.8837223649024963,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.0055029749580957354,
+    "temperature": 1.0461971136577408
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.6139084696769714,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.0005327415408440006,
+    "temperature": 0.9850588129411045
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9982046678635548,
+    "threshold": 0.5332943797111511,
+    "silent_failure_rate": 0.0035842293906810036,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 5.891224432085964e-06,
+    "ece": 0.0054898237429776234,
+    "temperature": 1.2161633437901855
+   }
+  },
+  "vision:noise@0.5": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9511278195488722,
+    "threshold": 0.8837223649024963,
+    "silent_failure_rate": 0.0931899641577061,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.002136266949232152,
+    "ece": 0.024999620845016925,
+    "temperature": 1.0461971136577408
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9836065573770492,
+    "threshold": 0.6139084696769714,
+    "silent_failure_rate": 0.03225806451612903,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0003152336266634895,
+    "ece": 0.011847131171272795,
+    "temperature": 0.9850588129411045
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9836065573770492,
+    "threshold": 0.5332943797111511,
+    "silent_failure_rate": 0.03225806451612903,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.00041809219547119946,
+    "ece": 0.01604789119322323,
+    "temperature": 1.2161633437901855
+   }
+  },
+  "vision:blur@0.5": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9945945945945946,
+    "threshold": 0.8837223649024963,
+    "silent_failure_rate": 0.010752688172043012,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 5.911369033678821e-05,
+    "ece": 0.005016015137283548,
+    "temperature": 1.0461971136577408
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.6139084696769714,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.0015621979549093152,
+    "temperature": 0.9850588129411045
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5332943797111511,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.0020500822264013937,
+    "temperature": 1.2161633437901855
+   }
+  },
+  "kin:freeze@0.5": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 1.0,
+    "threshold": 0.8837223649024963,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.0020322080665421717,
+    "temperature": 1.0461971136577408
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9982046678635548,
+    "threshold": 0.6139084696769714,
+    "silent_failure_rate": 0.0035842293906810036,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 5.891224432085964e-06,
+    "ece": 0.003257066590114704,
+    "temperature": 0.9850588129411045
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5332943797111511,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.001069660614995123,
+    "temperature": 1.2161633437901855
+   }
+  },
+  "kin:bias_drift@0.5": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9982046678635548,
+    "threshold": 0.8837223649024963,
+    "silent_failure_rate": 0.0035842293906810036,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 5.891224432085964e-06,
+    "ece": 0.0027055717209010445,
+    "temperature": 1.0461971136577408
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9982046678635548,
+    "threshold": 0.6139084696769714,
+    "silent_failure_rate": 0.0035842293906810036,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.00015802015459664086,
+    "ece": 0.002768496141850361,
+    "temperature": 0.9850588129411045
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5332943797111511,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.0001996755599975586,
+    "temperature": 1.2161633437901855
+   }
+  },
+  "kin:noise@0.5": {
+   "3": {
+    "n": 412,
+    "auroc": 0.9996227126957179,
+    "auprc": 0.9998200321175083,
+    "f1": 0.9946524064171123,
+    "threshold": 0.8837223649024963,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.022556390977443608,
+    "abstain_rate": 0.0,
+    "aurc": 0.00016091330881908654,
+    "ece": 0.007379172785768225,
+    "temperature": 1.0461971136577408
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9982046678635548,
+    "threshold": 0.6139084696769714,
+    "silent_failure_rate": 0.0035842293906810036,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 5.891224432085964e-06,
+    "ece": 0.0031142540059043364,
+    "temperature": 0.9850588129411045
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9982046678635548,
+    "threshold": 0.5332943797111511,
+    "silent_failure_rate": 0.0035842293906810036,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 1.1796782743568731e-05,
+    "ece": 0.00312812828901902,
+    "temperature": 1.2161633437901855
+   }
+  },
+  "kin:desync@0.5": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.998211091234347,
+    "threshold": 0.8837223649024963,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.007518796992481203,
+    "abstain_rate": 0.0,
+    "aurc": 1.7716744855811214e-05,
+    "ece": 0.004896544715733204,
+    "temperature": 1.0461971136577408
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.6139084696769714,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.00013565308260686187,
+    "temperature": 0.9850588129411045
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5332943797111511,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.0004018634847066935,
+    "temperature": 1.2161633437901855
+   }
+  },
+  "vision:freeze@0.9": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9441624365482234,
+    "threshold": 0.8837223649024963,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.24812030075187969,
+    "abstain_rate": 0.0,
+    "aurc": 0.026759378182797167,
+    "ece": 0.13205595213232688,
+    "temperature": 1.0461971136577408
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9192751235584844,
+    "threshold": 0.6139084696769714,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.3684210526315789,
+    "abstain_rate": 0.0,
+    "aurc": 0.0352209289660364,
+    "ece": 0.11011795873202164,
+    "temperature": 0.9850588129411045
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.811046511627907,
+    "threshold": 0.5332943797111511,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.9774436090225563,
+    "abstain_rate": 0.0,
+    "aurc": 0.05884241866634764,
+    "ece": 0.2857711174823705,
+    "temperature": 1.2161633437901855
+   }
+  },
+  "vision:occlusion@0.9": {
+   "3": {
+    "n": 412,
+    "auroc": 0.999973050906837,
+    "auprc": 0.9999871991807474,
+    "f1": 0.9945945945945946,
+    "threshold": 0.8837223649024963,
+    "silent_failure_rate": 0.010752688172043012,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 5.31647088024269e-05,
+    "ece": 0.006300103317186671,
+    "temperature": 1.0461971136577408
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9964028776978417,
+    "threshold": 0.6139084696769714,
+    "silent_failure_rate": 0.007168458781362007,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 2.360796928789718e-05,
+    "ece": 0.006497100863641905,
+    "temperature": 0.9850588129411045
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9836065573770492,
+    "threshold": 0.5332943797111511,
+    "silent_failure_rate": 0.03225806451612903,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0007297792008661171,
+    "ece": 0.02155129828499359,
+    "temperature": 1.2161633437901855
+   }
+  },
+  "vision:noise@0.9": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9685767097966729,
+    "threshold": 0.8837223649024963,
+    "silent_failure_rate": 0.06093189964157706,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0009132722326920077,
+    "ece": 0.014691468147398199,
+    "temperature": 1.0461971136577408
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9854545454545455,
+    "threshold": 0.6139084696769714,
+    "silent_failure_rate": 0.02867383512544803,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0003880726310996954,
+    "ece": 0.017047127184358617,
+    "temperature": 0.9850588129411045
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9854545454545455,
+    "threshold": 0.5332943797111511,
+    "silent_failure_rate": 0.02867383512544803,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0008413729861593578,
+    "ece": 0.021947898911040965,
+    "temperature": 1.2161633437901855
+   }
+  },
+  "vision:blur@0.9": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9982046678635548,
+    "threshold": 0.8837223649024963,
+    "silent_failure_rate": 0.0035842293906810036,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 1.1796782743568731e-05,
+    "ece": 0.0028563474567191113,
+    "temperature": 1.0461971136577408
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.6139084696769714,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.0006392706655761571,
+    "temperature": 0.9850588129411045
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5332943797111511,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.001909982810900049,
+    "temperature": 1.2161633437901855
+   }
+  },
+  "kin:freeze@0.9": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.8837223649024963,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.004707800242507341,
+    "temperature": 1.0461971136577408
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9982046678635548,
+    "threshold": 0.6139084696769714,
+    "silent_failure_rate": 0.0035842293906810036,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 5.891224432085964e-06,
+    "ece": 0.003527984601780049,
+    "temperature": 0.9850588129411045
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5332943797111511,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.001280445062998429,
+    "temperature": 1.2161633437901855
+   }
+  },
+  "kin:bias_drift@0.9": {
+   "3": {
+    "n": 412,
+    "auroc": 0.9995688145093917,
+    "auprc": 0.9997985243157168,
+    "f1": 0.979890310786106,
+    "threshold": 0.8837223649024963,
+    "silent_failure_rate": 0.03942652329749104,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0007057914248182589,
+    "ece": 0.013812760415586505,
+    "temperature": 1.0461971136577408
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9854545454545455,
+    "threshold": 0.6139084696769714,
+    "silent_failure_rate": 0.02867383512544803,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0005612268600725983,
+    "ece": 0.016535287777196993,
+    "temperature": 0.9850588129411045
+   },
+   "5": {
+    "n": 412,
+    "auroc": 0.999973050906837,
+    "auprc": 0.9999871991807476,
+    "f1": 0.9945945945945946,
+    "threshold": 0.5332943797111511,
+    "silent_failure_rate": 0.010752688172043012,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.00011925546403555305,
+    "ece": 0.0071478215525450865,
+    "temperature": 1.2161633437901855
+   }
+  },
+  "kin:noise@0.9": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 1.0,
+    "threshold": 0.8837223649024963,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.0037350110637331467,
+    "temperature": 1.0461971136577408
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9982046678635548,
+    "threshold": 0.6139084696769714,
+    "silent_failure_rate": 0.0035842293906810036,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 5.891224432085964e-06,
+    "ece": 0.008320238115718064,
+    "temperature": 0.9850588129411045
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5332943797111511,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.00045718556468926587,
+    "temperature": 1.2161633437901855
+   }
+  },
+  "kin:desync@0.9": {
+   "3": {
+    "n": 412,
+    "auroc": 0.9999191527205109,
+    "auprc": 0.9999614595689452,
+    "f1": 0.996415770609319,
+    "threshold": 0.8837223649024963,
+    "silent_failure_rate": 0.0035842293906810036,
+    "false_alarm_rate": 0.007518796992481203,
+    "abstain_rate": 0.0,
+    "aurc": 5.925879265194419e-05,
+    "ece": 0.006567531129688892,
+    "temperature": 1.0461971136577408
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9982046678635548,
+    "threshold": 0.6139084696769714,
+    "silent_failure_rate": 0.0035842293906810036,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 5.891224432085964e-06,
+    "ece": 0.0019148449295932806,
+    "temperature": 0.9850588129411045
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9945945945945946,
+    "threshold": 0.5332943797111511,
+    "silent_failure_rate": 0.010752688172043012,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0001010207538063744,
+    "ece": 0.006755274910371282,
+    "temperature": 1.2161633437901855
+   }
+  },
+  "clean@0": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.8837223649024963,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 0.0003920016647542564,
+    "temperature": 1.0461971136577408
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.6139084696769714,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 3.2782554626464844e-06,
+    "temperature": 0.9850588129411045
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5332943797111511,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0,
+    "aurc": 0.0,
+    "ece": 9.09566879272461e-05,
+    "temperature": 1.2161633437901855
+   }
+  }
+ },
+ "Proposed (rule v1)": {
+  "vision:freeze@0.1": {
+   "3": {
+    "n": 412,
+    "auroc": 0.999973050906837,
+    "auprc": 0.9999871991807475,
+    "f1": 0.9238410596026491,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.779126213592233,
+    "aurc": 0.014634774801502192,
+    "ece": 0.055129691958427464,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9876106194690265,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.7936893203883495,
+    "aurc": 0.004651189123608346,
+    "ece": 0.01569211352797387,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9738219895287958,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.6359223300970874,
+    "aurc": 0.0055006819809871,
+    "ece": 0.02618728100674824,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "vision:occlusion@0.1": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9982046678635548,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.11650485436893204,
+    "aurc": 5.891224432085964e-06,
+    "ece": 0.0017270260644190517,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.09223300970873786,
+    "aurc": 0.0,
+    "ece": 0.0001815924945386868,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.13106796116504854,
+    "aurc": 0.0,
+    "ece": 3.9696693420410156e-05,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "vision:noise@0.1": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.3907766990291262,
+    "aurc": 0.0,
+    "ece": 4.756450653076172e-05,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.4223300970873786,
+    "aurc": 0.0,
+    "ece": 8.881092071533203e-06,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.4320388349514563,
+    "aurc": 0.0,
+    "ece": 1.3113021850585938e-06,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "vision:blur@0.1": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9945945945945946,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.3058252427184466,
+    "aurc": 9.485200345359793e-05,
+    "ece": 0.007186816444674742,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9982046678635548,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.32524271844660196,
+    "aurc": 1.1796782743568731e-05,
+    "ece": 0.005055204033851623,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9982046678635548,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.3058252427184466,
+    "aurc": 1.1796782743568731e-05,
+    "ece": 0.002401195394182665,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "kin:freeze@0.1": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0970873786407767,
+    "aurc": 0.0,
+    "ece": 0.0003353623510564415,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.11650485436893204,
+    "aurc": 0.0,
+    "ece": 1.6093254089355469e-06,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.14805825242718446,
+    "aurc": 0.0,
+    "ece": 4.172325134277344e-07,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "kin:bias_drift@0.1": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.08495145631067962,
+    "aurc": 0.0,
+    "ece": 0.0006416343080187306,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9982046678635548,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0035842293906810036,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.07766990291262135,
+    "aurc": 0.0003405521029372391,
+    "ece": 0.002376758936539436,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.1262135922330097,
+    "aurc": 0.0,
+    "ece": 6.4373016357421875e-06,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "kin:noise@0.1": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.27184466019417475,
+    "aurc": 0.0,
+    "ece": 6.592273712158203e-05,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9982046678635548,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0035842293906810036,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.11650485436893204,
+    "aurc": 0.0009534413933942135,
+    "ece": 0.0023917793070228344,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.12135922330097088,
+    "aurc": 0.0,
+    "ece": 0.00011638515782587736,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "kin:desync@0.1": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.05825242718446602,
+    "aurc": 0.0,
+    "ece": 5.960464477539062e-07,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.05339805825242718,
+    "aurc": 0.0,
+    "ece": 1.3113021850585938e-06,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.10679611650485436,
+    "aurc": 0.0,
+    "ece": 2.980232238769531e-07,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "vision:freeze@0.5": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9132569558101473,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.9247572815533981,
+    "aurc": 0.01943355263300617,
+    "ece": 0.06137373305640177,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 0.9999191527205109,
+    "auprc": 0.9999616427702038,
+    "f1": 0.9928825622775801,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.9271844660194175,
+    "aurc": 0.007082175896024609,
+    "ece": 0.011818945118524474,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9823943661971831,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.9101941747572816,
+    "aurc": 0.00451553737450465,
+    "ece": 0.019747282550172895,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "vision:occlusion@0.5": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9945945945945946,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.32524271844660196,
+    "aurc": 8.885895538935246e-05,
+    "ece": 0.0038006045285937855,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999998,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.23300970873786409,
+    "aurc": 0.0,
+    "ece": 0.0022715046567824276,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9982046678635548,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.30097087378640774,
+    "aurc": 1.7716744855811214e-05,
+    "ece": 0.0034739064070784926,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "vision:noise@0.5": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9945945945945946,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.5509708737864077,
+    "aurc": 0.00024811964243482066,
+    "ece": 0.00829208996689431,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9909584086799277,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.470873786407767,
+    "aurc": 0.0008484125078881256,
+    "ece": 0.010641915560926049,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9945945945945946,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.5679611650485437,
+    "aurc": 0.00013670102703805894,
+    "ece": 0.011790394493677046,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "vision:blur@0.5": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9872958257713249,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.5898058252427184,
+    "aurc": 0.0009295335683032364,
+    "ece": 0.01928500426047058,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9891304347826086,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.5631067961165048,
+    "aurc": 0.0007043597324756714,
+    "ece": 0.012467499062852943,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.6116504854368932,
+    "aurc": 0.0,
+    "ece": 0.001366185621150489,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "kin:freeze@0.5": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.10679611650485436,
+    "aurc": 0.0,
+    "ece": 0.0003054620860849769,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.11650485436893204,
+    "aurc": 0.0,
+    "ece": 1.7881393432617188e-06,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.1553398058252427,
+    "aurc": 0.0,
+    "ece": 1.0132789611816406e-06,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "kin:bias_drift@0.5": {
+   "3": {
+    "n": 412,
+    "auroc": 0.999892203627348,
+    "auprc": 0.9999493395139126,
+    "f1": 0.9982046678635548,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.13592233009708737,
+    "aurc": 7.165636983612088e-05,
+    "ece": 0.003301108635744958,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9982046678635548,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.10679611650485436,
+    "aurc": 0.00015174836011080258,
+    "ece": 0.002603099618143245,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9982046678635548,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.18689320388349515,
+    "aurc": 4.753509586037844e-05,
+    "ece": 0.0024857260648486652,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "kin:noise@0.5": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.9830097087378641,
+    "aurc": 0.0,
+    "ece": 0.00067959725856781,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9964028776978417,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.9393203883495146,
+    "aurc": 0.0014534386852381735,
+    "ece": 0.004098633539329454,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.8033980582524272,
+    "aurc": 0.0,
+    "ece": 5.245208740234375e-05,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "kin:desync@0.5": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.05825242718446602,
+    "aurc": 0.0,
+    "ece": 7.331371307373047e-06,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.06796116504854369,
+    "aurc": 0.0,
+    "ece": 0.000261834379538749,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.17718446601941748,
+    "aurc": 0.0,
+    "ece": 2.4437904357910156e-06,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "vision:freeze@0.9": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.8181818181818182,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.9199029126213593,
+    "aurc": 0.05366638298834914,
+    "ece": 0.25299275659241716,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9489795918367347,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.9271844660194175,
+    "aurc": 0.02181032014737417,
+    "ece": 0.04151483661341439,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.8242245199409158,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.9174757281553398,
+    "aurc": 0.05442246445044613,
+    "ece": 0.2277324697346363,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "vision:occlusion@0.9": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9647495361781077,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.5606796116504854,
+    "aurc": 0.0035311187596800647,
+    "ece": 0.04024412302137584,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9836065573770492,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.5121359223300971,
+    "aurc": 0.0011022499352156309,
+    "ece": 0.019298589345320916,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 0.9996496617888807,
+    "auprc": 0.9998404281435654,
+    "f1": 0.9817518248175182,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0035842293906810036,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.5315533980582524,
+    "aurc": 0.005339154611591512,
+    "ece": 0.024462146955786412,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "vision:noise@0.9": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.978021978021978,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.5533980582524272,
+    "aurc": 0.003462998018645898,
+    "ece": 0.021773323995395773,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9817518248175182,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.5703883495145631,
+    "aurc": 0.003179426814574507,
+    "ece": 0.021668153480418707,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9530956848030019,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0035842293906810036,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.558252427184466,
+    "aurc": 0.009542630259718436,
+    "ece": 0.04473595784127132,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "vision:blur@0.9": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9872958257713249,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.5849514563106796,
+    "aurc": 0.0018681006266645377,
+    "ece": 0.018611739995410142,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9854545454545455,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.5849514563106796,
+    "aurc": 0.0019658163576317103,
+    "ece": 0.015536196891543902,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.6553398058252428,
+    "aurc": 0.0,
+    "ece": 0.0012699971789295232,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "kin:freeze@0.9": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.11650485436893204,
+    "aurc": 0.0,
+    "ece": 0.0007063441195534271,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.11165048543689321,
+    "aurc": 0.0,
+    "ece": 2.562999725341797e-06,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.20145631067961164,
+    "aurc": 0.0,
+    "ece": 5.066394805908203e-06,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "kin:bias_drift@0.9": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9872958257713249,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.25728155339805825,
+    "aurc": 0.0007028076763824241,
+    "ece": 0.014850196329135387,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 0.9994340690435768,
+    "auprc": 0.9997313217176991,
+    "f1": 0.9854545454545455,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0035842293906810036,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.21359223300970873,
+    "aurc": 0.0010400717330718854,
+    "ece": 0.020738775579674778,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 0.9999461018136739,
+    "auprc": 0.9999743524804227,
+    "f1": 0.9927797833935018,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.27184466019417475,
+    "aurc": 0.00027665388949665425,
+    "ece": 0.010041166277765048,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "kin:noise@0.9": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 1.0,
+    "aurc": 0.0,
+    "ece": 5.793571472167969e-05,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 1.0,
+    "aurc": 0.0,
+    "ece": 0.0004079239171685524,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 1.0,
+    "aurc": 0.0,
+    "ece": 0.00016963481903076172,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "kin:desync@0.9": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9891304347826086,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.20145631067961164,
+    "aurc": 0.0018419916202307915,
+    "ece": 0.01819509701821416,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9945945945945946,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0035842293906810036,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.18689320388349515,
+    "aurc": 0.001529112846961139,
+    "ece": 0.010684582070239583,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9891304347826086,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.34951456310679613,
+    "aurc": 0.0013329946652778965,
+    "ece": 0.015488871526949565,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "clean@0": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.06067961165048544,
+    "aurc": 0.0,
+    "ece": 4.172325134277344e-07,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.055825242718446605,
+    "aurc": 0.0,
+    "ece": 4.172325134277344e-07,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.10194174757281553,
+    "aurc": 0.0,
+    "ece": 1.1920928955078125e-07,
+    "temperature": 0.5394467660320436
+   }
+  }
+ },
+ "Proposed (rule v2)": {
+  "vision:freeze@0.1": {
+   "3": {
+    "n": 412,
+    "auroc": 0.999973050906837,
+    "auprc": 0.9999871991807475,
+    "f1": 0.9238410596026491,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.779126213592233,
+    "aurc": 0.014634774801502192,
+    "ece": 0.055129691958427464,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9876106194690265,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.7936893203883495,
+    "aurc": 0.004651189123608346,
+    "ece": 0.01569211352797387,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9738219895287958,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.6359223300970874,
+    "aurc": 0.0055006819809871,
+    "ece": 0.02618728100674824,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "vision:occlusion@0.1": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9982046678635548,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.11650485436893204,
+    "aurc": 5.891224432085964e-06,
+    "ece": 0.0017270260644190517,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.09223300970873786,
+    "aurc": 0.0,
+    "ece": 0.0001815924945386868,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.13106796116504854,
+    "aurc": 0.0,
+    "ece": 3.9696693420410156e-05,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "vision:noise@0.1": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.3907766990291262,
+    "aurc": 0.0,
+    "ece": 4.756450653076172e-05,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.4223300970873786,
+    "aurc": 0.0,
+    "ece": 8.881092071533203e-06,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.4320388349514563,
+    "aurc": 0.0,
+    "ece": 1.3113021850585938e-06,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "vision:blur@0.1": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9945945945945946,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.3058252427184466,
+    "aurc": 9.485200345359793e-05,
+    "ece": 0.007186816444674742,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9982046678635548,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.32524271844660196,
+    "aurc": 1.1796782743568731e-05,
+    "ece": 0.005055204033851623,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9982046678635548,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.3058252427184466,
+    "aurc": 1.1796782743568731e-05,
+    "ece": 0.002401195394182665,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "kin:freeze@0.1": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.0970873786407767,
+    "aurc": 0.0,
+    "ece": 0.0003353623510564415,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.11650485436893204,
+    "aurc": 0.0,
+    "ece": 1.6093254089355469e-06,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.14805825242718446,
+    "aurc": 0.0,
+    "ece": 4.172325134277344e-07,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "kin:bias_drift@0.1": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.08495145631067962,
+    "aurc": 0.0,
+    "ece": 0.0006416343080187306,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9982046678635548,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0035842293906810036,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.07766990291262135,
+    "aurc": 0.0003405521029372391,
+    "ece": 0.002376758936539436,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.1262135922330097,
+    "aurc": 0.0,
+    "ece": 6.4373016357421875e-06,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "kin:noise@0.1": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.27184466019417475,
+    "aurc": 0.0,
+    "ece": 6.592273712158203e-05,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9982046678635548,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0035842293906810036,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.11650485436893204,
+    "aurc": 0.0009534413933942135,
+    "ece": 0.0023917793070228344,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.12135922330097088,
+    "aurc": 0.0,
+    "ece": 0.00011638515782587736,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "kin:desync@0.1": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.05825242718446602,
+    "aurc": 0.0,
+    "ece": 5.960464477539062e-07,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.05339805825242718,
+    "aurc": 0.0,
+    "ece": 1.3113021850585938e-06,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.10679611650485436,
+    "aurc": 0.0,
+    "ece": 2.980232238769531e-07,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "vision:freeze@0.5": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9132569558101473,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.9247572815533981,
+    "aurc": 0.01943355263300617,
+    "ece": 0.06137373305640177,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 0.9999191527205109,
+    "auprc": 0.9999616427702038,
+    "f1": 0.9928825622775801,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.9271844660194175,
+    "aurc": 0.007082175896024609,
+    "ece": 0.011818945118524474,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9823943661971831,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.9101941747572816,
+    "aurc": 0.00451553737450465,
+    "ece": 0.019747282550172895,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "vision:occlusion@0.5": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9945945945945946,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.32524271844660196,
+    "aurc": 8.885895538935246e-05,
+    "ece": 0.0038006045285937855,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999998,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.23300970873786409,
+    "aurc": 0.0,
+    "ece": 0.0022715046567824276,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9982046678635548,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.30097087378640774,
+    "aurc": 1.7716744855811214e-05,
+    "ece": 0.0034739064070784926,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "vision:noise@0.5": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9945945945945946,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.5509708737864077,
+    "aurc": 0.00024811964243482066,
+    "ece": 0.00829208996689431,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9909584086799277,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.470873786407767,
+    "aurc": 0.0008484125078881256,
+    "ece": 0.010641915560926049,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9945945945945946,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.5679611650485437,
+    "aurc": 0.00013670102703805894,
+    "ece": 0.011790394493677046,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "vision:blur@0.5": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9872958257713249,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.5849514563106796,
+    "aurc": 0.0009295335683032364,
+    "ece": 0.01928500426047058,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9891304347826086,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.5606796116504854,
+    "aurc": 0.0007043597324756714,
+    "ece": 0.012467499062852943,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.6092233009708737,
+    "aurc": 0.0,
+    "ece": 0.001366185621150489,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "kin:freeze@0.5": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.10679611650485436,
+    "aurc": 0.0,
+    "ece": 0.0003054620860849769,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.11650485436893204,
+    "aurc": 0.0,
+    "ece": 1.7881393432617188e-06,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.1553398058252427,
+    "aurc": 0.0,
+    "ece": 1.0132789611816406e-06,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "kin:bias_drift@0.5": {
+   "3": {
+    "n": 412,
+    "auroc": 0.999892203627348,
+    "auprc": 0.9999493395139126,
+    "f1": 0.9982046678635548,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.13592233009708737,
+    "aurc": 7.165636983612088e-05,
+    "ece": 0.003301108635744958,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9982046678635548,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.10679611650485436,
+    "aurc": 0.00015174836011080258,
+    "ece": 0.002603099618143245,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9982046678635548,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.18689320388349515,
+    "aurc": 4.753509586037844e-05,
+    "ece": 0.0024857260648486652,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "kin:noise@0.5": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.9830097087378641,
+    "aurc": 0.0,
+    "ece": 0.00067959725856781,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9964028776978417,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.9393203883495146,
+    "aurc": 0.0014534386852381735,
+    "ece": 0.004098633539329454,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.8033980582524272,
+    "aurc": 0.0,
+    "ece": 5.245208740234375e-05,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "kin:desync@0.5": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.05825242718446602,
+    "aurc": 0.0,
+    "ece": 7.331371307373047e-06,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.06796116504854369,
+    "aurc": 0.0,
+    "ece": 0.000261834379538749,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.17718446601941748,
+    "aurc": 0.0,
+    "ece": 2.4437904357910156e-06,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "vision:freeze@0.9": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.8181818181818182,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.9199029126213593,
+    "aurc": 0.05366638298834914,
+    "ece": 0.25299275659241716,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9489795918367347,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.9271844660194175,
+    "aurc": 0.02181032014737417,
+    "ece": 0.04151483661341439,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.8242245199409158,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.9174757281553398,
+    "aurc": 0.05442246445044613,
+    "ece": 0.2277324697346363,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "vision:occlusion@0.9": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9647495361781077,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.5606796116504854,
+    "aurc": 0.0035311187596800647,
+    "ece": 0.04024412302137584,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9836065573770492,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.5121359223300971,
+    "aurc": 0.0011022499352156309,
+    "ece": 0.019298589345320916,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 0.9996496617888807,
+    "auprc": 0.9998404281435654,
+    "f1": 0.9817518248175182,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0035842293906810036,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.5315533980582524,
+    "aurc": 0.005339154611591512,
+    "ece": 0.024462146955786412,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "vision:noise@0.9": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.978021978021978,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.5533980582524272,
+    "aurc": 0.003462998018645898,
+    "ece": 0.021773323995395773,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9817518248175182,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.5703883495145631,
+    "aurc": 0.003179426814574507,
+    "ece": 0.021668153480418707,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9530956848030019,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0035842293906810036,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.558252427184466,
+    "aurc": 0.009542630259718436,
+    "ece": 0.04473595784127132,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "vision:blur@0.9": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9872958257713249,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.5800970873786407,
+    "aurc": 0.0018681006266645377,
+    "ece": 0.018611739995410142,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9854545454545455,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.5800970873786407,
+    "aurc": 0.0019658163576317103,
+    "ece": 0.015536196891543902,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.6480582524271845,
+    "aurc": 0.0,
+    "ece": 0.0012699971789295232,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "kin:freeze@0.9": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.11650485436893204,
+    "aurc": 0.0,
+    "ece": 0.0007063441195534271,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.11165048543689321,
+    "aurc": 0.0,
+    "ece": 2.562999725341797e-06,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.20145631067961164,
+    "aurc": 0.0,
+    "ece": 5.066394805908203e-06,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "kin:bias_drift@0.9": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9872958257713249,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.25728155339805825,
+    "aurc": 0.0007028076763824241,
+    "ece": 0.014850196329135387,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 0.9994340690435768,
+    "auprc": 0.9997313217176991,
+    "f1": 0.9854545454545455,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0035842293906810036,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.21359223300970873,
+    "aurc": 0.0010400717330718854,
+    "ece": 0.020738775579674778,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 0.9999461018136739,
+    "auprc": 0.9999743524804227,
+    "f1": 0.9927797833935018,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.27184466019417475,
+    "aurc": 0.00027665388949665425,
+    "ece": 0.010041166277765048,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "kin:noise@0.9": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 1.0,
+    "aurc": 0.0,
+    "ece": 5.793571472167969e-05,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 1.0,
+    "aurc": 0.0,
+    "ece": 0.0004079239171685524,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 1.0,
+    "aurc": 0.0,
+    "ece": 0.00016963481903076172,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "kin:desync@0.9": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9891304347826086,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.20145631067961164,
+    "aurc": 0.0018419916202307915,
+    "ece": 0.01819509701821416,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 0.9945945945945946,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0035842293906810036,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.18689320388349515,
+    "aurc": 0.001529112846961139,
+    "ece": 0.010684582070239583,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 0.9999999999999999,
+    "f1": 0.9891304347826086,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.34951456310679613,
+    "aurc": 0.0013329946652778965,
+    "ece": 0.015488871526949565,
+    "temperature": 0.5394467660320436
+   }
+  },
+  "clean@0": {
+   "3": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.06067961165048544,
+    "aurc": 0.0,
+    "ece": 4.172325134277344e-07,
+    "temperature": 0.7978705080263817
+   },
+   "4": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.055825242718446605,
+    "aurc": 0.0,
+    "ece": 4.172325134277344e-07,
+    "temperature": 0.5904398060478062
+   },
+   "5": {
+    "n": 412,
+    "auroc": 1.0,
+    "auprc": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "silent_failure_rate": 0.0,
+    "false_alarm_rate": 0.0,
+    "abstain_rate": 0.10194174757281553,
+    "aurc": 0.0,
+    "ece": 1.1920928955078125e-07,
+    "temperature": 0.5394467660320436
+   }
+  }
+ }
+}

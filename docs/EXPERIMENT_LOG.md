@@ -140,3 +140,17 @@ false alarms). Concat-Robust under blackout: silent failures only on partial str
 visual evidence after the blackout; 24 episodes in one or two seeds). Proposed rule v2 under blackout: 2 slip episodes
 in one seed. The proposed model's clean UNRELIABLE flags fall mostly on partial and obstructed episodes, where vision
 and force disagree most.
+
+## 20 Dec 2026 — held-out severity sweep and resources
+Frozen models, test run once; vision freeze / occlusion / noise / blur and kinesthetic freeze / bias drift / noise /
+desync (k = 2 / 5 / 10) at severities 0.1 / 0.5 / 0.9 (`results/tables/sweep.csv`, `results/figures/`). The proposed
+model has no false alarms and silent failure ≤ 0.001 everywhere, at the price of coverage: abstention 74–92 % with a
+frozen camera, 53–60 % under strong vision noise / blur / occlusion, 91–100 % under strong kinesthetic noise.
+Concat-Robust never abstains; its errors are false alarms with a frozen camera (0.29–0.53) and silent failures under
+vision noise (≤ 0.053) and strong bias drift (0.026). Rule+Health abstains on every frozen F/T stream and at desync
+k = 10, and loses accuracy under bias drift and kinesthetic noise. Not tuned on these results (held out); recognising a
+frozen or noisy stream and deciding from the other one is future work.
+
+Resources (batch 1, one episode per decision): proposed model 423 k trainable parameters, 14 ms CPU / 12 ms GPU per
+decision; Concat-Robust 338 k, 11 / 4.7 ms; Rule+Health 0.5 ms CPU. The frozen DINOv2-S encoder dominates online cost:
+13 ms per frame pair on the GPU, 163 ms on the CPU.

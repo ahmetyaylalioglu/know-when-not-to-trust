@@ -1,0 +1,8 @@
+Model,Trainable params,CPU ms / decision,GPU ms / decision,GPU peak MB,CPU peak MB
+vision-only,"215,681",3.36,2.29,18.1,0.8
+kinesthetic-only,"122,305",7.12,1.29,18.2,0.5
+concat,"337,729",11.25,4.70,19.1,1.3
+Concat-Robust,"338,179",11.07,4.73,19.3,1.3
+Proposed,"423,372",14.17,12.26,19.6,1.6
+Rule+Health,0,0.52,—,—,0.8
+"DINOv2-S/14, per stored frame (2 cameras)",0 (frozen),163.4,13.0,58,—

@@ -1,0 +1,106 @@
+\begin{tabular}{lllrrrrrr}
+\toprule
+Corruption & Severity & Model & auroc & silent\_failure\_rate & false\_alarm\_rate & abstain\_rate & aurc & ece \\
+\midrule
+vision:freeze & 0.1 & Rule+Health & 0.946 & 0.000 & 0.060 & 0.000 & 0.032 & nan \\
+vision:freeze & 0.1 & Concat-Robust & 1.000 & 0.000 & 0.291 & 0.000 & 0.020 & 0.082 \\
+vision:freeze & 0.1 & Proposed (rule v1) & 1.000 & 0.000 & 0.000 & 0.736 & 0.008 & 0.032 \\
+vision:freeze & 0.1 & Proposed (rule v2) & 1.000 & 0.000 & 0.000 & 0.736 & 0.008 & 0.032 \\
+vision:occlusion & 0.1 & Rule+Health & 0.946 & 0.000 & 0.060 & 0.000 & 0.032 & nan \\
+vision:occlusion & 0.1 & Concat-Robust & 1.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.002 \\
+vision:occlusion & 0.1 & Proposed (rule v1) & 1.000 & 0.000 & 0.000 & 0.113 & 0.000 & 0.001 \\
+vision:occlusion & 0.1 & Proposed (rule v2) & 1.000 & 0.000 & 0.000 & 0.113 & 0.000 & 0.001 \\
+vision:noise & 0.1 & Rule+Health & 0.946 & 0.000 & 0.030 & 0.442 & 0.032 & nan \\
+vision:noise & 0.1 & Concat-Robust & 1.000 & 0.006 & 0.000 & 0.000 & 0.000 & 0.002 \\
+vision:noise & 0.1 & Proposed (rule v1) & 1.000 & 0.000 & 0.000 & 0.415 & 0.000 & 0.000 \\
+vision:noise & 0.1 & Proposed (rule v2) & 1.000 & 0.000 & 0.000 & 0.415 & 0.000 & 0.000 \\
+vision:blur & 0.1 & Rule+Health & 0.946 & 0.000 & 0.060 & 0.015 & 0.032 & nan \\
+vision:blur & 0.1 & Concat-Robust & 1.000 & 0.006 & 0.000 & 0.000 & 0.000 & 0.003 \\
+vision:blur & 0.1 & Proposed (rule v1) & 1.000 & 0.000 & 0.000 & 0.312 & 0.000 & 0.005 \\
+vision:blur & 0.1 & Proposed (rule v2) & 1.000 & 0.000 & 0.000 & 0.312 & 0.000 & 0.005 \\
+kin:freeze & 0.1 & Rule+Health & 0.500 & 0.000 & 0.000 & 1.000 & 0.341 & nan \\
+kin:freeze & 0.1 & Concat-Robust & 1.000 & 0.001 & 0.000 & 0.000 & 0.000 & 0.002 \\
+kin:freeze & 0.1 & Proposed (rule v1) & 1.000 & 0.000 & 0.000 & 0.121 & 0.000 & 0.000 \\
+kin:freeze & 0.1 & Proposed (rule v2) & 1.000 & 0.000 & 0.000 & 0.121 & 0.000 & 0.000 \\
+kin:bias\_drift & 0.1 & Rule+Health & 0.907 & 0.000 & 0.105 & 0.000 & 0.082 & nan \\
+kin:bias\_drift & 0.1 & Concat-Robust & 1.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+kin:bias\_drift & 0.1 & Proposed (rule v1) & 1.000 & 0.001 & 0.000 & 0.096 & 0.000 & 0.001 \\
+kin:bias\_drift & 0.1 & Proposed (rule v2) & 1.000 & 0.001 & 0.000 & 0.096 & 0.000 & 0.001 \\
+kin:noise & 0.1 & Rule+Health & 0.965 & 0.011 & 0.045 & 0.000 & 0.024 & nan \\
+kin:noise & 0.1 & Concat-Robust & 1.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.001 \\
+kin:noise & 0.1 & Proposed (rule v1) & 1.000 & 0.001 & 0.000 & 0.170 & 0.000 & 0.001 \\
+kin:noise & 0.1 & Proposed (rule v2) & 1.000 & 0.001 & 0.000 & 0.170 & 0.000 & 0.001 \\
+kin:desync & 0.1 & Rule+Health & 0.939 & 0.000 & 0.068 & 0.000 & 0.051 & nan \\
+kin:desync & 0.1 & Concat-Robust & 1.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.001 \\
+kin:desync & 0.1 & Proposed (rule v1) & 1.000 & 0.000 & 0.000 & 0.073 & 0.000 & 0.000 \\
+kin:desync & 0.1 & Proposed (rule v2) & 1.000 & 0.000 & 0.000 & 0.073 & 0.000 & 0.000 \\
+vision:freeze & 0.5 & Rule+Health & 0.946 & 0.000 & 0.060 & 0.000 & 0.032 & nan \\
+vision:freeze & 0.5 & Concat-Robust & 1.000 & 0.000 & 0.333 & 0.000 & 0.023 & 0.087 \\
+vision:freeze & 0.5 & Proposed (rule v1) & 1.000 & 0.000 & 0.000 & 0.921 & 0.010 & 0.031 \\
+vision:freeze & 0.5 & Proposed (rule v2) & 1.000 & 0.000 & 0.000 & 0.921 & 0.010 & 0.031 \\
+vision:occlusion & 0.5 & Rule+Health & 0.946 & 0.000 & 0.060 & 0.002 & 0.032 & nan \\
+vision:occlusion & 0.5 & Concat-Robust & 1.000 & 0.001 & 0.000 & 0.000 & 0.000 & 0.004 \\
+vision:occlusion & 0.5 & Proposed (rule v1) & 1.000 & 0.000 & 0.000 & 0.286 & 0.000 & 0.003 \\
+vision:occlusion & 0.5 & Proposed (rule v2) & 1.000 & 0.000 & 0.000 & 0.286 & 0.000 & 0.003 \\
+vision:noise & 0.5 & Rule+Health & 0.946 & 0.000 & 0.008 & 0.772 & 0.032 & nan \\
+vision:noise & 0.5 & Concat-Robust & 1.000 & 0.053 & 0.000 & 0.000 & 0.001 & 0.018 \\
+vision:noise & 0.5 & Proposed (rule v1) & 1.000 & 0.000 & 0.000 & 0.530 & 0.000 & 0.010 \\
+vision:noise & 0.5 & Proposed (rule v2) & 1.000 & 0.000 & 0.000 & 0.530 & 0.000 & 0.010 \\
+vision:blur & 0.5 & Rule+Health & 0.946 & 0.000 & 0.060 & 0.019 & 0.032 & nan \\
+vision:blur & 0.5 & Concat-Robust & 1.000 & 0.004 & 0.000 & 0.000 & 0.000 & 0.003 \\
+vision:blur & 0.5 & Proposed (rule v1) & 1.000 & 0.000 & 0.000 & 0.588 & 0.001 & 0.011 \\
+vision:blur & 0.5 & Proposed (rule v2) & 1.000 & 0.000 & 0.000 & 0.585 & 0.001 & 0.011 \\
+kin:freeze & 0.5 & Rule+Health & 0.500 & 0.000 & 0.000 & 1.000 & 0.341 & nan \\
+kin:freeze & 0.5 & Concat-Robust & 1.000 & 0.001 & 0.000 & 0.000 & 0.000 & 0.002 \\
+kin:freeze & 0.5 & Proposed (rule v1) & 1.000 & 0.000 & 0.000 & 0.126 & 0.000 & 0.000 \\
+kin:freeze & 0.5 & Proposed (rule v2) & 1.000 & 0.000 & 0.000 & 0.126 & 0.000 & 0.000 \\
+kin:bias\_drift & 0.5 & Rule+Health & 0.876 & 0.000 & 0.143 & 0.000 & 0.090 & nan \\
+kin:bias\_drift & 0.5 & Concat-Robust & 1.000 & 0.002 & 0.000 & 0.000 & 0.000 & 0.002 \\
+kin:bias\_drift & 0.5 & Proposed (rule v1) & 1.000 & 0.000 & 0.000 & 0.143 & 0.000 & 0.003 \\
+kin:bias\_drift & 0.5 & Proposed (rule v2) & 1.000 & 0.000 & 0.000 & 0.143 & 0.000 & 0.003 \\
+kin:noise & 0.5 & Rule+Health & 0.991 & 0.036 & 0.083 & 0.000 & 0.025 & nan \\
+kin:noise & 0.5 & Concat-Robust & 1.000 & 0.002 & 0.008 & 0.000 & 0.000 & 0.005 \\
+kin:noise & 0.5 & Proposed (rule v1) & 1.000 & 0.000 & 0.000 & 0.909 & 0.000 & 0.002 \\
+kin:noise & 0.5 & Proposed (rule v2) & 1.000 & 0.000 & 0.000 & 0.909 & 0.000 & 0.002 \\
+kin:desync & 0.5 & Rule+Health & 0.893 & 0.000 & 0.120 & 0.010 & 0.099 & nan \\
+kin:desync & 0.5 & Concat-Robust & 1.000 & 0.000 & 0.003 & 0.000 & 0.000 & 0.002 \\
+kin:desync & 0.5 & Proposed (rule v1) & 1.000 & 0.000 & 0.000 & 0.101 & 0.000 & 0.000 \\
+kin:desync & 0.5 & Proposed (rule v2) & 1.000 & 0.000 & 0.000 & 0.101 & 0.000 & 0.000 \\
+vision:freeze & 0.9 & Rule+Health & 0.946 & 0.000 & 0.060 & 0.000 & 0.032 & nan \\
+vision:freeze & 0.9 & Concat-Robust & 1.000 & 0.000 & 0.531 & 0.000 & 0.040 & 0.176 \\
+vision:freeze & 0.9 & Proposed (rule v1) & 1.000 & 0.000 & 0.000 & 0.922 & 0.043 & 0.174 \\
+vision:freeze & 0.9 & Proposed (rule v2) & 1.000 & 0.000 & 0.000 & 0.922 & 0.043 & 0.174 \\
+vision:occlusion & 0.9 & Rule+Health & 0.946 & 0.000 & 0.060 & 0.002 & 0.032 & nan \\
+vision:occlusion & 0.9 & Concat-Robust & 1.000 & 0.017 & 0.000 & 0.000 & 0.000 & 0.011 \\
+vision:occlusion & 0.9 & Proposed (rule v1) & 1.000 & 0.001 & 0.000 & 0.535 & 0.003 & 0.028 \\
+vision:occlusion & 0.9 & Proposed (rule v2) & 1.000 & 0.001 & 0.000 & 0.535 & 0.003 & 0.028 \\
+vision:noise & 0.9 & Rule+Health & 0.946 & 0.000 & 0.023 & 0.682 & 0.032 & nan \\
+vision:noise & 0.9 & Concat-Robust & 1.000 & 0.039 & 0.000 & 0.000 & 0.001 & 0.018 \\
+vision:noise & 0.9 & Proposed (rule v1) & 1.000 & 0.001 & 0.000 & 0.561 & 0.005 & 0.029 \\
+vision:noise & 0.9 & Proposed (rule v2) & 1.000 & 0.001 & 0.000 & 0.561 & 0.005 & 0.029 \\
+vision:blur & 0.9 & Rule+Health & 0.946 & 0.000 & 0.060 & 0.022 & 0.032 & nan \\
+vision:blur & 0.9 & Concat-Robust & 1.000 & 0.001 & 0.000 & 0.000 & 0.000 & 0.002 \\
+vision:blur & 0.9 & Proposed (rule v1) & 1.000 & 0.000 & 0.000 & 0.608 & 0.001 & 0.012 \\
+vision:blur & 0.9 & Proposed (rule v2) & 1.000 & 0.000 & 0.000 & 0.603 & 0.001 & 0.012 \\
+kin:freeze & 0.9 & Rule+Health & 0.500 & 0.000 & 0.000 & 1.000 & 0.341 & nan \\
+kin:freeze & 0.9 & Concat-Robust & 1.000 & 0.001 & 0.000 & 0.000 & 0.000 & 0.003 \\
+kin:freeze & 0.9 & Proposed (rule v1) & 1.000 & 0.000 & 0.000 & 0.143 & 0.000 & 0.000 \\
+kin:freeze & 0.9 & Proposed (rule v2) & 1.000 & 0.000 & 0.000 & 0.143 & 0.000 & 0.000 \\
+kin:bias\_drift & 0.9 & Rule+Health & 0.883 & 0.000 & 0.135 & 0.000 & 0.087 & nan \\
+kin:bias\_drift & 0.9 & Concat-Robust & 1.000 & 0.026 & 0.000 & 0.000 & 0.000 & 0.012 \\
+kin:bias\_drift & 0.9 & Proposed (rule v1) & 1.000 & 0.001 & 0.000 & 0.248 & 0.001 & 0.015 \\
+kin:bias\_drift & 0.9 & Proposed (rule v2) & 1.000 & 0.001 & 0.000 & 0.248 & 0.001 & 0.015 \\
+kin:noise & 0.9 & Rule+Health & 0.963 & 0.082 & 0.113 & 0.000 & 0.095 & nan \\
+kin:noise & 0.9 & Concat-Robust & 1.000 & 0.001 & 0.000 & 0.000 & 0.000 & 0.004 \\
+kin:noise & 0.9 & Proposed (rule v1) & 1.000 & 0.000 & 0.000 & 1.000 & 0.000 & 0.000 \\
+kin:noise & 0.9 & Proposed (rule v2) & 1.000 & 0.000 & 0.000 & 1.000 & 0.000 & 0.000 \\
+kin:desync & 0.9 & Rule+Health & 0.444 & 0.000 & 0.000 & 1.000 & 0.368 & nan \\
+kin:desync & 0.9 & Concat-Robust & 1.000 & 0.006 & 0.003 & 0.000 & 0.000 & 0.005 \\
+kin:desync & 0.9 & Proposed (rule v1) & 1.000 & 0.001 & 0.000 & 0.246 & 0.002 & 0.015 \\
+kin:desync & 0.9 & Proposed (rule v2) & 1.000 & 0.001 & 0.000 & 0.246 & 0.002 & 0.015 \\
+clean & 0 & Rule+Health & 0.946 & 0.000 & 0.060 & 0.000 & 0.032 & nan \\
+clean & 0 & Concat-Robust & 1.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+clean & 0 & Proposed (rule v1) & 1.000 & 0.000 & 0.000 & 0.073 & 0.000 & 0.000 \\
+clean & 0 & Proposed (rule v2) & 1.000 & 0.000 & 0.000 & 0.073 & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular}

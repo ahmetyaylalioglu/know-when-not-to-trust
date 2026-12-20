@@ -1,0 +1,79 @@
+{
+ "episode": {
+  "control_steps": 128,
+  "frames": 64,
+  "cameras": 2
+ },
+ "vision-only": {
+  "cpu": {
+   "ms_per_decision": 3.36,
+   "peak_mem_mb": 0.83
+  },
+  "cuda": {
+   "ms_per_decision": 2.29,
+   "peak_mem_mb": 18.13
+  },
+  "params": 215681
+ },
+ "kinesthetic-only": {
+  "cpu": {
+   "ms_per_decision": 7.125,
+   "peak_mem_mb": 0.47
+  },
+  "cuda": {
+   "ms_per_decision": 1.291,
+   "peak_mem_mb": 18.24
+  },
+  "params": 122305
+ },
+ "concat": {
+  "cpu": {
+   "ms_per_decision": 11.246,
+   "peak_mem_mb": 1.29
+  },
+  "cuda": {
+   "ms_per_decision": 4.703,
+   "peak_mem_mb": 19.06
+  },
+  "params": 337729
+ },
+ "Concat-Robust": {
+  "cpu": {
+   "ms_per_decision": 11.07,
+   "peak_mem_mb": 1.29
+  },
+  "cuda": {
+   "ms_per_decision": 4.727,
+   "peak_mem_mb": 19.27
+  },
+  "params": 338179
+ },
+ "Proposed": {
+  "cpu": {
+   "ms_per_decision": 14.167,
+   "peak_mem_mb": 1.62
+  },
+  "cuda": {
+   "ms_per_decision": 12.262,
+   "peak_mem_mb": 19.6
+  },
+  "params": 423372
+ },
+ "Rule+Health": {
+  "cpu": {
+   "ms_per_decision": 0.518,
+   "peak_mem_mb": 0.75
+  },
+  "params": 0
+ },
+ "DINOv2-S/14 encoder (frozen)": {
+  "cpu": {
+   "ms_per_frame_pair": 163.45,
+   "peak_mem_mb": null
+  },
+  "cuda": {
+   "ms_per_frame_pair": 13.02,
+   "peak_mem_mb": 58.0
+  }
+ }
+}
