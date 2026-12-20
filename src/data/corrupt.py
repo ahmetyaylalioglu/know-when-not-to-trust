@@ -159,11 +159,23 @@ def k_calibration_offset(ep, mask, rng, onset_frac, severity, keys):
     ep["qpos"][t:, j] += np.deg2rad(deg) * rng.choice([-1, 1], len(j))
 
 
+DESYNC_STEPS = (2, 5, 10)
+
+
+def k_desync(ep, mask, rng, onset_frac, severity, keys):
+    """Desync (held-out): the whole kinesthetic stream lags the cameras by k control steps (20 Hz), k = 2 / 5 / 10 by
+    severity thirds, e.g. a buffering or clock-offset fault between two sensor drivers. Every kin key is delayed by k
+    (the first k rows repeat the first reading); the cameras are untouched."""
+    k = DESYNC_STEPS[min(int(severity * 3), 2)]
+    for key in keys:
+        x = ep[key]; ep[key] = np.concatenate([np.repeat(x[:1], k, 0), x[:-k]], 0)
+
+
 VISION_CORR = dict(blackout=v_blackout, occlusion=v_occlusion, freeze=v_freeze, blur=v_blur, noise=v_noise)
 KIN_CORR = dict(dropout=k_dropout, freeze=k_freeze, bias_drift=k_bias_drift, noise=k_noise, spikes=k_spikes,
-                calibration_offset=k_calibration_offset)
+                calibration_offset=k_calibration_offset, desync=k_desync)
 KIN_KEYS = dict(dropout=("ft", "qpos", "qvel", "tau"), freeze=("ft",), bias_drift=("ft",), noise=("ft", "qpos", "qvel", "tau"),
-                spikes=("ft",), calibration_offset=("qpos",))
+                spikes=("ft",), calibration_offset=("qpos",), desync=("ft", "qpos", "qvel", "tau"))
 
 
 def corrupt(ep, group, kind, rng, onset_frac=None, severity=None, cams=None):
