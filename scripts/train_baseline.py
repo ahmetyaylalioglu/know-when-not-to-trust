@@ -1,8 +1,9 @@
 """Train one baseline (vision | kin | concat) on clean inputs (realism noise on), one seed.
 Data are preloaded once (small: frozen embeddings + 33-channel series). Early stopping on val AUROC; threshold
 chosen on val (max F1); test metrics overall and per failure type. Writes results/baselines/<kind>_s<seed>.json.
---prefix f (0 < f < 1): early detection. Every episode (train, val, test) is cut to its first f of the control steps
-(kin rows and the camera frames stored before that step); the model is trained and tested on the prefixes only.
+--prefix f (0 < f < 1): early detection. Every episode (train, val, test) is cut at push_start + f x (commanded push
+length) (--prefix_mode push, default; BRIEF §6.4), or at its first f of the control steps (--prefix_mode episode, the
+first version); kin rows and the camera frames stored before the cut are kept; trained and tested on prefixes only.
 Episode length is the plan length, equal for the nominal and failure replays of one demo, so it carries no label.
 Usage: python scripts/train_baseline.py --kind concat --seed 0 [--prefix 0.5]"""
 import argparse, json, os, sys, time
@@ -16,6 +17,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--kind", default="concat"); ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--epochs", type=int, default=40); ap.add_argument("--bs", type=int, default=64); ap.add_argument("--lr", type=float, default=1e-3)
 ap.add_argument("--prefix", type=float, default=1.0)
+ap.add_argument("--prefix_mode", default="push", choices=["push", "episode"],
+                help="push: cut at push_start + f x commanded push length (default); episode: first f of the episode")
 ap.add_argument("--dirs", nargs="+", default=["data/day2", "data/day2_obstructed"])
 a = ap.parse_args()
 torch.manual_seed(a.seed); np.random.seed(a.seed)
@@ -26,7 +29,11 @@ st = kin_stats(sets["train"]); [setattr(d, "kin_stats", st) for d in sets.values
 t0 = time.time()
 data = {s: [d[i] for i in range(len(d))] for s, d in sets.items()}
 def cut(it, f):
-    n = max(1, int(np.ceil(f * len(it["kin"])))); keep = it["vis_t"] < n; keep[0] = True
+    T = len(it["kin"])
+    if a.prefix_mode == "push" and it["push_start"] >= 0:      # the plan ends with the push; episode length = plan length
+        ps = it["push_start"]; n = min(T, ps + 1 + int(np.ceil(f * (T - 1 - ps))))
+    else: n = max(1, int(np.ceil(f * T)))
+    keep = it["vis_t"] < n; keep[0] = True
     it = dict(it); it["kin"], it["mask_kin"] = it["kin"][:n], it["mask_kin"][:n]
     for k in ("vision", "vis_t", "mask_vis"): it[k] = it[k][keep]
     return it
@@ -69,5 +76,7 @@ res = dict(kind=a.kind, seed=a.seed, prefix=a.prefix, best_epoch=best[2], val_au
            params=sum(p.numel() for p in m.parameters() if p.requires_grad),
            test=evaluate(pt, yt, t), test_per_type=per_type(pt, yt, np.array(TYPES)[tt], t))
 os.makedirs("results/baselines", exist_ok=True)
-json.dump(res, open(f"results/baselines/{a.kind}_s{a.seed}" + (f"_p{round(a.prefix * 100)}" if a.prefix < 1 else "") + ".json", "w"), indent=1)
+res["prefix_mode"] = a.prefix_mode
+tag = (f"_p{round(a.prefix * 100)}" + ("_push" if a.prefix_mode == "push" else "")) if a.prefix < 1 else ""
+json.dump(res, open(f"results/baselines/{a.kind}_s{a.seed}{tag}.json", "w"), indent=1)
 print(json.dumps(res, indent=1))
