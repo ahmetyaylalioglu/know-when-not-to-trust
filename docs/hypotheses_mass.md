@@ -1,36 +1,28 @@
-# Hypotheses: visually identical, physically different parts
+# Hypotheses — unseen physical variation (E2)
 
-Written and committed **before** E2 is run. The predictions below are filled in and committed before any E2 result
-exists; they are not edited afterwards. Results go to a separate file.
+Recorded on 20 December 2026, before E2 was run. All failure monitors are
+trained on x1 mass only and tested on x0.5 / x2 / x3.
 
-## Setup (summary)
-- Same demos replayed with peg mass scaled ×0.5 / ×1 / ×2 / ×3; same geometry and visual material.
-- About 250 episodes per non-default level, nominal and the existing failure types, split by seed as before.
-- If the gripper does not hold the ×3 peg during transport, the top level is capped at ×2.5.
-- First-frame shortcut test across mass levels must be at chance (AUROC ≈ 0.5).
+H1 (direction). Problems increase with mass: the further the mass rises above
+x1, the more the monitors' error rates (false alarms and/or silent failures)
+increase. Test: error rates at x2 and x3 vs x1, per model, with 95% CIs.
 
-## E1: property estimation (mass level from clean inputs, 3 seeds)
+H2 (Concat-Robust). For lighter pegs (x0.5) the monitor silently reports OK,
+including on true failures (silent-failure rate increases vs x1). For heavier
+pegs (x2, x3) it reports failures on nominal episodes (false-alarm rate
+increases vs x1).
 
-| Input | Predicted accuracy | Reason |
-|---|---|---|
-| vision-only | _TBD_ | |
-| kinesthetic-only | _TBD_ | |
-| concat | _TBD_ | |
+H3 (proposed model). Cross-modal agreement decreases when the mass differs
+from training (the consistency residual c increases), so the UNRELIABLE rate
+increases. Light and heavy pegs behave differently (the size of the change in
+c and in the UNRELIABLE rate differs between x0.5 and x2/x3).
 
-## E2: unseen physical variation (monitors trained on ×1 only; tested on ×0.5 / ×2 / ×3)
+H4 (Rule+Health). The rule cannot adapt its thresholds: a single fixed
+threshold tuned on x1 is not appropriate for other masses; heavy and light
+pegs would each need a different fixed threshold. Test: false-alarm and
+silent-failure rates of Rule+Health at x0.5/x2/x3 vs x1, and whether
+re-tuning the thresholds per mass level (oracle, analysis only) removes
+the gap.
 
-Predicted direction per model and mass level (failure AUROC, false-alarm rate, silent-failure rate, UNRELIABLE rate).
-
-| Model | ×0.5 | ×2 | ×3 |
-|---|---|---|---|
-| Rule+Health | _TBD_ | _TBD_ | _TBD_ |
-| Concat-Robust | _TBD_ | _TBD_ | _TBD_ |
-| Proposed | _TBD_ | _TBD_ | _TBD_ |
-
-### Specific predictions
-1. _TBD_
-2. _TBD_
-3. _TBD_
-
-### What would falsify them
-- _TBD_
+Results will be reported against each hypothesis as supported, partly
+supported or not supported, including negative findings.
