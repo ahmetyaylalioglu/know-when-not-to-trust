@@ -50,10 +50,15 @@ def main():
     ap.add_argument("--batch", type=int, default=512); ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--corrupt", default=None, help="vision corruption kind for a corrupted-variant cache")
     ap.add_argument("--clean", action="store_true", help="no realism noise")
+    ap.add_argument("--severity", type=float, default=None, help="fixed corruption severity in [0, 1] (sweep); default random")
+    ap.add_argument("--onset", type=float, default=None, help="fixed corruption onset fraction; default random in [0, 0.8)")
+    ap.add_argument("--split", default=None, help="only episodes of this seed split (e.g. test, for the held-out sweep)")
+    ap.add_argument("--cams", default=None, help="'both' to corrupt both cameras; default one or both at random")
     a = ap.parse_args()
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     enc = load_encoder(dev)
-    out_root = a.out + ("_clean" if a.clean else "") + ("_" + a.corrupt if a.corrupt else "")
+    out_root = a.out + ("_clean" if a.clean else "") + ("_" + a.corrupt if a.corrupt else "") + (f"_s{a.severity:g}" if a.severity is not None else "")
+    from data.splits import split_of
     from data.corrupt import realism_vis, corrupt, episode_rng, SALT_VIS
     todo = []
     for d in a.dirs:
@@ -62,6 +67,7 @@ def main():
         od = os.path.join(out_root, os.path.basename(os.path.normpath(d))); os.makedirs(od, exist_ok=True)
         for r in csv.DictReader(open(idx)):
             dst = os.path.join(od, r["file"])
+            if a.split and split_of(int(r["seed"])) != a.split: continue
             if not os.path.exists(dst): todo.append((os.path.join(d, r["file"]), dst, int(r["seed"])))
     if a.limit: todo = todo[:a.limit]
     print(f"{len(todo)} episodes to embed on {dev}", flush=True)
@@ -73,7 +79,8 @@ def main():
         name = os.path.basename(src)
         if not a.clean: ep = realism_vis(ep, episode_rng(name, SALT_VIS))
         if a.corrupt:
-            ep, _, _ = corrupt(ep | {"ft": np.zeros((1, 6))}, "vision", a.corrupt, episode_rng(name, 7700))
+            ep, _, _ = corrupt(ep | {"ft": np.zeros((1, 6))}, "vision", a.corrupt, episode_rng(name, 7700), onset_frac=a.onset,
+                               severity=a.severity, cams=["rgb_base", "rgb_hand"] if a.cams == "both" else None)
         both = np.concatenate([ep["rgb_base"], ep["rgb_hand"]]); n = len(ep["rgb_base"])
         cls, mean = embed(enc, both, dev, a.batch)
         tmp = dst + ".tmp"
