@@ -133,7 +133,8 @@ drop vision 0.30 / kinesthetic 0.57, slip 0.48 / 0.66, partial 0.31 / 0.72, obst
 composition per level; a weak residual cue remains for slip and obstructed (wide intervals).
 
 ## 20 Dec 2026 — failure analysis (frozen models, test)
-Remaining errors with frames and force traces in `results/failure_analysis/`. Rule+Health: 8 clean false alarms; at a
+Remaining errors with frames and force traces in `results/failure_analysis/` (counts measured; mechanisms read from
+the figures, not quantified). Rule+Health: 8 clean false alarms; at a
 3° calibration offset during the push the forward-kinematics stroke estimate is bent (10 obstructed silent, 24 nominal
 false alarms). Concat-Robust under blackout: silent failures only on partial strokes (low force, no guard trip, no
 visual evidence after the blackout; 24 episodes in one or two seeds). Proposed rule v2 under blackout: 2 slip episodes

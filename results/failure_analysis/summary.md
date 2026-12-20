@@ -13,6 +13,8 @@ Counts are episodes with the error in at least one seed (seeds in brackets: in a
 | Proposed v2 | blackout | silent failure | 2 (0) | {'slip': 2} |
 
 ## Reading (figures `fig_*.png`: frames at four times above |F|, gripper torque, head x, guard and push start)
+Counts and types are measured; the mechanisms below are read from the figures of the most persistent case per row
+and are not quantified.
 - **Rule+Health, clean false alarms (8 nominals):** nominals whose stroke ratio or guard-stop pattern falls outside the
   validation-fitted band; the hand-set task score has no notion of how much variation a nominal shows.
 - **Rule+Health, 3° calibration offset during the push:** the offset bends the forward-kinematics stroke estimate, so
